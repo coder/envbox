@@ -464,10 +464,12 @@ func dockerCmd() *cobra.Command {
 // startupLogCriticalOutput returns a handler that writes critical output of a
 // background process to the workspace startup logs. Without it, failures such
 // as dockerd running out of disk are only visible in the envbox container's
-// logs.
+// logs. The lines are written at info level because a matching line does not
+// mean envbox failed: envbox can recover, for example by restarting dockerd
+// with the vfs storage driver. Error is reserved for envbox's own failures.
 func startupLogCriticalOutput(blog buildlog.Logger, process string) func(line string) {
 	return func(line string) {
-		blog.Errorf("%s: %s", process, line)
+		blog.Infof("%s: %s", process, line)
 	}
 }
 

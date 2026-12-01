@@ -263,8 +263,12 @@ func waitForCVM(t *testing.T, pool *dockertest.Pool, resource *dockertest.Resour
 		}
 	}
 	require.NoError(t, scanner.Err())
-	require.True(t, finished, "unexpected logger exit")
-	return true
+	if !finished {
+		// envbox can exit without an error record, for example when a
+		// background process calls log.Fatal.
+		t.Log("envbox exited before reporting success")
+	}
+	return finished
 }
 
 type ExecConfig struct {

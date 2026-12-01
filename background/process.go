@@ -178,6 +178,12 @@ func (d *Process) startProcess() error {
 
 		mw  = io.MultiWriter(w, out)
 		cmd = d.cmd
+
+		// Restart reassigns these fields under d.mu, so the goroutines
+		// below must not read them directly.
+		ctx        = d.ctx
+		binName    = d.binName
+		onCritical = d.onCriticalOutput
 	)
 
 	cmd.SetStdout(mw)
@@ -186,7 +192,7 @@ func (d *Process) startProcess() error {
 	scanDone := make(chan struct{})
 	go func() {
 		defer close(scanDone)
-		scanIntoLog(d.ctx, d.log, bufio.NewScanner(pr), d.binName, d.onCriticalOutput)
+		scanIntoLog(ctx, d.log, bufio.NewScanner(pr), binName, onCritical)
 	}()
 
 	err := d.cmd.Start()
@@ -210,7 +216,7 @@ func (d *Process) startProcess() error {
 		select {
 		case <-scanDone:
 		case <-time.After(criticalFlushTimeout):
-			d.log.Warn(d.ctx, "timed out forwarding critical output", slog.F("process", d.binName))
+			d.log.Warn(ctx, "timed out forwarding critical output", slog.F("process", binName))
 		}
 
 		// If the user killed the application the actual error returned

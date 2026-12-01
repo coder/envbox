@@ -113,19 +113,17 @@ func TestDocker(t *testing.T) {
 		isCritical := func(log string) bool {
 			return strings.HasPrefix(log, "dockerd: ") && strings.Contains(log, "no space left on device")
 		}
+		isFailure := func(log string) bool {
+			return strings.HasPrefix(log, "Failed to create Container-based Virtual Machine")
+		}
 		require.Eventually(t, func() bool {
-			return slices.ContainsFunc(recorder.Logs(), isCritical)
+			logs := recorder.Logs()
+			return slices.ContainsFunc(logs, isCritical) && slices.ContainsFunc(logs, isFailure)
 		}, 30*time.Second, 100*time.Millisecond, "startup logs: %q", recorder.Logs())
 
 		// The dockerd output must arrive before envbox reports the failure.
 		logs := recorder.Logs()
-		criticalIdx := slices.IndexFunc(logs, isCritical)
-		failedIdx := slices.IndexFunc(logs, func(log string) bool {
-			return strings.HasPrefix(log, "Failed to create Container-based Virtual Machine")
-		})
-		if failedIdx != -1 {
-			require.Less(t, criticalIdx, failedIdx, "startup logs: %q", logs)
-		}
+		require.Less(t, slices.IndexFunc(logs, isCritical), slices.IndexFunc(logs, isFailure), "startup logs: %q", logs)
 	})
 
 	// EnvboxArgs validates that arguments passed to envbox function correctly.
