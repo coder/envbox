@@ -173,7 +173,7 @@ jobs:
         shell: bash
         env:
           CODER_TEST_INTEGRATION: "1"
-        run: go test -tags=integration ./...
+        run: go test -v -tags=integration ./...
 
   build:
     runs-on: ubuntu-22.04
