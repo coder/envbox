@@ -1,0 +1,68 @@
+# Docker-in-Kubernetes evaluation
+
+This directory holds a shared test suite and per-candidate results for
+comparing ways to run Docker inside Kubernetes workspaces: Envbox, direct
+Sysbox, native user namespaces, rootless Podman, Kata Containers, KubeVirt,
+and others.
+
+Every candidate runs the same suite, so results can be compared side by side.
+This work re-tests the August 2026 spikes in
+[`plat-370-experiments`](https://github.com/coder/envbox/tree/george/plat-370-eks-dind-experiment/deploy/plat-370-experiments)
+on current versions and adds candidates that were not tested then.
+
+## Running the suite
+
+Run the suite from inside a workspace that uses the candidate runtime:
+
+```sh
+./run-suite.sh -o results/<candidate>-<cluster>
+```
+
+| Flag | Meaning |
+|---|---|
+| `-o DIR` | Where to write results. Defaults to `./results/<hostname>-<timestamp>`. |
+| `-l N` | Highest use-case level to run, from 1 to 3. Defaults to 3. |
+| `-k` | Also create a kind cluster in level 3. This is slow and pulls a large image. |
+
+| Variable | Meaning |
+|---|---|
+| `ENGINE` | Container CLI to test. Defaults to `docker`. `podman` also works. |
+| `ALPINE_IMAGE`, `NGINX_IMAGE` | Test images. Point them at a mirror for air-gapped clusters. |
+
+The script needs `bash`, `curl`, and `python3`. It exits non-zero if any check
+fails.
+
+## What it checks
+
+Use cases run in order. A level runs only if every earlier level passed.
+
+| Level | Use case | Checks |
+|---|---|---|
+| 1 | Docker commands | Engine reachable, pull, run, outbound network, detached container, exec, published port, named volume persistence, memory and CPU limits |
+| 2 | Image builds | Single-stage build, multi-stage build, run the built image, Buildx available |
+| 3 | Compose and nested tools | Compose with service-name networking, kind cluster (with `-k`) |
+
+## Output
+
+Each run writes two files:
+
+- `results.jsonl`: one line per check with the level, check name, `pass` or
+  `fail`, duration in seconds, and the last lines of output for failures.
+- `security-shape.txt`: what the workspace looks like from inside:
+  - user ID and capabilities;
+  - seccomp status;
+  - user namespace mapping;
+  - cgroup mode;
+  - which devices exist (`/dev/kvm`, `/dev/fuse`, `/dev/net/tun`,
+    `/dev/kmsg`);
+  - engine version and security options.
+
+The suite can't see the node side of the security shape: privileged pods,
+node runtime installs, cluster operators, and instance-type requirements. Each
+candidate's `findings.md` must record those by hand.
+
+## Results
+
+| Candidate | Cluster | Levels passed | Findings |
+|---|---|---|---|
+| Kata Containers | dogfood EKS (`coder-kata`) | 1 to 3 (with kind) | [findings](results/kata-dogfood-eks/findings.md) |
