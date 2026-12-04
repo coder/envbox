@@ -9,14 +9,15 @@
 
 ## Result
 
-All 15 checks passed, covering use-case levels 1 to 3, including creating a
-kind cluster.
+All 17 checks passed, covering use-case levels 1 to 3, including creating a
+kind cluster. Memory and CPU limits are enforced in each nested container's
+cgroup, and every nested container gets its own network namespace.
 
 | Level | Checks | Slowest check |
 |---|---|---|
-| 1. Docker commands | 9 of 9 passed | pull plus run, about 0.5 s each |
+| 1. Docker commands | 11 of 11 passed | named volume, 1.2 s |
 | 2. Image builds | 4 of 4 passed | about 0.5 s each |
-| 3. Compose and kind | 2 of 2 passed | kind cluster: 30.7 s |
+| 3. Compose and kind | 2 of 2 passed | kind cluster: 31.3 s |
 
 These durations are for operations inside an already-running workspace. They
 are **not** workspace startup time, which still needs measuring (see "Not
@@ -26,7 +27,9 @@ measured yet").
 
 From [`security-shape.txt`](security-shape.txt):
 
-- The workspace user is uid 1000 and has no effective capabilities.
+- The workspace user is uid 1000 and has no effective capabilities, but has
+  passwordless `sudo` to root with full capabilities. This is inside the VM
+  guest, so the VM stays the boundary.
 - `dockerd` runs as root, with full capabilities, inside the Kata VM guest.
   The isolation boundary is the VM, not the container.
 - No user namespace is used inside the guest (identity mapping).

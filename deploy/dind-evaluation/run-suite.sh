@@ -4,10 +4,11 @@
 # the environment. Every candidate runtime (Envbox, Sysbox, Kata, KubeVirt,
 # rootless Podman, and so on) runs the same suite so results are comparable.
 #
-# Usage: run-suite.sh [-o OUTPUT_DIR] [-l MAX_LEVEL] [-k]
+# Usage: run-suite.sh [-o OUTPUT_DIR] [-l MAX_LEVEL] [-k] [-c]
 #   -o  directory for results (default: ./results/<hostname>-<timestamp>)
 #   -l  highest use-case level to run, 1 to 3 (default: 3)
 #   -k  also create a kind cluster in level 3 (slow, pulls a large image)
+#   -c  keep running later levels after a level fails
 #
 # Environment:
 #   ENGINE        container CLI to test (default: docker; podman also works)
@@ -22,15 +23,17 @@ ALPINE_IMAGE="${ALPINE_IMAGE:-alpine:3.20}"
 NGINX_IMAGE="${NGINX_IMAGE:-nginx:1.27-alpine}"
 MAX_LEVEL=3
 RUN_KIND=0
+CONTINUE=0
 OUT=""
 
-while getopts "o:l:kh" opt; do
+while getopts "o:l:kch" opt; do
 	case "$opt" in
 	o) OUT="$OPTARG" ;;
 	l) MAX_LEVEL="$OPTARG" ;;
 	k) RUN_KIND=1 ;;
+	c) CONTINUE=1 ;;
 	*)
-		sed -n '2,17p' "$0"
+		sed -n '2,18p' "$0"
 		exit 2
 		;;
 	esac
@@ -60,7 +63,9 @@ cleanup() {
 }
 trap cleanup EXIT
 
-now_ms() { date +%s%3N; }
+# Monotonic milliseconds from /proc/uptime (10 ms resolution). Wall-clock time
+# can step backwards when the clock is adjusted mid-run.
+now_ms() { awk '{ printf "%d", $1 * 1000 }' /proc/uptime; }
 
 json_escape() {
 	python3 -I -c 'import json,sys; print(json.dumps(sys.stdin.read().strip()))'
@@ -88,6 +93,7 @@ check() {
 
 level_failed() {
 	local l
+	[ "$CONTINUE" = 1 ] && return 1
 	for l in "${FAILED_LEVELS[@]:-}"; do
 		[ "$l" = "$1" ] && return 0
 	done
@@ -102,6 +108,12 @@ record_security_shape() {
 	{
 		echo "## identity"
 		echo "uid=$(id -u) gid=$(id -g) user=$(id -un)"
+		if sudo -n true 2>/dev/null; then
+			echo "passwordless sudo: yes"
+			echo "root capabilities via sudo: $(sudo -n grep CapEff /proc/self/status)"
+		else
+			echo "passwordless sudo: no"
+		fi
 		echo "## process status"
 		grep -E '^(CapInh|CapPrm|CapEff|CapBnd|CapAmb|NoNewPrivs|Seccomp|Seccomp_filters):' /proc/self/status
 		echo "## user namespace (identity map means none)"
@@ -149,7 +161,38 @@ volume_persists() {
 		"$ENGINE" run --rm -v "$ID-data:/data" "$ALPINE_IMAGE" grep -q ok /data/f
 }
 check 1 named-volume-persists "volume_persists"
-check 1 resource-limits "$ENGINE" run --rm --memory 64m --cpus 0.5 "$ALPINE_IMAGE" true
+# Accepting the flags is not enough: some setups (for example Podman with
+# cgroups disabled) ignore them. Check the limit is applied in the container's
+# own cgroup.
+memory_limit_enforced() {
+	local got
+	got="$("$ENGINE" run --rm --memory 32m "$ALPINE_IMAGE" sh -c \
+		'cat /sys/fs/cgroup/memory.max 2>/dev/null || cat /sys/fs/cgroup/memory/memory.limit_in_bytes')"
+	echo "memory limit seen in container: $got (want 33554432)"
+	[ "$got" = 33554432 ]
+}
+check 1 memory-limit-enforced "memory_limit_enforced"
+cpu_limit_enforced() {
+	local got
+	got="$("$ENGINE" run --rm --cpus 0.5 "$ALPINE_IMAGE" sh -c \
+		'cat /sys/fs/cgroup/cpu.max 2>/dev/null || cat /sys/fs/cgroup/cpu/cpu.cfs_quota_us')"
+	echo "cpu limit seen in container: $got (want a 50% quota)"
+	case "$got" in
+	"50000 100000" | 50000) return 0 ;;
+	*) return 1 ;;
+	esac
+}
+check 1 cpu-limit-enforced "cpu_limit_enforced"
+# A nested container that shares the workspace network namespace has no
+# network isolation, and published ports are not really being published.
+network_isolated() {
+	local ws inner
+	ws="$(readlink /proc/self/ns/net)"
+	inner="$("$ENGINE" run --rm "$ALPINE_IMAGE" readlink /proc/self/ns/net)"
+	echo "workspace netns $ws, container netns $inner"
+	[ -n "$inner" ] && [ "$ws" != "$inner" ]
+}
+check 1 network-namespace-isolated "network_isolated"
 
 if [ "$MAX_LEVEL" -ge 2 ] && ! level_failed 1; then
 	echo "Level 2: image builds"

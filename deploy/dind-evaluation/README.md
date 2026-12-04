@@ -23,6 +23,7 @@ Run the suite from inside a workspace that uses the candidate runtime:
 | `-o DIR` | Where to write results. Defaults to `./results/<hostname>-<timestamp>`. |
 | `-l N` | Highest use-case level to run, from 1 to 3. Defaults to 3. |
 | `-k` | Also create a kind cluster in level 3. This is slow and pulls a large image. |
+| `-c` | Keep running later levels after a level fails, to see everything that works. |
 
 | Variable | Meaning |
 |---|---|
@@ -34,11 +35,12 @@ fails.
 
 ## What it checks
 
-Use cases run in order. A level runs only if every earlier level passed.
+Use cases run in order. A level runs only if every earlier level passed,
+unless `-c` is set.
 
 | Level | Use case | Checks |
 |---|---|---|
-| 1 | Docker commands | Engine reachable, pull, run, outbound network, detached container, exec, published port, named volume persistence, memory and CPU limits |
+| 1 | Docker commands | Engine reachable, pull, run, outbound network, detached container, exec, published port, named volume persistence, memory and CPU limits enforced in the container's cgroup, nested container has its own network namespace |
 | 2 | Image builds | Single-stage build, multi-stage build, run the built image, Buildx available |
 | 3 | Compose and nested tools | Compose with service-name networking, kind cluster (with `-k`) |
 
@@ -65,4 +67,5 @@ candidate's `findings.md` must record those by hand.
 
 | Candidate | Cluster | Levels passed | Findings |
 |---|---|---|---|
-| Kata Containers | dogfood EKS (`coder-kata`) | 1 to 3 (with kind) | [findings](results/kata-dogfood-eks/findings.md) |
+| Kata Containers | dogfood EKS (`coder-kata`) | 1 to 3, 17 of 17 (kind needs a `/dev/kmsg` workaround) | [findings](results/kata-dogfood-eks/findings.md) |
+| Rootless Podman | dogfood EKS (`podman-rootless`) | 2 only. 12 of 17: no limits, no network isolation, no Compose or kind | [findings](results/podman-rootless-dogfood-eks/findings.md) |

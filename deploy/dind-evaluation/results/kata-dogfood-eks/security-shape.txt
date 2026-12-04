@@ -1,5 +1,7 @@
 ## identity
 uid=1000 gid=1000 user=coder
+passwordless sudo: yes
+root capabilities via sudo: CapEff:	000001ffffffffff
 ## process status
 CapInh:	0000000000000000
 CapPrm:	0000000000000000
@@ -54,7 +56,7 @@ Server: Docker Engine - Community
  Storage Driver: overlay2
  Cgroup Driver: cgroupfs
  Cgroup Version: 2
- Runtimes: io.containerd.runc.v2 runc
+ Runtimes: runc io.containerd.runc.v2
  Default Runtime: runc
  Security Options:
   seccomp
