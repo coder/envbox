@@ -1,16 +1,19 @@
 {"level":1,"check":"engine-reachable","status":"pass","seconds":0.10,"detail":""}
-{"level":1,"check":"pull-image","status":"pass","seconds":2.46,"detail":""}
+{"level":1,"check":"pull-image","status":"pass","seconds":2.75,"detail":""}
 {"level":1,"check":"run-container","status":"pass","seconds":0.12,"detail":""}
-{"level":1,"check":"outbound-network","status":"pass","seconds":0.38,"detail":""}
-{"level":1,"check":"run-detached","status":"pass","seconds":0.10,"detail":""}
-{"level":1,"check":"exec-into-container","status":"pass","seconds":0.14,"detail":""}
-{"level":1,"check":"published-port","status":"pass","seconds":0.05,"detail":""}
+{"level":1,"check":"outbound-network","status":"pass","seconds":0.35,"detail":""}
+{"level":1,"check":"run-detached","status":"pass","seconds":0.09,"detail":""}
+{"level":1,"check":"exec-into-container","status":"pass","seconds":0.12,"detail":""}
+{"level":1,"check":"published-port","status":"pass","seconds":0.04,"detail":""}
 {"level":1,"check":"named-volume-persists","status":"pass","seconds":0.26,"detail":""}
-{"level":1,"check":"memory-limit-enforced","status":"fail","seconds":0.12,"detail":"memory limit seen in container: 8589934592 (want 33554432)"}
+{"level":1,"check":"memory-limit-enforced","status":"fail","seconds":0.13,"detail":"memory limit seen in container: 8589934592 (want 33554432)"}
 {"level":1,"check":"cpu-limit-enforced","status":"fail","seconds":0.13,"detail":"cpu limit seen in container: 400000 100000 (want a 50% quota)"}
-{"level":1,"check":"network-namespace-isolated","status":"fail","seconds":0.13,"detail":"workspace netns net:[4026533416], container netns net:[4026533416]"}
+{"level":1,"check":"network-namespace-isolated","status":"fail","seconds":0.13,"detail":"workspace netns net:[4026533645], container netns net:[4026533645]"}
 {"level":2,"check":"build-image","status":"pass","seconds":0.31,"detail":""}
-{"level":2,"check":"multi-stage-build","status":"pass","seconds":4.74,"detail":""}
-{"level":2,"check":"run-built-image","status":"pass","seconds":0.13,"detail":""}
-{"level":3,"check":"compose-service-networking","status":"fail","seconds":0.23,"detail":"Container dindeval-3919-8584-web-1 Starting \n Container dindeval-3919-8584-web-1 Error response from daemon: setting up Pasta: could not find pasta, the network namespace can't be configured: exec: \"pasta\": executable file not found in $PATH \n Container dindeval-3919-8584-client-1 not started: interrupted by the failure of Container dindeval-3919-8584-web-1 \nError response from daemon: setting up Pasta: could not find pasta, the network namespace can't be configured: exec: \"pasta\": executable file not found in $PATH\nError: executing /usr/libexec/docker/cli-plugins/docker-compose -p dindeval-3919-8584 up --abort-on-container-exit --exit-code-from client: exit status 1"}
-{"level":3,"check":"kind-create-cluster-kmsg-workaround","status":"fail","seconds":0.12,"detail":"ERROR: failed to create cluster: running kind with rootless provider requires setting systemd property \"Delegate=yes\", see https://kind.sigs.k8s.io/docs/user/rootless/"}
+{"level":2,"check":"multi-stage-build","status":"pass","seconds":5.27,"detail":""}
+{"level":2,"check":"run-built-image","status":"pass","seconds":0.12,"detail":""}
+{"level":3,"check":"compose-service-networking","status":"fail","seconds":0.22,"detail":"Container dindeval-14806-22533-web-1 Starting \n Container dindeval-14806-22533-web-1 Error response from daemon: setting up Pasta: could not find pasta, the network namespace can't be configured: exec: \"pasta\": executable file not found in $PATH \n Container dindeval-14806-22533-client-1 not started: interrupted by the failure of Container dindeval-14806-22533-web-1 \nError response from daemon: setting up Pasta: could not find pasta, the network namespace can't be configured: exec: \"pasta\": executable file not found in $PATH\nError: executing /usr/libexec/docker/cli-plugins/docker-compose -p dindeval-14806-22533 up --abort-on-container-exit --exit-code-from client: exit status 1"}
+{"level":3,"check":"devcontainer-up-image","status":"pass","seconds":1.31,"detail":""}
+{"level":3,"check":"devcontainer-feature-build","status":"pass","seconds":14.93,"detail":""}
+{"level":3,"check":"devcontainer-compose","status":"fail","seconds":0.79,"detail":"[2026-12-08T21:07:20.884Z] time=\"2026-12-08T21:07:20Z\" level=warning msg=\"No services to build\"\r\n[2026-12-08T21:07:20.921Z] Start: Run: podman compose --project-name dindeval-14806-22533-dc-compose -f /tmp/tmp.YQnjUMl7qF/dindeval-14806-22533-dc-compose/.devcontainer/compose.yaml -f /tmp/tmp.YQnjUMl7qF/devcontainer-data/docker-compose/docker-compose.devcontainer.containerFeatures-1796764040921-c123a7a7-caed-4b06-afa9-511d48020295.yml up -d\nError: Command failed: podman compose --project-name dindeval-14806-22533-dc-compose -f /tmp/tmp.YQnjUMl7qF/dindeval-14806-22533-dc-compose/.devcontainer/compose.yaml -f /tmp/tmp.YQnjUMl7qF/devcontainer-data/docker-compose/docker-compose.devcontainer.containerFeatures-1796764040921-c123a7a7-caed-4b06-afa9-511d48020295.yml up -d\n{\"outcome\":\"error\",\"message\":\"Command failed: podman compose --project-name dindeval-14806-22533-dc-compose -f /tmp/tmp.YQnjUMl7qF/dindeval-14806-22533-dc-compose/.devcontainer/compose.yaml -f /tmp/tmp.YQnjUMl7qF/devcontainer-data/docker-compose/docker-compose.devcontainer.containerFeatures-1796764040921-c123a7a7-caed-4b06-afa9-511d48020295.yml up -d\",\"description\":\"An error occurred starting Docker Compose up.\"}"}
+{"level":3,"check":"kind-create-cluster-kmsg-workaround","status":"fail","seconds":0.11,"detail":"ERROR: failed to create cluster: running kind with rootless provider requires setting systemd property \"Delegate=yes\", see https://kind.sigs.k8s.io/docs/user/rootless/"}

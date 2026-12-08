@@ -10,17 +10,24 @@
 #   -k  also create a kind cluster in level 3 (slow, pulls a large image)
 #   -c  keep running later levels after a level fails
 #
+# Level 3 also runs dev container checks when the devcontainer CLI
+# (@devcontainers/cli) is on PATH, and skips them otherwise.
+#
 # Environment:
-#   ENGINE        container CLI to test (default: docker; podman also works)
-#   ALPINE_IMAGE  image for small checks (default: alpine:3.20)
-#   NGINX_IMAGE   image for network checks (default: nginx:1.27-alpine)
-#   Point the image variables at a mirror to run in an air-gapped cluster.
+#   ENGINE                container CLI to test (default: docker; podman works)
+#   ALPINE_IMAGE          image for small checks (default: alpine:3.20)
+#   NGINX_IMAGE           image for network checks (default: nginx:1.27-alpine)
+#   DEVCONTAINER_FEATURE  Feature for the dev container build check
+#                         (default: ghcr.io/devcontainers/features/common-utils:2)
+#   Point the image and Feature variables at a mirror to run in an air-gapped
+#   cluster.
 
 set -uo pipefail
 
 ENGINE="${ENGINE:-docker}"
 ALPINE_IMAGE="${ALPINE_IMAGE:-alpine:3.20}"
 NGINX_IMAGE="${NGINX_IMAGE:-nginx:1.27-alpine}"
+DEVCONTAINER_FEATURE="${DEVCONTAINER_FEATURE:-ghcr.io/devcontainers/features/common-utils:2}"
 MAX_LEVEL=3
 RUN_KIND=0
 CONTINUE=0
@@ -33,7 +40,7 @@ while getopts "o:l:kch" opt; do
 	k) RUN_KIND=1 ;;
 	c) CONTINUE=1 ;;
 	*)
-		sed -n '2,18p' "$0"
+		sed -n '2,24p' "$0"
 		exit 2
 		;;
 	esac
@@ -49,6 +56,26 @@ ID="dindeval-$$-$RANDOM"
 WORK="$(mktemp -d)"
 FAILED_LEVELS=()
 
+# Dev container checks tag their containers with this label, and build images
+# named vsc-<folder>-..., where every folder starts with $ID.
+DC_LABEL="dindeval.id=$ID"
+cleanup_devcontainers() {
+	command -v devcontainer >/dev/null || return 0
+	"$ENGINE" ps -aq --filter "label=$DC_LABEL" | xargs -r "$ENGINE" rm -f -v >/dev/null 2>&1
+	if [ -f "$WORK/$ID-dc-compose/.devcontainer/compose.yaml" ]; then
+		"$ENGINE" compose -p "$ID-dc-compose" -f "$WORK/$ID-dc-compose/.devcontainer/compose.yaml" \
+			down -v >/dev/null 2>&1
+	fi
+	"$ENGINE" images -q --filter "reference=vsc-$ID-*" | sort -u | xargs -r "$ENGINE" rmi -f >/dev/null 2>&1
+	# Podman keeps the untagged Feature build stage as a dangling image, so
+	# remove dangling images that appeared during the checks.
+	if [ -n "${DC_DANGLING_BEFORE+set}" ]; then
+		"$ENGINE" images -q --no-trunc --filter dangling=true | sort -u |
+			comm -13 <(printf '%s\n' "$DC_DANGLING_BEFORE") - | xargs -r "$ENGINE" rmi -f >/dev/null 2>&1
+	fi
+	return 0
+}
+
 cleanup() {
 	"$ENGINE" rm -f "$ID-web" "$ID-vol" >/dev/null 2>&1
 	"$ENGINE" volume rm -f "$ID-data" >/dev/null 2>&1
@@ -56,6 +83,7 @@ cleanup() {
 	if [ -f "$WORK/compose.yaml" ]; then
 		(cd "$WORK" && "$ENGINE" compose -p "$ID" down -v >/dev/null 2>&1)
 	fi
+	cleanup_devcontainers
 	if [ "$RUN_KIND" = 1 ] && command -v kind >/dev/null; then
 		kind delete cluster --name "$ID" >/dev/null 2>&1
 	fi
@@ -221,6 +249,74 @@ EOF
 		(cd "$WORK" && "$ENGINE" compose -p "$ID" up --abort-on-container-exit --exit-code-from client)
 	}
 	check 3 compose-service-networking "compose_networking"
+	if command -v devcontainer >/dev/null; then
+		# Each config gets its own folder under $WORK, named after $ID, so
+		# image and Compose project names are unique per run. The CLI finds an
+		# existing container by its id labels, so each config needs its own.
+		# The user data folder keeps the Feature cache and generated files in
+		# $WORK.
+		dc() {
+			local sub="$1" name="$2" dir="$WORK/$ID-$2"
+			shift 2
+			local args=(--workspace-folder "$dir" --user-data-folder "$WORK/devcontainer-data" --id-label "$DC_LABEL" --id-label "dindeval.config=$name")
+			[ "$ENGINE" = docker ] || args+=(--docker-path "$ENGINE")
+			# Drop Node stack traces so the failure detail keeps the error.
+			devcontainer "$sub" "${args[@]}" "$@" 2>&1 | grep -v -e '^    at ' -e '^$'
+			return "${PIPESTATUS[0]}"
+		}
+		dc_config() {
+			mkdir -p "$WORK/$ID-$1/.devcontainer"
+			cat >"$WORK/$ID-$1/.devcontainer/devcontainer.json"
+		}
+		DC_DANGLING_BEFORE="$("$ENGINE" images -q --no-trunc --filter dangling=true | sort -u)"
+		dc_config dc-image <<EOF
+{ "image": "$ALPINE_IMAGE" }
+EOF
+		dc_up_image() {
+			dc up dc-image && dc exec dc-image cat /etc/os-release
+		}
+		check 3 devcontainer-up-image "dc_up_image"
+		# Any Feature makes the CLI build a derived image. Alpine has no curl,
+		# so finding it shows the Feature really ran.
+		dc_config dc-feature <<EOF
+{
+  "image": "$ALPINE_IMAGE",
+  "features": {
+    "$DEVCONTAINER_FEATURE": { "installZsh": false, "installOhMyZsh": false, "upgradePackages": false }
+  }
+}
+EOF
+		dc_feature_build() {
+			dc up dc-feature && dc exec dc-feature sh -c 'command -v curl'
+		}
+		check 3 devcontainer-feature-build "dc_feature_build"
+		# Compose configs default to keeping the service command, so the main
+		# service needs one that stays up. The top-level name fixes the
+		# project name that cleanup uses.
+		dc_config dc-compose <<EOF
+{
+  "dockerComposeFile": "compose.yaml",
+  "service": "app",
+  "workspaceFolder": "/"
+}
+EOF
+		cat >"$WORK/$ID-dc-compose/.devcontainer/compose.yaml" <<EOF
+name: $ID-dc-compose
+services:
+  app:
+    image: $ALPINE_IMAGE
+    command: sleep infinity
+  web:
+    image: $NGINX_IMAGE
+EOF
+		dc_compose() {
+			dc up dc-compose && dc exec dc-compose sh -c \
+				'for i in 1 2 3 4 5 6 7 8 9 10; do wget -q -O /dev/null http://web && exit 0; sleep 1; done; exit 1'
+		}
+		check 3 devcontainer-compose "dc_compose"
+	else
+		echo "  skip devcontainer not on PATH"
+	fi
 	if [ "$RUN_KIND" = 1 ]; then
 		if command -v kind >/dev/null; then
 			# kubelet exits if /dev/kmsg is missing, which happens when the

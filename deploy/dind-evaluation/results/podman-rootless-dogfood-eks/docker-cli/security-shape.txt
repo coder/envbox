@@ -68,7 +68,7 @@ spec: 1.0.0
  Storage Driver: overlay
  Cgroup Driver: cgroupfs
  Cgroup Version: 2
- Runtimes: runc runj runsc youki crun crun-vm crun-wasm kata krun ocijail
+ Runtimes: ocijail runc runsc crun-vm krun runj youki crun crun-wasm kata
  Default Runtime: crun
  Security Options:
   seccomp

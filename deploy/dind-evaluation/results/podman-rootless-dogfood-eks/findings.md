@@ -1,6 +1,6 @@
 # Rootless Podman on dogfood EKS
 
-- **Run date:** 2026-12-04
+- **Run date:** 2026-12-08 (first run 2026-12-04 with 17 checks)
 - **Workspace:** dogfood `podman-rootless` template, described as "Rootless
   Podman on EKS (Bangkok) without privileged pods". Default 50 GB disk.
 - **Node kernel:** `6.18.56-125.164.amzn2023` (AL2023 EKS node)
@@ -12,19 +12,32 @@
 
   `-c` runs every level even after a failure, so builds and Compose were
   still tested. kind was installed into `~/bin` for the run.
+- **Dev container CLI:** `@devcontainers/cli` 0.87.0, installed as the
+  workspace user. The image has no Node.js, so the Node.js 22.23.5 tarball
+  from nodejs.org was unpacked into `~/.local/node`, then
+  `npm install -g --prefix ~/.local/node @devcontainers/cli@0.87.0`.
 - **Raw output:** [`docker-cli/`](docker-cli/), [`podman-cli/`](podman-cli/)
 
 ## Result
 
-The Docker CLI and the Podman CLI give the same results: 12 of 17 checks
-pass with the Docker CLI, and 11 of 16 with the Podman CLI (Buildx is
-Docker-only).
+13 of 20 checks pass with the Docker CLI, and 13 of 19 with the Podman CLI
+(Buildx is Docker-only). The two CLIs differ only on the dev container
+Feature build, which passes with the Podman CLI and fails with the Docker
+CLI.
 
 | Level | Passed | Failed |
 |---|---|---|
 | 1. Docker commands | engine reachable, pull, run, outbound network, detached container, exec, published port, named volume | **memory limit, CPU limit, network isolation** |
 | 2. Image builds | build, multi-stage build, run built image, Buildx | none |
-| 3. Compose and kind | none | **Compose networking, kind** |
+| 3. Compose, dev containers and kind | dev container from an image; dev container with a Feature (Podman CLI only) | **Compose networking, dev container with Compose, kind**; dev container with a Feature (Docker CLI only) |
+
+The dev container checks, added on 2026-12-08:
+
+| Check | Docker CLI | Podman CLI |
+|---|---|---|
+| `devcontainer-up-image` | pass, 1.2 s | pass, 1.3 s |
+| `devcontainer-feature-build` | **fail**: no `catatonit` for the BuildKit container | pass, 14.9 s |
+| `devcontainer-compose` | **fail**: no `pasta` | **fail**: no `pasta` |
 
 Containers run and images build. The failures come from the template
 running Podman with isolation features turned off, because the pod lacks
@@ -49,6 +62,12 @@ of two limits of the pod:
      the workspace's own network.
    - Compose fails because it can't create its project network
      (`setting up Pasta: could not find pasta`).
+   - `devcontainer-compose` fails for the same reason. The CLI reports only
+     `An error occurred starting Docker Compose up.` and hides the Compose
+     output. Running the same `compose.yaml` with `docker compose up -d` or
+     `podman compose up -d` shows the cause: `Error response from daemon:
+     setting up Pasta: could not find pasta, the network namespace can't be
+     configured`.
 2. **No cgroup delegation.** `/sys/fs/cgroup` is read-only and no
    controllers are delegated to the pod. As a result:
    - **Resource limits are silently ignored.** A container started with
@@ -65,6 +84,21 @@ Fixing either one needs a change outside the workspace:
 
 Both are node-level or cluster-level changes, which moves a fully working
 rootless Podman from Tier D (locked down) to Tier B (node access).
+
+A third failure is inside the template image. **There's no `catatonit`,
+which breaks Buildx's BuildKit container.** With the Docker CLI,
+`devcontainer-feature-build` fails because the dev container CLI builds
+Features with `docker buildx build`. The workspace's default Buildx builder
+uses the `docker-container` driver (`docker buildx ls`), which starts a
+`moby/buildkit` container with an init process, and Podman can't find the
+init binary: `ERROR: failed to build: Error response from daemon: container
+create: lookup init binary: exec: "catatonit": executable file not found in
+$PATH`. Buildx leaves the pulled `moby/buildkit` image behind. The Level 2
+`docker build` checks still pass. With
+the Podman CLI, the dev container CLI runs `podman build` instead, and the
+Feature build passes. Installing `catatonit` in the template image would
+likely fix the Docker CLI case. That's a template change, not a node change,
+but it wasn't tested.
 
 ## Security shape
 
@@ -92,4 +126,5 @@ seccomp profile, AppArmor, Pod Security level of the namespace).
   because `pasta` also needs `/dev/net/tun`.
 - A variant with `/dev/net/tun` and cgroup delegation on a node pool we can
   change (Tier B).
-- Devcontainers, GKE, air-gapped.
+- Whether Buildx works with `catatonit` installed.
+- GKE, air-gapped.

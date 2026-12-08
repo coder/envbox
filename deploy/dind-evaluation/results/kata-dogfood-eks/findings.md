@@ -1,23 +1,35 @@
 # Kata Containers on dogfood EKS
 
-- **Run date:** 2026-12-04
+- **Run date:** 2026-12-08 (first run 2026-12-04 with 17 checks)
 - **Workspace:** dogfood `coder-kata` template (Kata VM on the dogfood-cdr EKS
   cluster)
 - **Command:** `./run-suite.sh -k -o results/kata-dogfood-eks`
+- **Tools:** kind v0.33.0, `@devcontainers/cli` 0.87.0 (Node.js 22.23.4)
 - **Raw output:** [`results.jsonl`](results.jsonl),
   [`security-shape.txt`](security-shape.txt)
 
 ## Result
 
-All 17 checks passed, covering use-case levels 1 to 3, including creating a
-kind cluster. Memory and CPU limits are enforced in each nested container's
+All 20 checks passed, covering use-case levels 1 to 3, including creating a
+kind cluster and three dev container configurations. Memory and CPU limits are enforced in each nested container's
 cgroup, and every nested container gets its own network namespace.
 
 | Level | Checks | Slowest check |
 |---|---|---|
 | 1. Docker commands | 11 of 11 passed | named volume, 1.2 s |
 | 2. Image builds | 4 of 4 passed | about 0.5 s each |
-| 3. Compose and kind | 2 of 2 passed | kind cluster: 31.3 s |
+| 3. Compose, dev containers and kind | 5 of 5 passed | kind cluster: 33.1 s |
+
+The dev container checks, added on 2026-12-08:
+
+| Check | Result | Time |
+|---|---|---|
+| `devcontainer-up-image` | pass | 2.3 s |
+| `devcontainer-feature-build` | pass | 3.3 s |
+| `devcontainer-compose` | pass | 3.8 s |
+
+The Feature build ran after development runs on the same workspace, so
+BuildKit's cache likely shortened it. A first build takes longer.
 
 These durations are for operations inside an already-running workspace. They
 are **not** workspace startup time, which still needs measuring (see "Not

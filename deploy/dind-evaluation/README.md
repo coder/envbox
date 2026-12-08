@@ -29,9 +29,13 @@ Run the suite from inside a workspace that uses the candidate runtime:
 |---|---|
 | `ENGINE` | Container CLI to test. Defaults to `docker`. `podman` also works. |
 | `ALPINE_IMAGE`, `NGINX_IMAGE` | Test images. Point them at a mirror for air-gapped clusters. |
+| `DEVCONTAINER_FEATURE` | Feature for the dev container build check. Defaults to `ghcr.io/devcontainers/features/common-utils:2`. |
 
 The script needs `bash`, `curl`, and `python3`. It exits non-zero if any check
-fails.
+fails. The dev container checks also need the
+[`@devcontainers/cli`](https://github.com/devcontainers/cli) `devcontainer`
+command on `PATH`. Without it, the suite skips them. With `ENGINE=podman`,
+the suite passes `--docker-path podman` to the CLI.
 
 ## What it checks
 
@@ -42,7 +46,7 @@ unless `-c` is set.
 |---|---|---|
 | 1 | Docker commands | Engine reachable, pull, run, outbound network, detached container, exec, published port, named volume persistence, memory and CPU limits enforced in the container's cgroup, nested container has its own network namespace |
 | 2 | Image builds | Single-stage build, multi-stage build, run the built image, Buildx available |
-| 3 | Compose and nested tools | Compose with service-name networking, kind cluster (with `-k`) |
+| 3 | Compose and nested tools | Compose with service-name networking; dev containers from an image, with a Feature (forces an image build), and from Compose with two services; kind cluster (with `-k`) |
 
 ## Output
 
@@ -67,5 +71,5 @@ candidate's `findings.md` must record those by hand.
 
 | Candidate | Cluster | Levels passed | Findings |
 |---|---|---|---|
-| Kata Containers | dogfood EKS (`coder-kata`) | 1 to 3, 17 of 17 (kind needs a `/dev/kmsg` workaround) | [findings](results/kata-dogfood-eks/findings.md) |
-| Rootless Podman | dogfood EKS (`podman-rootless`) | 2 only. 12 of 17: no limits, no network isolation, no Compose or kind | [findings](results/podman-rootless-dogfood-eks/findings.md) |
+| Kata Containers | dogfood EKS (`coder-kata`) | 1 to 3, 20 of 20 (kind needs a `/dev/kmsg` workaround) | [findings](results/kata-dogfood-eks/findings.md) |
+| Rootless Podman | dogfood EKS (`podman-rootless`) | 2 only. 13 of 20 with the Docker CLI, 13 of 19 with the Podman CLI: no limits, no network isolation, no Compose (plain or dev container) or kind. Dev container Features build only with the Podman CLI. | [findings](results/podman-rootless-dogfood-eks/findings.md) |
