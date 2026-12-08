@@ -1,17 +1,20 @@
 package integration_test
 
 import (
+	"crypto/tls"
 	"encoding/json"
 	"fmt"
 	"net"
 	"os"
 	"path/filepath"
+	"slices"
 	"strconv"
 	"strings"
 	"testing"
 	"time"
 
 	dockertest "github.com/ory/dockertest/v3"
+	"github.com/ory/dockertest/v3/docker"
 	"github.com/stretchr/testify/require"
 
 	"github.com/coder/envbox/cli"
@@ -71,6 +74,56 @@ func TestDocker(t *testing.T) {
 		// Run envbox again to test that when we restart a workspace things still
 		// work correctly.
 		_ = runEnvbox()
+	})
+
+	// CriticalOutputInStartupLogs asserts that a dockerd startup failure that
+	// is only printed by dockerd itself reaches the workspace startup logs.
+	t.Run("CriticalOutputInStartupLogs", func(t *testing.T) {
+		t.Parallel()
+
+		pool, err := dockertest.NewPool("")
+		require.NoError(t, err)
+
+		coderListener, err := net.Listen("tcp", fmt.Sprintf("%s:0", integrationtest.DockerBridgeIP(t)))
+		require.NoError(t, err)
+		defer coderListener.Close()
+		coderAddr := tcpAddr(t, coderListener)
+		recorder := integrationtest.FakeBuildLogRecorder(t, coderListener, tls.Certificate{})
+
+		// Replace dockerd's data root with a tmpfs too small to start in.
+		var binds []docker.HostMount
+		for _, bind := range integrationtest.DefaultBinds(t, integrationtest.TmpDir(t)) {
+			if bind.Target != "/var/lib/docker" {
+				binds = append(binds, bind)
+			}
+		}
+
+		_ = integrationtest.RunEnvbox(t, pool, &integrationtest.CreateDockerCVMConfig{
+			Image:    integrationtest.DockerdImage,
+			Username: "root",
+			Envs: []string{
+				integrationtest.EnvVar(cli.EnvAgentToken, "faketoken"),
+				integrationtest.EnvVar(cli.EnvAgentURL, fmt.Sprintf("http://host.docker.internal:%d", coderAddr.Port)),
+			},
+			OuterMounts:   binds,
+			OuterTmpfs:    map[string]string{"/var/lib/docker": "size=64k"},
+			ExpectFailure: true,
+		})
+
+		isCritical := func(log string) bool {
+			return strings.HasPrefix(log, "dockerd: ") && strings.Contains(log, "no space left on device")
+		}
+		isFailure := func(log string) bool {
+			return strings.HasPrefix(log, "Failed to create Container-based Virtual Machine")
+		}
+		require.Eventually(t, func() bool {
+			logs := recorder.Logs()
+			return slices.ContainsFunc(logs, isCritical) && slices.ContainsFunc(logs, isFailure)
+		}, 30*time.Second, 100*time.Millisecond, "startup logs: %q", recorder.Logs())
+
+		// The dockerd output must arrive before envbox reports the failure.
+		logs := recorder.Logs()
+		require.Less(t, slices.IndexFunc(logs, isCritical), slices.IndexFunc(logs, isFailure), "startup logs: %q", logs)
 	})
 
 	// EnvboxArgs validates that arguments passed to envbox function correctly.
