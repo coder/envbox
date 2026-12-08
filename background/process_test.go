@@ -164,3 +164,42 @@ touch "$1"`
 		require.Equal(t, []string{`level=fatal msg="boom"`}, rec.get())
 	})
 }
+
+func TestProcessRestart(t *testing.T) {
+	t.Parallel()
+
+	marker := filepath.Join(t.TempDir(), "done")
+	entered := make(chan struct{})
+	release := make(chan struct{})
+	var once sync.Once
+
+	// The handler holds the first run's exit report until after Restart, so
+	// that run finishes only once the new run is in place.
+	p := background.New(context.Background(), testLogger(t), "sh", "sh", "-c", `echo 'level=fatal msg="boom"'; sleep 30`).
+		OnCriticalOutput(func(string) {
+			once.Do(func() {
+				close(entered)
+				<-release
+			})
+		})
+	require.NoError(t, p.Start())
+	<-entered
+
+	waitForMarker := `for i in $(seq 1 1000); do [ -e "$1" ] && exit 0; sleep 0.01; done; exit 1`
+	require.NoError(t, p.Restart(context.Background(), "sh", "sh", "-c", waitForMarker, "sh", marker))
+	close(release)
+
+	// The first run's exit must not be reported as the new run's exit.
+	waitCh := p.Wait()
+	require.Never(t, func() bool {
+		select {
+		case <-waitCh:
+			return true
+		default:
+			return false
+		}
+	}, 500*time.Millisecond, 10*time.Millisecond)
+
+	require.NoError(t, os.WriteFile(marker, nil, 0o600))
+	require.NoError(t, <-waitCh)
+}

@@ -180,8 +180,12 @@ func (d *Process) startProcess() error {
 		cmd = d.cmd
 
 		// Restart reassigns these fields under d.mu, so the goroutines
-		// below must not read them directly.
+		// below must not read them directly. Otherwise an earlier run that
+		// exits after a Restart would report its exit on, and cancel, the
+		// new run.
 		ctx        = d.ctx
+		cancel     = d.cancel
+		waitCh     = d.waitCh
 		binName    = d.binName
 		onCritical = d.onCriticalOutput
 	)
@@ -203,8 +207,8 @@ func (d *Process) startProcess() error {
 	userKilled := d.userKilled
 
 	go func() {
-		defer d.cancel()
-		defer close(d.waitCh)
+		defer cancel()
+		defer close(waitCh)
 
 		err := cmd.Wait()
 		_ = psw.Flush()
@@ -222,14 +226,14 @@ func (d *Process) startProcess() error {
 		// If the user killed the application the actual error returned
 		// from wait doesn't really matter.
 		if atomic.LoadInt64(userKilled) == 1 {
-			d.waitCh <- ErrUserKilled
+			waitCh <- ErrUserKilled
 			return
 		}
 
 		if err == nil {
-			d.waitCh <- nil
+			waitCh <- nil
 		} else {
-			d.waitCh <- xerrors.Errorf("%s: %w", buf.Bytes(), err)
+			waitCh <- xerrors.Errorf("%s: %w", buf.Bytes(), err)
 		}
 	}()
 	return nil
