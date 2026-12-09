@@ -1,0 +1,31 @@
+# Helm values for a throwaway Coder v2.39.6 (CORE-872 Option B). Agents and
+# the CLI reach coderd inside the cluster; the CLI goes through
+# `kubectl port-forward`, so there's no load balancer or public address.
+coder:
+  image:
+    tag: "v2.39.6"
+  replicaCount: 1
+  podAnnotations:
+    karpenter.sh/do-not-disrupt: "true"
+  service:
+    type: ClusterIP
+  serviceAccount:
+    name: coder
+    workspacePerms: false
+    enableDeployments: false
+  resources:
+    requests:
+      cpu: "1"
+      memory: 2Gi
+  env:
+    - name: CODER_ACCESS_URL
+      value: "http://coder.coder.svc.cluster.local"
+    - name: CODER_PROVISIONER_DAEMONS
+      value: "10"
+    - name: CODER_TELEMETRY_ENABLE
+      value: "false"
+    - name: CODER_PG_CONNECTION_URL
+      valueFrom:
+        secretKeyRef:
+          name: coder-db-url
+          key: url
