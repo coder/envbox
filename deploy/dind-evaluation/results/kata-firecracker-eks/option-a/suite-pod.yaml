@@ -1,0 +1,74 @@
+# CORE-872 Option A: run the dind evaluation suite in a Kata pod (kata-fc).
+# /var/lib/docker is a raw EBS block volume formatted and mounted inside the
+# guest. With an emptyDir, Kata's Go runtime (QEMU, Cloud Hypervisor) shares
+# the directory over virtio-fs, and overlayfs can't use virtio-fs as its upper
+# layer ("invalid argument"). Run on 2026-12-09; see out-emptydir/.
+#
+# Shortcuts: e2fsprogs is installed at start (docker:dind has no mkfs), and
+# the root filesystem is writable so run-a.sh can install the suite's tools.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: docker-kata-fc
+spec:
+  accessModes: ["ReadWriteOnce"]
+  volumeMode: Block
+  storageClassName: coder-gp3
+  resources:
+    requests:
+      storage: 30Gi
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: dind-suite-kata-fc
+  labels:
+    app: dind-suite
+spec:
+  runtimeClassName: kata-fc
+  automountServiceAccountToken: false
+  terminationGracePeriodSeconds: 0
+  containers:
+    - name: dind
+      image: public.ecr.aws/docker/library/docker:29.9.2-dind
+      securityContext:
+        privileged: true
+      command: ["sh", "-c"]
+      args:
+        - |
+          set -e
+          # busybox blkid exits 0 on a blank disk, so check the type it reports.
+          apk add --no-cache e2fsprogs >/dev/null
+          blkid -o value -s TYPE /dev/docker-disk | grep -q ext4 || mkfs.ext4 -q /dev/docker-disk
+          mount /dev/docker-disk /var/lib/docker
+          # The image entrypoint sets up cgroup v2 nesting (limits, kind).
+          exec dockerd-entrypoint.sh dockerd --host=unix:///var/run/docker.sock
+      readinessProbe:
+        exec:
+          command: ["docker", "info"]
+        initialDelaySeconds: 2
+        periodSeconds: 2
+        failureThreshold: 60
+      volumeDevices:
+        - name: docker-disk
+          devicePath: /dev/docker-disk
+      volumeMounts:
+        - name: run
+          mountPath: /run
+        - name: work
+          mountPath: /work
+      resources:
+        requests:
+          cpu: "4"
+          memory: 8Gi
+        limits:
+          cpu: "4"
+          memory: 8Gi
+  volumes:
+    - name: docker-disk
+      persistentVolumeClaim:
+        claimName: docker-kata-fc
+    - name: run
+      emptyDir: {}
+    - name: work
+      emptyDir: {}

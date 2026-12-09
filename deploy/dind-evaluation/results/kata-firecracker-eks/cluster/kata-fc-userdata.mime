@@ -1,0 +1,68 @@
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="CORE872"
+
+--CORE872
+Content-Type: application/node.eks.aws
+
+# nodeadm regenerates /etc/containerd/config.toml on every boot, so the
+# devmapper snapshotter has to come in through NodeConfig.
+apiVersion: node.eks.aws/v1alpha1
+kind: NodeConfig
+spec:
+  containerd:
+    config: |
+      [plugins.'io.containerd.snapshotter.v1.devmapper']
+        pool_name = 'devpool'
+        root_path = '/var/lib/containerd/devmapper'
+        base_image_size = '10GB'
+        discard_blocks = true
+
+--CORE872
+Content-Type: text/x-shellscript; charset="us-ascii"
+
+#!/bin/bash
+# Runs between nodeadm's config and run phases, so before containerd starts.
+set -euo pipefail
+cat > /usr/local/sbin/devmapper-pool.sh <<'POOL'
+#!/bin/bash
+# Loop-backed devmapper thin pool for containerd's devmapper snapshotter
+# (Kata with Firecracker). Idempotent: creates the sparse files on first
+# boot, and re-attaches them and reloads the pool on later boots.
+set -euo pipefail
+dir=/var/lib/containerd/devmapper
+pool=devpool
+modprobe dm_thin_pool
+mkdir -p "$dir"
+if dmsetup info "$pool" >/dev/null 2>&1; then exit 0; fi
+[ -f "$dir/data" ] || truncate -s 60G "$dir/data"
+[ -f "$dir/meta" ] || truncate -s 6G "$dir/meta"
+data_dev=$(losetup -j "$dir/data" -O NAME -n | head -n1)
+[ -n "$data_dev" ] || data_dev=$(losetup --find --show "$dir/data")
+meta_dev=$(losetup -j "$dir/meta" -O NAME -n | head -n1)
+[ -n "$meta_dev" ] || meta_dev=$(losetup --find --show "$dir/meta")
+sectors=$(( $(blockdev --getsize64 "$data_dev") / 512 ))
+# 128 sectors (64 KiB) per block, low-water mark 32768 blocks.
+dmsetup create "$pool" --table "0 $sectors thin-pool $meta_dev $data_dev 128 32768"
+dmsetup status "$pool"
+POOL
+chmod 0755 /usr/local/sbin/devmapper-pool.sh
+cat > /etc/systemd/system/devmapper-pool.service <<'UNIT'
+[Unit]
+Description=Loop-backed devmapper thin pool for containerd
+Before=containerd.service
+DefaultDependencies=no
+After=local-fs.target systemd-modules-load.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/devmapper-pool.sh
+
+[Install]
+WantedBy=multi-user.target containerd.service
+UNIT
+systemctl daemon-reload
+systemctl enable devmapper-pool.service
+systemctl start devmapper-pool.service
+
+--CORE872--

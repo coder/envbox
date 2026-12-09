@@ -1,0 +1,22 @@
+# kata-deploy 4.4.0 for CORE-872: try-kata-fc.values.yaml (only the fc shim,
+# devmapper snapshotter set up on the node beforehand), installed on the
+# kata-fc node group only.
+snapshotter:
+  setup: []
+shims:
+  disableAll: true
+  fc:
+    enabled: true
+    supportedArches:
+      - amd64
+    allowedHypervisorAnnotations: []
+    containerd:
+      snapshotter: "devmapper"
+defaultShim:
+  amd64: fc
+runtimeClasses:
+  enabled: true
+  createDefault: false
+  defaultName: "kata"
+nodeSelector:
+  workload: kata-fc

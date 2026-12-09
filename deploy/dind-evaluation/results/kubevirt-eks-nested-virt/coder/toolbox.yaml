@@ -1,0 +1,22 @@
+# Coder CLI inside the cluster, so `coder ssh` reaches workspaces through the
+# in-cluster access URL instead of a kubectl port-forward. The session token
+# comes from a Secret created at run time.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: toolbox
+  namespace: coder
+spec:
+  automountServiceAccountToken: false
+  containers:
+    - name: cli
+      image: ghcr.io/coder/coder:v2.39.6
+      command: ["sleep", "infinity"]
+      env:
+        - name: CODER_URL
+          value: http://coder.coder.svc.cluster.local
+        - name: CODER_SESSION_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: toolbox-session
+              key: token

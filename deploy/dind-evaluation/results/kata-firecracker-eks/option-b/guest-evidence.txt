@@ -1,0 +1,14 @@
+cmdline: systemd.unit=kata-containers.target systemd.mask=systemd-networkd.service systemd.mask=systemd-networkd.socket agent.cdh_api_timeout=50 cgroup_no_v1=all systemd.unified_cgroup_hierarchy=1 root=/dev/vda1 rootflags=ro rootfstype=erofs pci=off reboot=k panic=1 iommu=off net.ifnames=0 random.trust_cpu=on acpi=off 8250.nr_uarts=0 agent.log_vport=1025 pci=off virtio_mmio.device=4K@0xc0001000:5 virtio_mmio.device=4K@0xc0002000:6 virtio_mmio.device=4K@0xc0003000:7 virtio_mmio.device=4K@0xc0004000:8 virtio_mmio.device=4K@0xc0005000:9 virtio_mmio.device=4K@0xc0006000:10 virtio_mmio.device=4K@0xc0007000:11 virtio_mmio.device=4K@0xc0008000:12 virtio_mmio.device=4K@0xc0009000:13 virtio_mmio.device=4K@0xc000a000:14 virtio_mmio.device=4K@0xc000b000:15
+dmi: ls: /sys/class/dmi: No such file or directory
+acpi: ls: /sys/firmware/acpi: No such file or directory
+[    0.000000] Command line: systemd.unit=kata-containers.target systemd.mask=systemd-networkd.service systemd.mask=systemd-networkd.socket agent.cdh_api_timeout=50 cgroup_no_v1=all systemd.unified_cgroup_hierarchy=1 root=/dev/vda1 rootflags=ro rootfstype=erofs pci=off reboot=k panic=1 iommu=off net.ifnames=0 random.trust_cpu=on acpi=off 8250.nr_uarts=0 agent.log_vport=1025 pci=off virtio_mmio.device=4K@0xc0001000:5 virtio_mmio.device=4K@0xc0002000:6 virtio_mmio.device=4K@0xc0003000:7 virtio_mmio.device=4K@0xc0004000:8 virtio_mmio.device=4K@0xc0005000:9 virtio_mmio.device=4K@0xc0006000:10 virtio_mmio.device=4K@0xc0007000:11 virtio_mmio.device=4K@0xc0008000:12 virtio_mmio.device=4K@0xc0009000:13 virtio_mmio.device=4K@0xc000a000:14 virtio_mmio.device=4K@0xc000b000:15
+[    0.000000] Hypervisor detected: KVM
+[    0.464250] Kernel command line: systemd.unit=kata-containers.target systemd.mask=systemd-networkd.service systemd.mask=systemd-networkd.socket agent.cdh_api_timeout=50 cgroup_no_v1=all systemd.unified_cgroup_hierarchy=1 root=/dev/vda1 rootflags=ro rootfstype=erofs pci=off reboot=k panic=1 iommu=off net.ifnames=0 random.trust_cpu=on acpi=off 8250.nr_uarts=0 agent.log_vport=1025 pci=off virtio_mmio.device=4K@0xc0001000:5 virtio_mmio.device=4K@0xc0002000:6 virtio_mmio.device=4K@0xc0003000:7 virtio_mmio.device=4K@0xc0004000:8 virtio_mmio.device=4K@0xc0005000:9 virtio_mmio.device=4K@0xc0006000:10 virtio_mmio.device=4K@0xc0007000:11 virtio_mmio.device=4K@0xc0008000:12 virtio_mmio.device=4K@0xc0009000:13 virtio_mmio.device=4K@0xc000a000:14 virtio_mmio.device=4K@0xc000b000:15
+[    0.603538] virtio-mmio: Registering device virtio-mmio.0 at 0xc0001000-0xc0001fff, IRQ 5.
+[    0.603565] virtio-mmio: Registering device virtio-mmio.1 at 0xc0002000-0xc0002fff, IRQ 6.
+bind
+uevent
+unbind
+virtio-mmio.0
+uptime: 22.80s
+  28383 firecracker     /firecracker --id <sandbox> --start-time-us 2300456450 --start-time-cpu-us 52 --parent-cpu-time-us 1518 --config-
