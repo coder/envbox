@@ -1,0 +1,52 @@
+# CORE-872: native user namespaces (hostUsers: false) with rootful dockerd on
+# an AL2023 managed node group, re-testing George's August PLAT-370 setup
+# (eks-mng-amazon-linux-userns-rootful-dind-experiment, cgroup-writable-runtime).
+apiVersion: eksctl.io/v1alpha5
+kind: ClusterConfig
+metadata:
+  name: core-872-userns
+  region: us-east-2
+  version: "1.36"
+  tags:
+    project: proj-dind-evaluation
+    ticket: CORE-872
+autoModeConfig:
+  enabled: false
+addonsConfig:
+  autoApplyPodIdentityAssociations: true
+addons:
+  - name: vpc-cni
+  - name: coredns
+  - name: kube-proxy
+  - name: eks-pod-identity-agent
+  - name: aws-ebs-csi-driver
+    useDefaultPodIdentityAssociations: true
+managedNodeGroups:
+  - name: userns-dind
+    amiFamily: AmazonLinux2023
+    instanceType: m6i.2xlarge
+    minSize: 1
+    desiredCapacity: 1
+    maxSize: 1
+    volumeSize: 100
+    volumeType: gp3
+    labels:
+      workload: userns-dind
+    tags:
+      project: proj-dind-evaluation
+      ticket: CORE-872
+    # Partial NodeConfig that nodeadm merges with the generated one. Adds a
+    # stock runc handler with cgroup_writable, so the pod owns its cgroup
+    # subtree (containerd 2.x config-v3 CRI runtime path).
+    overrideBootstrapCommand: |
+      apiVersion: node.eks.aws/v1alpha1
+      kind: NodeConfig
+      spec:
+        containerd:
+          config: |
+            [plugins.'io.containerd.cri.v1.runtime'.containerd.runtimes.runc-cgroup-writable]
+              runtime_type = 'io.containerd.runc.v2'
+              cgroup_writable = true
+
+            [plugins.'io.containerd.cri.v1.runtime'.containerd.runtimes.runc-cgroup-writable.options]
+              SystemdCgroup = true
