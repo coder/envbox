@@ -1,0 +1,41 @@
+# kind under Envbox 0.6.9 (Sysbox 0.7.1), in workspace_cvm, 2026-12-09
+
+## kind v0.33.0, default node image kindest/node:v1.37.0: the node container restarts in a loop
+probe-control-plane Up Less than a second
+INFO: changing snapshotter from "overlayfs" to "fuse-overlayfs"
+INFO: enabling containerd-fuse-overlayfs service
+Created symlink '/etc/systemd/system/multi-user.target.wants/containerd-fuse-overlayfs.service' → '/etc/systemd/system/containerd-fuse-overlayfs.service'.
+
+INFO: ensuring we can execute mount/umount even with userns-remap
+INFO: remounting /sys read-only
+mount: /sys: permission denied.
+       dmesg(1) may have more information after failed mount system call.
+INFO: UserNS: ignoring mount fail
+INFO: making mounts shared
+mount: /: permission denied.
+       dmesg(1) may have more information after failed mount system call.
+INFO: running in a user namespace (experimental)
+mount: /tmp/tmp.dTsXDLRbyB/m: permission denied.
+       dmesg(1) may have more information after failed mount system call.
+
+## mount --make-rshared / in a nested --privileged container, by docker run flag (alpine:3.21, busybox mount)
+--security-opt seccomp=unconfined: ok
+--security-opt apparmor=unconfined: ok
+--cgroupns=private: ok
+--tmpfs /tmp --tmpfs /run: ok
+--volume /var: ok
+--volume /lib/modules:/lib/modules:ro: ok
+--security-opt seccomp=unconfined --security-opt apparmor=unconfined --cgroupns=private --tmpfs /tmp --tmpfs /run --volume /var --volume /lib/modules:/lib/modules:ro: ok
+kindest/node image, entrypoint bypassed: FAIL
+
+## kindest/node:v1.37.0 with libmount forced to classic mount(2) (LIBMOUNT_FORCE_MOUNT2=always)
+mount from util-linux 2.41.5 (libmount 2.41.5: selinux, smack, btrfs, verity, namespaces, idmapping, fd-based-mount, statmount, statx, assert, debug)
+kindest-with-mount2: ok
+
+## kind with kindest/node:v1.31.0 (util-linux 2.38.1, no fd-based mount API)
+mount from util-linux 2.38.1 (libmount 2.38.1: selinux, smack, btrfs, verity, namespaces, assert, debug)
+exit 0 after 38s
+kubectl cluster-info --context kind-old
+Not sure what to do next? 😅  Check out https://kind.sigs.k8s.io/docs/user/quick-start/
+NAME                STATUS   ROLES           AGE   VERSION
+old-control-plane   Ready    control-plane   22s   v1.31.0

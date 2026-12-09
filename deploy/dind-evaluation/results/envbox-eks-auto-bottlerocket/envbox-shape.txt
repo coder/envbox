@@ -1,0 +1,29 @@
+## node
+m6i.2xlarge, Bottlerocket (EKS Auto, Standard) 2026.11.18 (aws-k8s-1.36-standard), kernel 6.18.62, containerd://2.2.10+bottlerocket
+## envbox image
+ghcr.io/coder/envbox@sha256:13e4477ed65912a72e52bb7115db63d4da934cf8a55962c8fdf7c470901dceff
+## outer container (Kubernetes pod)
+uid=0(root) gid=0(root) groups=0(root)
+CapEff:	000001ffffffffff
+CapBnd:	000001ffffffffff
+NoNewPrivs:	0
+Seccomp:	0
+uid_map:  0 0 4294967295
+outer docker 29.2.1
+sysbox-runc
+	edition: 	Community Edition (CE)
+	version: 	0.7.1
+outer runtimes: io.containerd.runc.v2 runc sysbox-runc default=runc
+## inner container (workspace_cvm)
+runtime=sysbox-runc privileged=false nanocpus=0 memory=8589934592 image=us-docker.pkg.dev/coder-v2-images-public/public/envbox/enterprise-base:ubuntu
+inner PID 1 uid_map (from outer):  0 100000 65536
+USER         PID COMMAND
+100000       679 systemd
+inner uid_map:  0 100000 65536
+CapEff:	000001ffffffffff
+CapBnd:	000001ffffffffff
+Seccomp:	2
+inner docker 23.0.1
+8
+MemTotal:       32311328 kB
+PRETTY_NAME="Ubuntu 20.04.5 LTS"
