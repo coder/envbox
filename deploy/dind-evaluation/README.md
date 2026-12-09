@@ -72,4 +72,5 @@ candidate's `findings.md` must record those by hand.
 | Candidate | Cluster | Levels passed | Findings |
 |---|---|---|---|
 | Kata Containers | dogfood EKS (`coder-kata`) | 1 to 3, 20 of 20 (kind needs a `/dev/kmsg` workaround) | [findings](results/kata-dogfood-eks/findings.md) |
+| AWS Nitro Sandboxes | EKS 1.36 Auto Mode (throwaway cluster, suite in a plain pod) | 1 to 3, 20 of 20 (kind needs a `/dev/kmsg` workaround). Privileged `dockerd` inside the sandbox VM; Pod Security `baseline` and `restricted` reject the pod. | [findings](results/nitro-sandbox-eks-auto/findings.md) |
 | Rootless Podman | dogfood EKS (`podman-rootless`) | 2 only. 13 of 20 with the Docker CLI, 13 of 19 with the Podman CLI: no limits, no network isolation, no Compose (plain or dev container) or kind. Dev container Features build only with the Podman CLI. | [findings](results/podman-rootless-dogfood-eks/findings.md) |
