@@ -1,0 +1,41 @@
+# CORE-872 air-gap check: EKS 1.36 with no route to the internet from nodes
+# or pods. eksctl's fully private mode builds a VPC with private subnets
+# only (no internet gateway, no NAT gateway) and VPC endpoints for ECR (api,
+# dkr), S3 (gateway), EC2 and STS. EBS CSI uses IRSA (STS endpoint) because
+# pod identity would also need an eks-auth endpoint, which eksctl doesn't
+# create. One managed node group with nested virtualization (launch
+# template), for Kata QEMU and KubeVirt side by side.
+apiVersion: eksctl.io/v1alpha5
+kind: ClusterConfig
+metadata:
+  name: core-872-airgap
+  region: us-east-2
+  version: "1.36"
+  tags:
+    project: proj-dind-evaluation
+    ticket: CORE-872
+privateCluster:
+  enabled: true
+iam:
+  withOIDC: true
+autoModeConfig:
+  enabled: false
+addons:
+  - name: vpc-cni
+  - name: coredns
+  - name: kube-proxy
+  - name: aws-ebs-csi-driver
+    wellKnownPolicies:
+      ebsCSIController: true
+managedNodeGroups:
+  - name: nested-virt
+    amiFamily: AmazonLinux2023
+    privateNetworking: true
+    desiredCapacity: 2
+    minSize: 2
+    maxSize: 2
+    launchTemplate:
+      id: LT_NESTED
+      version: "1"
+    labels:
+      workload: nested-virt

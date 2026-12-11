@@ -1,0 +1,32 @@
+# In-cluster partial Alpine package mirror for the dev container Feature
+# check. nginx from the private mirror; files are copied in with kubectl cp.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: apk-mirror
+  labels:
+    app: apk-mirror
+spec:
+  automountServiceAccountToken: false
+  containers:
+    - name: nginx
+      image: MIRROR/docker.io/library/nginx:1.27-alpine
+      ports:
+        - containerPort: 80
+      volumeMounts:
+        - name: html
+          mountPath: /usr/share/nginx/html
+  volumes:
+    - name: html
+      emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: apk-mirror
+spec:
+  selector:
+    app: apk-mirror
+  ports:
+    - port: 80
+      targetPort: 80
