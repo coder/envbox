@@ -1,0 +1,322 @@
+# CORE-872 Option B: Coder workspaces on EKS Auto Mode, either in a Nitro
+# Sandbox with Docker (a privileged dind sidecar inside the sandbox VM) or as
+# a plain pod without Docker, the startup baseline. Adapted from
+# aws-samples/sample-eks-nitro-sandbox examples/integrations/coder
+# (commit 9296413), without code-server, Claude Code or Bedrock.
+# Level 4 variant (CORE-872 level4/templates/nitro): Docker's data is on a
+# persistent EBS volume instead of an emptyDir, so it survives stop and start.
+# L4-nitro run copy (level4/nitro/template): TMPDIR=$HOME/tmp for sessions.
+terraform {
+  required_providers {
+    coder = {
+      source  = "coder/coder"
+      version = "2.20.0"
+    }
+    kubernetes = {
+      source  = "hashicorp/kubernetes"
+      version = "3.5.0"
+    }
+  }
+}
+
+variable "namespace" {
+  type        = string
+  description = "Namespace for workspace pods and home volume claims."
+}
+
+variable "storage_class" {
+  type        = string
+  description = "StorageClass for the home volume claim."
+}
+
+variable "workspace_image" {
+  type    = string
+  default = "codercom/enterprise-base:ubuntu-20261112"
+}
+
+variable "dind_image" {
+  type    = string
+  default = "public.ecr.aws/docker/library/docker:29.9.2-dind"
+}
+
+provider "kubernetes" {
+  config_path = null # in-cluster, as coderd's service account
+}
+
+data "coder_workspace" "me" {}
+data "coder_workspace_owner" "me" {}
+
+data "coder_parameter" "runtime" {
+  name         = "runtime"
+  display_name = "Runtime"
+  description  = "sandbox: Nitro Sandbox with Docker. plain: ordinary pod without Docker (startup baseline)."
+  type         = "string"
+  default      = "sandbox"
+  mutable      = false
+  option {
+    name  = "Nitro Sandbox with Docker"
+    value = "sandbox"
+  }
+  option {
+    name  = "Plain pod, no Docker"
+    value = "plain"
+  }
+}
+
+data "coder_parameter" "devcontainer_demo" {
+  name         = "devcontainer_demo"
+  display_name = "Dev container demo"
+  description  = "Install the devcontainer CLI and start a demo dev container as a sub-agent. Off for timing runs."
+  type         = "bool"
+  default      = "false"
+  mutable      = false
+}
+
+locals {
+  sandbox   = data.coder_parameter.runtime.value == "sandbox"
+  demo      = local.sandbox && data.coder_parameter.devcontainer_demo.value == "true"
+  name      = "coder-${lower(data.coder_workspace_owner.me.name)}-${lower(data.coder_workspace.me.name)}"
+  node_path = "/home/coder/.local/node/bin"
+  labels = {
+    "app.kubernetes.io/part-of" = "coder"
+    "com.coder.workspace.id"    = data.coder_workspace.me.id
+    "com.coder.workspace.name"  = data.coder_workspace.me.name
+    "com.coder.user.username"   = data.coder_workspace_owner.me.name
+  }
+}
+
+resource "coder_agent" "main" {
+  arch = "amd64"
+  os   = "linux"
+  # Kept short so agent Ready measures the platform, not the script. Docker
+  # readiness is part of Ready for sandbox workspaces.
+  # dockerd runs in the sidecar, so bind-mount sources must be on a path both
+  # containers mount (home). Point temp files there for every session.
+  env = {
+    TMPDIR = "/home/coder/tmp"
+  }
+  startup_script = <<-EOT
+    set -e
+    mkdir -p /home/coder/tmp
+    if [ "${local.sandbox}" = "true" ]; then
+      for i in $(seq 1 120); do docker info >/dev/null 2>&1 && break; sleep 0.5; done
+      docker info --format 'docker {{.ServerVersion}} ready'
+    fi
+    if [ "${local.demo}" = "true" ]; then
+      if [ ! -x ${local.node_path}/devcontainer ]; then
+        mkdir -p /home/coder/.local/node
+        curl -fsSL https://nodejs.org/dist/v22.23.5/node-v22.23.5-linux-x64.tar.xz | tar -xJ --strip-components=1 -C /home/coder/.local/node
+        ${local.node_path}/npm install -g --prefix /home/coder/.local/node @devcontainers/cli@0.87.0 >/dev/null
+      fi
+      mkdir -p /home/coder/demo/.devcontainer
+      printf '{"name":"demo","image":"alpine:3.20","overrideCommand":true}\n' > /home/coder/demo/.devcontainer/devcontainer.json
+    fi
+  EOT
+  metadata {
+    display_name = "Kernel"
+    key          = "kernel"
+    script       = "uname -r"
+    interval     = 60
+    timeout      = 5
+  }
+}
+
+resource "coder_devcontainer" "demo" {
+  count            = local.demo ? data.coder_workspace.me.start_count : 0
+  agent_id         = coder_agent.main.id
+  workspace_folder = "/home/coder/demo"
+}
+
+resource "kubernetes_persistent_volume_claim_v1" "home" {
+  metadata {
+    name      = "${local.name}-home"
+    namespace = var.namespace
+    labels    = local.labels
+  }
+  wait_until_bound = false
+  spec {
+    access_modes       = ["ReadWriteOncePod"]
+    storage_class_name = var.storage_class
+    resources {
+      requests = {
+        storage = "10Gi"
+      }
+    }
+  }
+}
+
+# Docker's data (/var/lib/docker). Like home, it's outside start_count, so
+# images, volumes and build cache survive a stop and start; it's deleted with
+# the workspace.
+resource "kubernetes_persistent_volume_claim_v1" "docker" {
+  count = local.sandbox ? 1 : 0
+  metadata {
+    name      = "${local.name}-docker"
+    namespace = var.namespace
+    labels    = local.labels
+  }
+  wait_until_bound = false
+  spec {
+    access_modes       = ["ReadWriteOncePod"]
+    storage_class_name = var.storage_class
+    resources {
+      requests = {
+        storage = "30Gi"
+      }
+    }
+  }
+}
+
+resource "kubernetes_deployment_v1" "workspace" {
+  count            = data.coder_workspace.me.start_count
+  wait_for_rollout = false
+  metadata {
+    name      = local.name
+    namespace = var.namespace
+    labels    = local.labels
+  }
+  spec {
+    replicas = 1
+    selector {
+      match_labels = {
+        "com.coder.workspace.id" = data.coder_workspace.me.id
+      }
+    }
+    strategy {
+      type = "Recreate"
+    }
+    template {
+      metadata {
+        labels = local.labels
+        # Turn off the sandbox's default bandwidth and disk throttles, as the
+        # AWS blueprint does. Ignored for plain pods.
+        annotations = merge({
+          "karpenter.sh/do-not-disrupt" = "true"
+          }, local.sandbox ? {
+          "sandbox.amazonaws.com/ingress-bandwidth"          = "disabled"
+          "sandbox.amazonaws.com/egress-bandwidth"           = "disabled"
+          "sandbox.amazonaws.com/ingress-packets-per-second" = "disabled"
+          "sandbox.amazonaws.com/egress-packets-per-second"  = "disabled"
+          "sandbox.amazonaws.com/dns-packets-per-second"     = "disabled"
+          "sandbox.amazonaws.com/overlay-disk-bandwidth"     = "disabled"
+          "sandbox.amazonaws.com/overlay-disk-iops"          = "disabled"
+          "sandbox.amazonaws.com/rootfs-disk-bandwidth"      = "disabled"
+          "sandbox.amazonaws.com/rootfs-disk-iops"           = "disabled"
+          "sandbox.amazonaws.com/log-bandwidth"              = "disabled"
+          "sandbox.amazonaws.com/conntrack-limit"            = "65536"
+        } : {})
+      }
+      spec {
+        runtime_class_name               = local.sandbox ? "isolated-sandbox" : null
+        service_account_name             = "coder-workspace"
+        automount_service_account_token  = false
+        termination_grace_period_seconds = 5
+        security_context {
+          fs_group = 1000
+        }
+
+        container {
+          name    = "dev"
+          image   = var.workspace_image
+          command = ["sh", "-c", coder_agent.main.init_script]
+          security_context {
+            run_as_user = 1000
+          }
+          env {
+            name  = "CODER_AGENT_TOKEN"
+            value = coder_agent.main.token
+          }
+          env {
+            name  = "DOCKER_HOST"
+            value = local.sandbox ? "unix:///var/run/dind/docker.sock" : ""
+          }
+          env {
+            name  = "PATH"
+            value = "${local.node_path}:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+          }
+          resources {
+            requests = {
+              cpu    = local.sandbox ? "2" : "4"
+              memory = local.sandbox ? "4Gi" : "8Gi"
+            }
+            limits = {
+              cpu    = local.sandbox ? "2" : "4"
+              memory = local.sandbox ? "4Gi" : "8Gi"
+            }
+          }
+          volume_mount {
+            name       = "home"
+            mount_path = "/home/coder"
+          }
+          dynamic "volume_mount" {
+            for_each = local.sandbox ? [1] : []
+            content {
+              name       = "dind-sock"
+              mount_path = "/var/run/dind"
+            }
+          }
+        }
+
+        # Privileged dockerd. The privilege is scoped to this pod's sandbox VM.
+        dynamic "container" {
+          for_each = local.sandbox ? [1] : []
+          content {
+            name  = "dind"
+            image = var.dind_image
+            args  = ["dockerd", "--host=unix:///var/run/dind/docker.sock", "--group=1000"]
+            security_context {
+              privileged = true
+            }
+            resources {
+              requests = {
+                cpu    = "2"
+                memory = "4Gi"
+              }
+              limits = {
+                cpu    = "2"
+                memory = "4Gi"
+              }
+            }
+            volume_mount {
+              name       = "dind-sock"
+              mount_path = "/var/run/dind"
+            }
+            volume_mount {
+              name       = "docker-data"
+              mount_path = "/var/lib/docker"
+            }
+            # Bind mounts from dev containers (/home/coder/...) must resolve
+            # on the daemon's side too.
+            volume_mount {
+              name       = "home"
+              mount_path = "/home/coder"
+            }
+          }
+        }
+
+        volume {
+          name = "home"
+          persistent_volume_claim {
+            claim_name = kubernetes_persistent_volume_claim_v1.home.metadata[0].name
+          }
+        }
+        dynamic "volume" {
+          for_each = local.sandbox ? [1] : []
+          content {
+            name = "dind-sock"
+            empty_dir {}
+          }
+        }
+        dynamic "volume" {
+          for_each = local.sandbox ? [1] : []
+          content {
+            name = "docker-data"
+            persistent_volume_claim {
+              claim_name = kubernetes_persistent_volume_claim_v1.docker[0].metadata[0].name
+            }
+          }
+        }
+      }
+    }
+  }
+}

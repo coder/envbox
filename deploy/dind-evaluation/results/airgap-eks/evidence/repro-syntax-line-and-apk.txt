@@ -1,0 +1,31 @@
++ docker images --format '{{.Repository}}:{{.Tag}}'
++ grep -c dockerfile
+0
++ true
++ mkdir -p /tmp/rp
++ cd /tmp/rp
++ printf '# syntax=docker/dockerfile:1.4\nFROM MIRROR/docker.io/library/alpine:3.20\nRUN true\n'
++ timeout 300 docker buildx build --progress=plain --no-cache -t rp:1 .
++ tail -8
+------
+Dockerfile:1
+--------------------
+   1 | >>> # syntax=docker/dockerfile:1.4
+   2 |     FROM MIRROR/docker.io/library/alpine:3.20
+   3 |     RUN true
+--------------------
+ERROR: failed to build: failed to solve: DeadlineExceeded: failed to resolve source metadata for docker.io/docker/dockerfile:1.4: failed to do request: Head "https://registry-1.docker.io/v2/docker/dockerfile/manifests/1.4": dial tcp X.X.X.X:443: i/o timeout
+
+real	0m30.234s
+user	0m0.072s
+sys	0m0.060s
++ timeout 120 docker run --rm MIRROR/docker.io/library/alpine:3.20 sh -c 'apk add --no-cache curl'
++ tail -4
+WARNING: fetching https://dl-cdn.alpinelinux.org/alpine/v3.20/community: Permission denied
+ERROR: unable to select packages:
+  curl (no such package):
+    required by: world[curl]
+
+real	2m0.524s
+user	0m0.016s
+sys	0m0.015s

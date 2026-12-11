@@ -1,0 +1,27 @@
+# Lets coderd's provisioner (ServiceAccount coder/coder) clone DataVolumes
+# from coder-images. CDI checks create on datavolumes/source in the source
+# namespace for cross-namespace clones. Read access to the source PVC is not
+# granted.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: coder-golden-clone
+  namespace: coder-images
+rules:
+  - apiGroups: ["cdi.kubevirt.io"]
+    resources: ["datavolumes/source"]
+    verbs: ["create"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: coder-golden-clone
+  namespace: coder-images
+subjects:
+  - kind: ServiceAccount
+    name: coder
+    namespace: coder
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: coder-golden-clone

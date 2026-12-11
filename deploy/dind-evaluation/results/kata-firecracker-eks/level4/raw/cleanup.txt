@@ -1,0 +1,4 @@
+==> ⧗ Running workspace agent startup scripts (non-blocking)
+=== ✘ Running workspace agent startup scripts (non-blocking) [3497ms]
+Warning: A startup script exited with an error and your workspace may be incomplete.
+For more information and troubleshooting, see https://coder.com/docs/@v2.39.6/admin/templates/troubleshooting#startup-script-exited-with-an-error and https://coder.com/docs/admin/templates/troubleshooting

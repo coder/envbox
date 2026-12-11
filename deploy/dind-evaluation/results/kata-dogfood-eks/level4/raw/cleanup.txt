@@ -1,0 +1,1 @@
+the server is running a development version of Coder (v2.40.1-devel+cf1aa7c287)

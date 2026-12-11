@@ -1,0 +1,83 @@
+## VPC route tables (every route)
+[
+    {
+        "assoc": "main",
+        "routes": [
+            "X.X.X.X/16via local"
+        ]
+    },
+    {
+        "assoc": "subnet-ID",
+        "routes": [
+            "X.X.X.X/16via local",
+            "pl-7ba54012via vpce-ID"
+        ]
+    },
+    {
+        "assoc": "subnet-ID",
+        "routes": [
+            "X.X.X.X/16via local",
+            "pl-7ba54012via vpce-ID"
+        ]
+    },
+    {
+        "assoc": "subnet-ID",
+        "routes": [
+            "X.X.X.X/16via local",
+            "pl-7ba54012via vpce-ID"
+        ]
+    }
+]
+## internet and NAT gateways in the VPC
+igw: 
+nat: 
+## VPC endpoints
+com.amazonaws.us-east-2.s3	Gateway	available
+com.amazonaws.us-east-2.ecr.dkr	Interface	available
+com.amazonaws.us-east-2.sts	Interface	available
+com.amazonaws.us-east-2.ec2	Interface	available
+com.amazonaws.us-east-2.ecr.api	Interface	available
+## cluster endpoint access
+{
+    "public": true,
+    "private": true,
+    "publicCidrs": [
+        "X.X.X.X/32"
+    ]
+}
+## from a plain pod (runc) on a node
+$ curl -sS -m 10 -o /dev/null -w '%{http_code}' https://example.com
+curl: (28) Connection timed out after 10001 milliseconds
+http 000
+exit 28
+$ curl -sS -m 10 -o /dev/null -w '%{http_code}' https://registry-1.docker.io/v2/
+curl: (28) Connection timed out after 10000 milliseconds
+http 000
+exit 28
+$ curl -sS -m 10 -o /dev/null -w '%{http_code}' https://ghcr.io/v2/
+curl: (28) Connection timed out after 10001 milliseconds
+http 000
+exit 28
+$ curl -sS -m 10 -o /dev/null -w '%{http_code}' https://quay.io/v2/
+curl: (28) Connection timeout after 10000 ms
+http 000
+exit 28
+$ curl -sS -m 10 -o /dev/null -w '%{http_code}' https://dl-cdn.alpinelinux.org/
+E1211 18:55:23.766134  562645 round_tripper.go:63] CancelRequest not implemented by *transport.trackedTransport
+curl: (28) Connection timed out after 10001 milliseconds
+http 000
+exit 28
+$ curl -sS -m 10 -o /dev/null -w '%{http_code}' https://registry.npmjs.org/
+E1211 18:57:22.228108  563352 round_tripper.go:63] CancelRequest not implemented by *transport.trackedTransport
+curl: (28) Connection timed out after 10001 milliseconds
+http 000
+exit 28
+$ getent hosts registry-1.docker.io (DNS works, routing doesn't)
+IPV6  registry-1.docker.io  registry-1.docker.io
+$ curl -sS -m 10 -o /dev/null -w '%{http_code}' https://MIRROR/v2/   (private ECR through the VPC endpoint; 401 means reachable, auth required)
+http 401
+exit 0
+$ getent hosts MIRROR
+X.X.X.X   MIRROR  MIRROR
+## image pull from the mirror by the kubelet (this pod's image)
+MIRROR/core-872-airgap/dind-suite@sha256:a5c3582ffa73c9d0b3e54c3fb7621b73653dcc10af8f646915348a526eb130ce

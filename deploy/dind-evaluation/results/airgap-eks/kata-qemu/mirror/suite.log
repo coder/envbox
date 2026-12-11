@@ -1,0 +1,45 @@
+pod/dind-suite-kata-qemu condition met
+pod_ready_seconds=22
+docker 29.9.2
+kind v0.33.0 go1.26.7 linux/amd64
+0.87.0
+v24.24.0
+guest kernel: 6.18.62
+Results: /work/results/kata-mirror
+Engine:  docker
+Level 1: docker commands
+  pass    0.12s  engine-reachable
+  pass    0.50s  pull-image
+  pass    0.36s  run-container
+  fail   10.37s  outbound-network
+  pass    1.35s  run-detached
+  pass    0.10s  exec-into-container
+  pass    0.06s  published-port
+  pass    0.63s  named-volume-persists
+  pass    0.31s  memory-limit-enforced
+  pass    0.36s  cpu-limit-enforced
+  pass    0.36s  network-namespace-isolated
+Level 2: image builds
+  pass    0.88s  build-image
+  pass    0.92s  multi-stage-build
+  pass    0.37s  run-built-image
+  pass    0.16s  buildx-available
+Level 3: Compose and nested tools
+  pass    0.95s  compose-service-networking
+  pass  137.16s  devcontainer-up-image
+  fail  122.33s  devcontainer-feature-build
+  pass    2.69s  devcontainer-compose
+  fail  430.71s  kind-create-cluster-kmsg-workaround
+17/20 checks passed
+  FAILED level 1 outbound-network: wget: download timed out
+  FAILED level 3 devcontainer-feature-build: --------------------
+ERROR: failed to build: failed to solve: process "/bin/sh -c cp -ar /tmp/build-features-src/common-utils_0 /tmp/dev-container-features  && chmod -R 0755 /tmp/dev-container-features/common-utils_0  && cd /tmp/dev-container-features/common-utils_0  && chmod +x ./devcontainer-features-install.sh  && ./devcontainer-features-install.sh  && rm -rf /tmp/dev-container-features/common-utils_0" did not complete successfully: exit code: 1
+[2026-12-11T19:17:59.160Z] Exit code 1
+Error: Command failed: docker buildx build --load --build-arg BUILDKIT_INLINE_CACHE=1 --build-context dev_containers_feature_content_source=/tmp/devcontainercli-root/container-features/0.87.0-1797016557392 --build-arg _DEV_CONTAINERS_BASE_IMAGE=MIRROR/docker.io/library/alpine:3.20 --build-arg _DEV_CONTAINERS_IMAGE_USER=root --build-arg _DEV_CONTAINERS_FEATURE_CONTENT_SOURCE=dev_container_feature_content_temp --target dev_containers_target_stage -f /tmp/devcontainercli-root/container-features/0.87.0-1797016557392/Dockerfile.extended -t vsc-dindeval-1025-17769-dc-feature-c4946b2fce83cf1f7e77fa66075d952e34bc3f5e6c17c002254eb5a7a7212525-features /tmp/tmp.heNmxvehtN/devcontainer-data/empty-folder
+{"outcome":"error","message":"Command failed: docker buildx build --load --build-arg BUILDKIT_INLINE_CACHE=1 --build-context dev_containers_feature_content_source=/tmp/devcontainercli-root/container-features/0.87.0-1797016557392 --build-arg _DEV_CONTAINERS_BASE_IMAGE=MIRROR/docker.io/library/alpine:3.20 --build-arg _DEV_CONTAINERS_IMAGE_USER=root --build-arg _DEV_CONTAINERS_FEATURE_CONTENT_SOURCE=dev_container_feature_content_temp --target dev_containers_target_stage -f /tmp/devcontainercli-root/container-features/0.87.0-1797016557392/Dockerfile.extended -t vsc-dindeval-1025-17769-dc-feature-c4946b2fce83cf1f7e77fa66075d952e34bc3f5e6c17c002254eb5a7a7212525-features /tmp/tmp.heNmxvehtN/devcontainer-data/empty-folder","description":"An error occurred setting up the container."}
+  FAILED level 3 kind-create-cluster-kmsg-workaround: • Ensuring node image (kindest/node:v1.37.0) 🖼️  ...
+ ✗ Ensuring node image (kindest/node:v1.37.0) 🖼️
+ERROR: failed to create cluster: failed to pull image "kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5": command "docker pull kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5" failed with error: exit status 1
+Command Output: Error response from daemon: failed to resolve reference "docker.io/kindest/node@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5": failed to do request: Head "https://registry-1.docker.io/v2/kindest/node/manifests/sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5": dial tcp X.X.X.X:443: i/o timeout
+command terminated with exit code 1
+exit 0

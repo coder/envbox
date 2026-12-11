@@ -1,0 +1,4 @@
+date_utc=2026-12-11T17:11:58Z
+cli=Coder v2.39.6+598972d Tue Dec  8 19:41:25 UTC 2026
+server=v2.39.6+598972d
+template=nitro template_version=adventurous_mann91 build_status=running agents=demo,main

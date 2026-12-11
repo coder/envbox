@@ -1,0 +1,5 @@
+docker 29.9.2
+kind v0.33.0 go1.26.7 linux/amd64
+0.87.0
+v24.24.0
+guest kernel: 6.18.62

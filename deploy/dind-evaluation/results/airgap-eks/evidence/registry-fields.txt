@@ -1,0 +1,56 @@
+## kubectl explain kubevirt.spec (registry fields)
+  certificateRotateStrategy	<Object>
+  configuration	<Object>
+  customizeComponents	<Object>
+  imagePullPolicy	<string>
+  imagePullSecrets	<[]Object>
+  imageRegistry	<string>
+  imageTag	<string>
+  infra	<Object>
+  monitorAccount	<string>
+  monitorNamespace	<string>
+  productComponent	<string>
+  productName	<string>
+  productVersion	<string>
+  serviceMonitorNamespace	<string>
+  synchronizationPlacement	<Object>
+  synchronizationPort	<string>
+  uninstallStrategy	<string>
+  workloadUpdateStrategy	<Object>
+  workloads	<Object>
+## kubectl explain cdi.spec (top-level fields; no registry field)
+  certConfig	<Object>
+  cloneStrategyOverride	<string>
+  enum: copy, snapshot, csi-clone
+  config	<Object>
+  customizeComponents	<Object>
+  imagePullPolicy	<string>
+  enum: Always, IfNotPresent, Never
+  infra	<Object>
+  priorityClass	<string>
+  uninstallStrategy	<string>
+  enum: RemoveWorkloads, BlockUninstallIfWorkloadsExist
+  workload	<Object>
+## cdi-operator env *_IMAGE
+CONTROLLER_IMAGE=MIRROR/quay.io/kubevirt/cdi-controller:v1.67.0
+IMPORTER_IMAGE=MIRROR/quay.io/kubevirt/cdi-importer:v1.67.0
+CLONER_IMAGE=MIRROR/quay.io/kubevirt/cdi-cloner:v1.67.0
+OVIRT_POPULATOR_IMAGE=MIRROR/quay.io/kubevirt/cdi-importer:v1.67.0
+APISERVER_IMAGE=MIRROR/quay.io/kubevirt/cdi-apiserver:v1.67.0
+UPLOAD_SERVER_IMAGE=MIRROR/quay.io/kubevirt/cdi-uploadserver:v1.67.0
+UPLOAD_PROXY_IMAGE=MIRROR/quay.io/kubevirt/cdi-uploadproxy:v1.67.0
+## cdi-operator image
+MIRROR/quay.io/kubevirt/cdi-operator:v1.67.0
+## KubeVirt status registry
+MIRROR/quay.io/kubevirt v1.10.0
+## kata-deploy rendered images (helm get manifest)
+      6               image: MIRROR/quay.io/kata-containers/kata-deploy:4.4.0
+      1               image: MIRROR/quay.io/kata-containers/kubectl@sha256:00b3b82858f957f45c66a72b1eaee40920c11e6372426c2efab52828faeef2d7
+## every image of every pod in the cluster, by registry
+     22 MIRROR
+     30 EKS-ADDON-MIRROR
+## images not from a private ECR registry
+none
+## kata-deploy hook images (helm get hooks)
+      2           image: MIRROR/ghcr.io/kata-containers/k8s-job-dispatcher:0.3.0
+      1           image: MIRROR/quay.io/kata-containers/kubectl@sha256:00b3b82858f957f45c66a72b1eaee40920c11e6372426c2efab52828faeef2d7

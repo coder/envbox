@@ -1,0 +1,10 @@
+# EBS CSI VolumeSnapshotClass so CDI can use snapshot-based ("smart") clones.
+apiVersion: snapshot.storage.k8s.io/v1
+kind: VolumeSnapshotClass
+metadata:
+  name: ebs-csi
+driver: ebs.csi.aws.com
+deletionPolicy: Delete
+parameters:
+  tagSpecification_1: "project=proj-dind-evaluation"
+  tagSpecification_2: "ticket=CORE-872"

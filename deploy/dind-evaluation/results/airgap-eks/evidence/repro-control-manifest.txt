@@ -1,0 +1,8 @@
+no hosts entry:
+135.44 s
+with containers.dev -> 127.0.0.1:
+0.54 s
+{
+  "disallowedFeatures": [],
+  "featureAdvisories": []
+}

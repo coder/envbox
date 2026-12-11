@@ -1,0 +1,5 @@
+timing.jsonl           plain    create   N=5 p50=37.0 p95=37.8 min=15 max=38 all=[38, 37, 37, 37, 15]
+timing.jsonl           envbox   create   N=5 p50=41.0 p95=48.8 min=39 max=49 all=[49, 39, 48, 41, 40]
+restart.jsonl          envbox   restart  N=5 p50=23.0 p95=31.0 min=23 max=32 all=[32, 23, 23, 23, 27]
+restart.jsonl          plain    restart  N=5 p50=5.0 p95=8.4 min=4 max=9 all=[9, 5, 4, 5, 6]
+timing-pinned.jsonl    plain    create   N=5 p50=10.0 p95=23.2 min=10 max=24 all=[24, 10, 10, 20, 10]

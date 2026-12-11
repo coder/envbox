@@ -1,0 +1,10 @@
+{"runtime":"plain","mode":"create","round":1,"lifecycle":"ready","wall_s":30.2,"build_s":13,"connected_s":23,"ready_s":23,"nodes":3}
+{"runtime":"kata_fc","mode":"create","round":1,"lifecycle":"ready","wall_s":16.8,"build_s":2,"connected_s":14,"ready_s":14,"nodes":3}
+{"runtime":"plain","mode":"create","round":2,"lifecycle":"ready","wall_s":16.8,"build_s":1,"connected_s":14,"ready_s":14,"nodes":3}
+{"runtime":"kata_fc","mode":"create","round":2,"lifecycle":"ready","wall_s":20.3,"build_s":2,"connected_s":18,"ready_s":18,"nodes":3}
+{"runtime":"plain","mode":"create","round":3,"lifecycle":"ready","wall_s":16.8,"build_s":1,"connected_s":13,"ready_s":13,"nodes":3}
+{"runtime":"kata_fc","mode":"create","round":3,"lifecycle":"ready","wall_s":22.7,"build_s":2,"connected_s":13,"ready_s":13,"nodes":3}
+{"runtime":"plain","mode":"create","round":4,"lifecycle":"ready","wall_s":15.6,"build_s":2,"connected_s":13,"ready_s":13,"nodes":3}
+{"runtime":"kata_fc","mode":"create","round":4,"lifecycle":"ready","wall_s":21.5,"build_s":1,"connected_s":18,"ready_s":19,"nodes":3}
+{"runtime":"plain","mode":"create","round":5,"lifecycle":"ready","wall_s":16.8,"build_s":2,"connected_s":14,"ready_s":14,"nodes":3}
+{"runtime":"kata_fc","mode":"create","round":5,"lifecycle":"ready","wall_s":18.0,"build_s":1,"connected_s":14,"ready_s":15,"nodes":3}

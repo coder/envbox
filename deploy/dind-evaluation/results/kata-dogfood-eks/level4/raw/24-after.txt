@@ -1,0 +1,14 @@
+the server is running a development version of Coder (v2.40.1-devel+cf1aa7c287)
+docker_info_rc=0
+image_id=
+volume=core872-l4-persist
+marker=l4-1797008787-27576
+run_rc=0
+image_run_rc=125
+vsc-coder-16501171b99410a3c45670c2393882c63fca0ca319d89a5c3f48672fec889697-features-uid:latest 747517fb82a8
+alpine:3.20 bf8527eb54c3
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          2         1         11.66GB   7.803MB (0%)
+Containers      1         0         56.11MB   56.11MB (100%)
+Local Volumes   3         2         3.345GB   20B (0%)
+Build Cache     0         0         0B        0B

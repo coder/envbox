@@ -1,0 +1,21 @@
+{"record": "workspace-context", "coder": "true", "template": "coder-kata", "agent": "dev"}
+{"level":1,"check":"engine-reachable","status":"pass","seconds":0.29,"detail":""}
+{"level":1,"check":"pull-image","status":"pass","seconds":0.45,"detail":""}
+{"level":1,"check":"run-container","status":"pass","seconds":3.62,"detail":""}
+{"level":1,"check":"outbound-network","status":"pass","seconds":0.63,"detail":""}
+{"level":1,"check":"run-detached","status":"pass","seconds":2.63,"detail":""}
+{"level":1,"check":"exec-into-container","status":"pass","seconds":0.14,"detail":""}
+{"level":1,"check":"published-port","status":"pass","seconds":0.11,"detail":""}
+{"level":1,"check":"named-volume-persists","status":"pass","seconds":1.20,"detail":""}
+{"level":1,"check":"memory-limit-enforced","status":"pass","seconds":0.72,"detail":""}
+{"level":1,"check":"cpu-limit-enforced","status":"pass","seconds":0.71,"detail":""}
+{"level":1,"check":"network-namespace-isolated","status":"pass","seconds":0.72,"detail":""}
+{"level":2,"check":"build-image","status":"pass","seconds":0.96,"detail":""}
+{"level":2,"check":"multi-stage-build","status":"pass","seconds":0.95,"detail":""}
+{"level":2,"check":"run-built-image","status":"pass","seconds":0.65,"detail":""}
+{"level":2,"check":"buildx-available","status":"pass","seconds":0.24,"detail":""}
+{"level":3,"check":"compose-service-networking","status":"pass","seconds":1.92,"detail":""}
+{"level":3,"check":"devcontainer-up-image","status":"pass","seconds":2.79,"detail":""}
+{"level":3,"check":"devcontainer-feature-build","status":"pass","seconds":11.90,"detail":""}
+{"level":3,"check":"devcontainer-compose","status":"pass","seconds":4.23,"detail":""}
+{"level":3,"check":"kind-create-cluster-kmsg-workaround","status":"pass","seconds":49.03,"detail":""}

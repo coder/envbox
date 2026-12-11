@@ -1,0 +1,53 @@
+# CORE-872 Option A: run the dind evaluation suite inside a Nitro Sandbox.
+# Based on aws-samples/sample-eks-nitro-sandbox
+# examples/ci-cd/docker-builds/deploy/hello-docker.yaml (commit 9296413).
+#
+# Shortcuts compared with the sample, all for a quick evaluation run:
+# - readOnlyRootFilesystem is off so the run script can `apk add` bash,
+#   python3, Node and the devcontainer CLI into the dind image.
+# - Sized at 4 vCPU and 8 GiB to roughly match the 4-CPU dogfood pods.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: dind-suite
+  labels:
+    app: dind-suite
+  annotations:
+    karpenter.sh/do-not-disrupt: "true"
+spec:
+  runtimeClassName: isolated-sandbox
+  automountServiceAccountToken: false
+  terminationGracePeriodSeconds: 0
+  containers:
+    - name: dind
+      image: public.ecr.aws/docker/library/docker:29.9.2-dind
+      securityContext:
+        privileged: true
+      args: ["dockerd", "--host=unix:///var/run/docker.sock"]
+      readinessProbe:
+        exec:
+          command: ["docker", "info"]
+        initialDelaySeconds: 5
+        periodSeconds: 5
+        failureThreshold: 30
+      volumeMounts:
+        - name: docker-storage
+          mountPath: /var/lib/docker
+        - name: run
+          mountPath: /run
+        - name: work
+          mountPath: /work
+      resources:
+        requests:
+          cpu: "4"
+          memory: 8Gi
+        limits:
+          cpu: "4"
+          memory: 8Gi
+  volumes:
+    - name: docker-storage
+      emptyDir: {}
+    - name: run
+      emptyDir: {}
+    - name: work
+      emptyDir: {}
