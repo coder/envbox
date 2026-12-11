@@ -1,0 +1,21 @@
+{"record": "workspace-context", "coder": "true", "template": "", "agent": "main"}
+{"level":1,"check":"engine-reachable","status":"pass","seconds":0.04,"detail":""}
+{"level":1,"check":"pull-image","status":"pass","seconds":0.58,"detail":""}
+{"level":1,"check":"run-container","status":"pass","seconds":0.24,"detail":""}
+{"level":1,"check":"outbound-network","status":"pass","seconds":0.21,"detail":""}
+{"level":1,"check":"run-detached","status":"pass","seconds":1.08,"detail":""}
+{"level":1,"check":"exec-into-container","status":"pass","seconds":0.07,"detail":""}
+{"level":1,"check":"published-port","status":"pass","seconds":0.03,"detail":""}
+{"level":1,"check":"named-volume-persists","status":"pass","seconds":0.49,"detail":""}
+{"level":1,"check":"memory-limit-enforced","status":"pass","seconds":0.21,"detail":""}
+{"level":1,"check":"cpu-limit-enforced","status":"pass","seconds":0.21,"detail":""}
+{"level":1,"check":"network-namespace-isolated","status":"pass","seconds":0.23,"detail":""}
+{"level":2,"check":"build-image","status":"pass","seconds":0.40,"detail":""}
+{"level":2,"check":"multi-stage-build","status":"pass","seconds":0.28,"detail":""}
+{"level":2,"check":"run-built-image","status":"pass","seconds":0.20,"detail":""}
+{"level":2,"check":"buildx-available","status":"pass","seconds":0.06,"detail":""}
+{"level":3,"check":"compose-service-networking","status":"pass","seconds":0.58,"detail":""}
+{"level":3,"check":"devcontainer-up-image","status":"fail","seconds":0.35,"detail":"Error: Command failed: docker run --sig-proxy=false -a STDOUT -a STDERR --mount type=bind,source=/home/coder/tmp/tmp.Ugu7PV9Fb4/dindeval-3009-24555-dc-image,target=/workspaces/dindeval-3009-24555-dc-image -l dindeval.id=dindeval-3009-24555 -l dindeval.config=dc-image --entrypoint /bin/sh -l devcontainer.metadata=[] alpine:3.20 -c echo Container started\ntrap \"exit 0\" 15\nexec \"$@\"\nwhile sleep 1 & wait $!; do :; done -\n{\"outcome\":\"error\",\"message\":\"Command failed: docker run --sig-proxy=false -a STDOUT -a STDERR --mount type=bind,source=/home/coder/tmp/tmp.Ugu7PV9Fb4/dindeval-3009-24555-dc-image,target=/workspaces/dindeval-3009-24555-dc-image -l dindeval.id=dindeval-3009-24555 -l dindeval.config=dc-image --entrypoint /bin/sh -l devcontainer.metadata=[] alpine:3.20 -c echo Container started\\ntrap \\\"exit 0\\\" 15\\n\\nexec \\\"$@\\\"\\nwhile sleep 1 & wait $!; do :; done -\",\"description\":\"An error occurred setting up the container.\"}"}
+{"level":3,"check":"devcontainer-feature-build","status":"fail","seconds":11.60,"detail":"Error: Command failed: docker run --sig-proxy=false -a STDOUT -a STDERR --mount type=bind,source=/home/coder/tmp/tmp.Ugu7PV9Fb4/dindeval-3009-24555-dc-feature,target=/workspaces/dindeval-3009-24555-dc-feature -l dindeval.id=dindeval-3009-24555 -l dindeval.config=dc-feature --entrypoint /bin/sh vsc-dindeval-3009-24555-dc-feature-960aed97924164422cee4efb979aad1ceb25daf9367c41136c94866c9b0acd77-features -c echo Container started\ntrap \"exit 0\" 15\nexec \"$@\"\nwhile sleep 1 & wait $!; do :; done -\n{\"outcome\":\"error\",\"message\":\"Command failed: docker run --sig-proxy=false -a STDOUT -a STDERR --mount type=bind,source=/home/coder/tmp/tmp.Ugu7PV9Fb4/dindeval-3009-24555-dc-feature,target=/workspaces/dindeval-3009-24555-dc-feature -l dindeval.id=dindeval-3009-24555 -l dindeval.config=dc-feature --entrypoint /bin/sh vsc-dindeval-3009-24555-dc-feature-960aed97924164422cee4efb979aad1ceb25daf9367c41136c94866c9b0acd77-features -c echo Container started\\ntrap \\\"exit 0\\\" 15\\n\\nexec \\\"$@\\\"\\nwhile sleep 1 & wait $!; do :; done -\",\"description\":\"An error occurred setting up the container.\"}"}
+{"level":3,"check":"devcontainer-compose","status":"pass","seconds":1.47,"detail":""}
+{"level":3,"check":"kind-create-cluster-kmsg-workaround","status":"pass","seconds":37.35,"detail":""}

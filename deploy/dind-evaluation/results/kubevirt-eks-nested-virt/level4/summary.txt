@@ -1,0 +1,6 @@
+ping	pass	5.4s	❗ You are connected via a DERP relay, not directly (p2p)
+prep	pass	1.8s	kind: /home/coder/.local/bin/kind kind v0.33.0 go1.26.7 linux/amd64;devcontainer: /usr/local/bin/devcontainer 0.87.0;docker: 29.1.3;
+21	pass	83.5s	20/20 suite checks passed (want 20); suite exit 0; user coder; ping relayed
+22	pass	2.0s	sub-agent demo connected; coder ssh l4-kubevirt-golden.demo rc 0
+23	pass	3.8s	curl via coder port-forward --tcp 58671:8080 returned the nginx page
+24	pass	249.1s	docker after start true, image kept true, volume file kept true; start 45.9s (CLI), agent ready 74.8s after start, state running ready

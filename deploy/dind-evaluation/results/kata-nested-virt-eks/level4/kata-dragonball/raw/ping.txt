@@ -1,0 +1,17 @@
+✔ preferred DERP region: 999 (Coder Embedded Relay)
+✔ sent local data to Coder networking coordinator
+✔ received remote agent data from Coder networking coordinator
+    preferred DERP region: 999 (Coder Embedded Relay)
+    endpoints: <ip>:14233, <ip>:57640, <ip>:57640
+✔ Wireguard handshake 0s ago
+
+pong from l4-kata-dragonball.main proxied via DERP(Coder Embedded Relay) in 4ms
+pong from l4-kata-dragonball.main proxied via DERP(Coder Embedded Relay) in 5ms
+pong from l4-kata-dragonball.main proxied via DERP(Coder Embedded Relay) in 4ms
+pong from l4-kata-dragonball.main proxied via DERP(Coder Embedded Relay) in 4ms
+pong from l4-kata-dragonball.main proxied via DERP(Coder Embedded Relay) in 14ms
+❗ You are connected via a DERP relay, not directly (p2p)
+   https://coder.com/docs/@v2.39.6/admin/networking/troubleshooting#common-problems-with-direct-connections
+-------------------------------------------------------------------------------------------
+WORKSPACE                TOTAL  SUCCESSFUL  MIN         AVG         MAX          VARIANCE  
+l4-kata-dragonball.main      5           5  4.107749ms  6.189259ms  13.634749ms  17.383µs  

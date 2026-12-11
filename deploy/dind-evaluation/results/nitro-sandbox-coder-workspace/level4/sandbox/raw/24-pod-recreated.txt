@@ -1,0 +1,4 @@
+== 17:16:46 after check 24
+NAME                                      READY   STATUS    RESTARTS   AGE     IP                NODE                  NOMINATED NODE   READINESS GATES
+coder-admin-l4-sandbox-54c6455984-ch2n6   2/2     Running   0          2m43s   <ip>   i-03c7eabacef639271   <none>           <none>
+guest_uptime=153.32

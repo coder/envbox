@@ -134,3 +134,37 @@ Cluster side:
   Docker 27.5.1 and overlay2, so it presumably avoids virtio-fs for Docker's
   data, but its template isn't readable to us.
 - Network policy and egress controls, air-gapped installation, and GKE.
+
+## Level 4 run (2026-12-11)
+
+Run against our own Coder v2.39.6 over HTTP, behind a load balancer limited
+by source IP, with the `coder` CLI on a workstation outside the cluster.
+Details, raw output and the template diff are in [`level4/`](level4/README.md).
+The template now keeps Docker's block volume as a persistent claim outside
+`start_count`, so images and volumes survive stop and start.
+
+| # | Check | QEMU | Cloud Hypervisor | Dragonball |
+|---|---|---|---|---|
+| 21 | `coder-ssh-suite` | pass, 20/20 | pass, 20/20 | pass, 20/20 |
+| 22 | `devcontainer-subagent` | pass | pass | pass |
+| 23 | `coder-port-forward` | pass | pass | pass |
+| 24 | `restart-persistence` | pass | pass | pass |
+
+- `coder ping` was relayed through DERP for every runtime; there is no
+  direct UDP path from outside to the pods.
+- The suite needs `TMPDIR` on the shared home volume (`$HOME/tmp`). With the
+  default `/tmp`, the two dev container checks fail, because the bind-mount
+  source isn't visible to the sidecar's `dockerd`.
+
+Startup with the persistent template (N=5, warm nodes, agent ready from build
+creation):
+
+| Runtime | Create p50 / p95 | Restart p50 / p95 |
+|---|---|---|
+| kata-qemu | 17 / 17.8 s | 19 / 26.4 s |
+| kata-clh | 17 / 18.8 s | 12 / 12.0 s |
+| kata-dragonball | 18 / 19.8 s | 13 / 15.4 s |
+| plain pod, no Docker | 12 / 15.6 s | 4 / 5.6 s |
+
+The earlier run with an ephemeral Docker volume measured create p50 19 to
+20 s against 14 s for a plain pod. The persistent volume doesn't slow create.

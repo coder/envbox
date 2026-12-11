@@ -1,0 +1,28 @@
+uid=1000(coder) gid=1000(coder) groups=1000(coder),996(docker)
+Results: /home/coder/core872-l4/suite
+Engine:  docker
+Level 1: docker commands
+  pass    0.15s  engine-reachable
+  pass    0.39s  pull-image
+  pass    0.40s  run-container
+  pass    0.40s  outbound-network
+  pass    1.55s  run-detached
+  pass    0.13s  exec-into-container
+  pass    0.09s  published-port
+  pass    0.86s  named-volume-persists
+  pass    0.39s  memory-limit-enforced
+  pass    0.40s  cpu-limit-enforced
+  pass    0.45s  network-namespace-isolated
+Level 2: image builds
+  pass    1.11s  build-image
+  pass    1.03s  multi-stage-build
+  pass    0.48s  run-built-image
+  pass    0.24s  buildx-available
+Level 3: Compose and nested tools
+  pass    1.13s  compose-service-networking
+  pass    2.13s  devcontainer-up-image
+  pass   14.21s  devcontainer-feature-build
+  pass    3.11s  devcontainer-compose
+  pass   51.00s  kind-create-cluster-kmsg-workaround
+
+20/20 checks passed

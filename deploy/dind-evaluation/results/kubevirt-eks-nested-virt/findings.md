@@ -147,3 +147,36 @@ Cluster side:
 - The Dev Containers sub-agent.
 - GKE (nested virtualization exists there, but wasn't tested).
 - Air-gapped installation (CDI would need a mirrored image).
+
+## Level 4 run (2026-12-11)
+
+Run against our own Coder v2.39.6 over HTTP, behind a load balancer limited
+by source IP, with the `coder` CLI on a workstation outside the cluster. The
+template is `kubevirt-golden`: each workspace clones a pre-built golden
+DataVolume (Docker, the devcontainer CLI and Node preinstalled) instead of
+importing a cloud image and installing at boot. Details, raw output and the
+template diff are in [`level4/`](level4/README.md).
+
+| # | Check | Result |
+|---|---|---|
+| 21 | `coder-ssh-suite` | pass, 20/20 |
+| 22 | `devcontainer-subagent` | pass |
+| 23 | `coder-port-forward` | pass |
+| 24 | `restart-persistence` | pass (agent ready 75 s after start) |
+
+`coder ping` was relayed through DERP.
+
+Startup (N=5, warm nodes, agent ready from build creation):
+
+| Workspace | Create p50 / p95 | Restart p50 / p95 |
+|---|---|---|
+| kubevirt-golden | 149 / 156 s | 26 / 36 s |
+| plain pod, no Docker | 14 / 15.8 s | 4 / 4.8 s |
+| KubeVirt cloud image (earlier run, N=3) | 131 / 134.6 s | 29 / 29.9 s |
+
+- **The golden image is slower to create, not faster.** CDI uses a snapshot
+  clone on EBS: it takes a fresh EBS snapshot of the golden disk and restores
+  a new volume for every workspace. The first clone took 358 s, about 290 s
+  of it the clone. Building the golden image took 2.5 minutes.
+- A faster create needs a different clone path, for example a storage class
+  with fast volume cloning or a pool of pre-cloned volumes. Not tested.

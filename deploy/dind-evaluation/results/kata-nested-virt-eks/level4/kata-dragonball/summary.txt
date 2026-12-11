@@ -1,0 +1,6 @@
+ping	pass	6.0s	❗ You are connected via a DERP relay, not directly (p2p)
+prep	pass	1.4s	kind: /home/coder/.local/bin/kind kind v0.33.0 go1.26.7 linux/amd64;devcontainer: /home/coder/.local/node/bin/devcontainer 0.87.0;docker: 29.9.2;
+21	pass	64.7s	20/20 suite checks passed (want 20); suite exit 0; user coder; ping relayed
+22	pass	4.3s	sub-agent demo connected; coder ssh l4-kata-dragonball.demo rc 0
+23	pass	3.0s	curl via coder port-forward --tcp 43935:8080 returned the nginx page
+24	pass	37.0s	docker after start true, image kept true, volume file kept true; start 4.3s (CLI), agent ready 27.4s after start, state running ready

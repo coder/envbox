@@ -131,3 +131,36 @@ Cluster side:
   sparse, shared by every container image on the node).
 - The Dev Containers sub-agent.
 - Air-gapped installation.
+
+## Level 4 run (2026-12-11)
+
+Same cluster and Coder setup as the [QEMU, Cloud Hypervisor and Dragonball
+Level 4 run](../kata-nested-virt-eks/level4/README.md), with a dedicated
+`kata-fc` node. Details and raw output are in [`level4/`](level4/README.md).
+
+| # | Check | Result |
+|---|---|---|
+| 21 | `coder-ssh-suite` | fail, 18/20 (`devcontainer-up-image`, `devcontainer-feature-build`) |
+| 22 | `devcontainer-subagent` | fail (the `demo` dev container goes to `error`) |
+| 23 | `coder-port-forward` | pass |
+| 24 | `restart-persistence` | pass (Docker's block volume is kept) |
+
+- **Fails by design with a dind sidecar.** Firecracker has no shared
+  filesystem, so Kata copies each filesystem volume into a separate tmpfs per
+  container. `/home/coder` in the workspace container and in the `dind`
+  sidecar are different 2 GiB tmpfs mounts, so a file written in one is
+  missing in the other. Dev container bind mounts fail, and home writes never
+  reach the EBS volume, so home doesn't persist. Docker in the same container
+  as the agent would avoid this; not tested.
+- The in-pod run (suite and `dockerd` in one container) passed 20 of 20, so
+  the Level 4 total doesn't match it.
+- The node still needs the layer re-fetch workaround: EKS containerd
+  discards unpacked layers, so each image pulled for the workspace has to be
+  fetched again with `ctr content fetch` before Firecracker can use it. The
+  node was tainted so other pods stay off it.
+- In the Level 4 run the agent took about 48 minutes to connect; the cause
+  wasn't isolated. The timing rounds below were normal.
+
+Startup with the persistent template (N=5, warm node): create p50 19 s /
+p95 20 s, restart 11 / 12 s, against a plain pod at 12 / 15.6 s and
+4 / 5.6 s. The earlier ephemeral-volume run measured create p50 15 s.

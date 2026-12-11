@@ -1,0 +1,22 @@
+== 2026-12-11T17:03:21Z EBS-in-sandbox evidence
+product_name=c6a.enclave
+6.18.62
+dm-0 loop0 loop1 loop2 loop3 loop4 loop5 loop6 loop7 vda vdb vdc vdd vde vdf 
+/dev/vdd /home/coder ext4 rw,context="system_u:object_r:data_t:s0:c78,c278",relatime 0 0
+/dev/vdf /var/lib/docker ext4 rw,context="system_u:object_r:data_t:s0:c78,c278",relatime 0 0
+Filesystem                Size      Used Available Use% Mounted on
+/dev/vdf                 29.4G     72.3M     29.3G   0% /var/lib/docker
+/dev/vdd                  9.7G    208.5M      9.5G   2% /home/coder
+driver= root= backing=null
+failed to connect to the docker API at unix:///var/run/docker.sock; check if the path is correct and if the daemon is running: dial unix /var/run/docker.sock: connect: no such file or directory
+command terminated with exit code 1
+TMPDIR=
+drwxr-xr-x+ 1 root root 28 Dec 11 17:03 .
+run-ok
+driver=overlayfs root=/var/lib/docker status=[["driver-type","io.containerd.snapshotter.v1"]]
+Encountered an error running "coder ssh", see "coder ssh --help" for more information
+error: multiple agents found, please specify the agent name, available agents: [demo main]
+Try running:
+	$ ssh demo.l4-sandbox.admin
+	$ ssh main.l4-sandbox.admin
+

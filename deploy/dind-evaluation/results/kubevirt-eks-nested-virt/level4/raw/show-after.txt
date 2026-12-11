@@ -1,0 +1,20 @@
+WARN: Failed to get devcontainers for agent main: GET http://<coder-host>/api/v2/workspaceagents/deba6f7c-4d43-46a1-801c-efce9c4780e0/containers?label=devcontainer.config_file%3D&label=devcontainer.local_folder%3D: unexpected status code 500: Could not get containers
+	Error: run docker inspect: exit status 1: error: no such object: 7a0a08b9c60a280592a8311d3d0ebbfe232f71713a8ead67f8a777b8b92241be: exit status 1
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ admin/l4-kubevirt-golden (running since 1m51s) kubevirt-golden:lively_tran77                               │
+├────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ RESOURCE                        STATUS       HEALTH     VERSION          ACCESS                            │
+├────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ coder_devcontainer.demo                                                                                    │
+├────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ kubernetes_manifest.root                                                                                   │
+├────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ kubernetes_manifest.vm                                                                                     │
+├────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ kubernetes_secret_v1.agent                                                                                 │
+│ └─ main (linux, amd64)          ⦿ connected  ✔ healthy  v2.39.6+598972d  coder ssh l4-kubevirt-golden.main │
+│    └─ Open Ports                                                                                           │
+│       └─ 46149/tcp                                                                                         │
+├────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ kubernetes_secret_v1.cloudinit                                                                             │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────────┘

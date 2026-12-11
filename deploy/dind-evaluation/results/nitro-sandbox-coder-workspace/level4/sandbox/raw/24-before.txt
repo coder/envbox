@@ -1,0 +1,12 @@
+docker.io/library/busybox:1.36.1
+image_id=sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662
+docker_root=/var/lib/docker
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          4         1         1.437GB   1.424GB (99%)
+Containers      1         1         62.93MB   0B (0%)
+Local Volumes   1         0         18B       18B (100%)
+Build Cache     17        0         170.2MB   158MB
+kindest/node:<none> a1ed56cfb0e7
+alpine:3.20 d9e853e87e55
+nginx:1.27-alpine 65645c7bb6a0
+busybox:1.36.1 73aaf090f3d8

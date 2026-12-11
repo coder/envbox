@@ -119,3 +119,38 @@ Cluster side:
 - `coder ssh` and the dashboard: the access URL is in-cluster only, so the
   suite ran through `kubectl exec`. A real deployment needs a reachable
   access URL.
+
+## Level 4 run (2026-12-11)
+
+Run against our own Coder v2.39.6 over HTTP, behind an Auto Mode NLB limited
+by source IP, with the `coder` CLI on a workstation outside the cluster. The
+template now puts the sidecar's `/var/lib/docker` on a persistent EBS claim
+instead of `emptyDir`. Details, raw output and the template diff are in
+[`level4/`](level4/README.md).
+
+| # | Check | Result |
+|---|---|---|
+| 21 | `coder-ssh-suite` | pass, 20/20 |
+| 22 | `devcontainer-subagent` | pass |
+| 23 | `coder-port-forward` | pass |
+| 24 | `restart-persistence` | pass (CLI start 5.1 s, agent ready 25.6 s after start) |
+
+- **EBS works inside the sandbox.** The Docker claim reaches the guest as a
+  virtio block device (`/dev/vdf`, ext4), and Docker runs `overlayfs` on it.
+  After stop and start the pod and sandbox VM are new, and the pulled image
+  and the named volume's file are still there.
+- `coder ping` was relayed through DERP.
+- The suite needs `TMPDIR` on the shared home volume, as with Kata's dind
+  sidecar. The run copy of the template sets `TMPDIR=/home/coder/tmp`.
+
+Startup with the persistent template (N=5, agent ready from build creation):
+
+| Runtime | Create p50 / p95 | Restart p50 / p95 |
+|---|---|---|
+| Nitro Sandbox with Docker | 19 / 52.6 s | 20 / 54.8 s |
+| plain pod, no Docker | 12 / 33 s | 13 / 13.8 s |
+
+The overhead is about 7 s at p50, the same as the earlier `emptyDir` run
+(17 s against 10 s). The p95 values come from single outliers (61 s and
+63 s): Auto Mode removes a node when a stop or delete empties it, so the next
+start can wait for a new node.

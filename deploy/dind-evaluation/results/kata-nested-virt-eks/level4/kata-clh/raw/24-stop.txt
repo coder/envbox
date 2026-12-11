@@ -1,0 +1,73 @@
+=== ✔ Queued [0ms]
+==> ⧗ Running
+==> ⧗ Running
+=== ✔ Running [75ms]
+==> ⧗ Setting up
+=== ✔ Setting up [57ms]
+==> ⧗ Initializing Terraform Directory
+2026-12-11 17:40:25.829Z Initializing the backend...
+2026-12-11 17:40:25.830Z Initializing provider plugins...
+2026-12-11 17:40:25.830Z Finding matching versions for provider: coder/coder, version_constraint: "2.20.0"
+2026-12-11 17:40:25.856Z Finding matching versions for provider: hashicorp/kubernetes, version_constraint: "3.5.0"
+2026-12-11 17:40:25.962Z Installing provider version: coder/coder v2.20.0...
+2026-12-11 17:40:26.177Z Installed provider version: coder/coder v2.20.0 (signed by a HashiCorp partnerkey_id: 93C75807601AA0EC)
+2026-12-11 17:40:26.241Z Installing provider version: hashicorp/kubernetes v3.5.0...
+2026-12-11 17:40:26.721Z Installed provider version: hashicorp/kubernetes v3.5.0 (signed by HashiCorp)
+2026-12-11 17:40:26.721Z Partner and community providers are signed by their developers.
+If you'd like to know more about provider signing, you can read about it here:
+https://developer.hashicorp.com/terraform/cli/plugins/signing
+2026-12-11 17:40:26.721Z Terraform has created a lock file .terraform.lock.hcl to record the provider
+selections it made above. Include this file in your version control repository
+so that Terraform can guarantee to make the same selections by default when
+you run "terraform init" in the future.
+2026-12-11 17:40:26.721Z Terraform has been successfully initialized!
+2026-12-11 17:40:26.721Z You may now begin working with Terraform. Try running "terraform plan" to see
+any changes that are required for your infrastructure. All Terraform commands
+should now work.
+
+If you ever set or change modules or backend configuration for Terraform,
+rerun this command to reinitialize your working directory. If you forget, other
+commands will detect it and remind you to do so if necessary.
+=== ✔ Initializing Terraform Directory [928ms]
+==> ⧗ Planning Infrastructure
+2026-12-11 17:40:27.037Z data.coder_workspace.me: Refreshing...
+2026-12-11 17:40:27.037Z data.coder_workspace_owner.me: Refreshing...
+2026-12-11 17:40:27.037Z data.coder_parameter.devcontainer_demo: Refreshing...
+2026-12-11 17:40:27.037Z data.coder_parameter.runtime: Refreshing...
+2026-12-11 17:40:27.038Z data.coder_workspace.me: Refresh complete after 0s [id=ba449c82-c80f-442d-8c04-d6196df062a1]
+2026-12-11 17:40:27.038Z data.coder_workspace_owner.me: Refresh complete after 0s [id=71f5ce0b-f96d-4d2e-985c-7a37651ceaf9]
+2026-12-11 17:40:27.038Z data.coder_parameter.devcontainer_demo: Refresh complete after 0s [id=80edd572-17a2-4914-b8db-1fa76af0c359]
+2026-12-11 17:40:27.038Z data.coder_parameter.runtime: Refresh complete after 0s [id=ba0c2c7c-85c9-417f-8a0d-e0c3fc9b6db7]
+2026-12-11 17:40:27.040Z kubernetes_persistent_volume_claim_v1.docker[0]: Refreshing state... [id=coder-workspaces/coder-admin-l4-kata-clh-docker]
+2026-12-11 17:40:27.040Z kubernetes_persistent_volume_claim_v1.home: Refreshing state... [id=coder-workspaces/coder-admin-l4-kata-clh-home]
+2026-12-11 17:40:27.041Z coder_agent.main: Refreshing state... [id=a66f37fb-045c-45b4-9115-b02949ab212f]
+2026-12-11 17:40:27.042Z coder_agent.main: Refresh complete [id=a66f37fb-045c-45b4-9115-b02949ab212f]
+2026-12-11 17:40:27.045Z coder_devcontainer.demo[0]: Refreshing state... [id=629ab55b-4386-49aa-a3e6-f138ea6a15d3]
+2026-12-11 17:40:27.046Z coder_devcontainer.demo[0]: Refresh complete [id=629ab55b-4386-49aa-a3e6-f138ea6a15d3]
+2026-12-11 17:40:27.054Z kubernetes_persistent_volume_claim_v1.docker[0]: Refresh complete [id=coder-workspaces/coder-admin-l4-kata-clh-docker]
+2026-12-11 17:40:27.084Z kubernetes_persistent_volume_claim_v1.home: Refresh complete [id=coder-workspaces/coder-admin-l4-kata-clh-home]
+2026-12-11 17:40:27.099Z kubernetes_deployment_v1.workspace[0]: Refreshing state... [id=coder-workspaces/coder-admin-l4-kata-clh]
+2026-12-11 17:40:27.126Z kubernetes_deployment_v1.workspace[0]: Refresh complete [id=coder-workspaces/coder-admin-l4-kata-clh]
+2026-12-11 17:40:27.137Z coder_agent.main: Drift detected (update)
+2026-12-11 17:40:27.137Z kubernetes_persistent_volume_claim_v1.home: Drift detected (update)
+2026-12-11 17:40:27.137Z kubernetes_persistent_volume_claim_v1.docker[0]: Drift detected (update)
+2026-12-11 17:40:27.137Z kubernetes_deployment_v1.workspace[0]: Drift detected (update)
+2026-12-11 17:40:27.137Z coder_devcontainer.demo[0]: Plan to delete
+2026-12-11 17:40:27.137Z kubernetes_deployment_v1.workspace[0]: Plan to delete
+2026-12-11 17:40:27.137Z Plan: 0 to add, 0 to change, 2 to destroy.
+=== ✔ Planning Infrastructure [608ms]
+==> ⧗ Stopping workspace
+2026-12-11 17:40:27.393Z Terraform 1.17.2
+2026-12-11 17:40:27.563Z coder_devcontainer.demo[0]: Plan to delete
+2026-12-11 17:40:27.563Z kubernetes_deployment_v1.workspace[0]: Plan to delete
+2026-12-11 17:40:27.616Z coder_devcontainer.demo[0]: Destroying... [id=629ab55b-4386-49aa-a3e6-f138ea6a15d3]
+2026-12-11 17:40:27.616Z coder_devcontainer.demo[0]: Destruction complete after 0s
+2026-12-11 17:40:27.633Z kubernetes_deployment_v1.workspace[0]: Destroying... [id=coder-workspaces/coder-admin-l4-kata-clh]
+2026-12-11 17:40:27.664Z kubernetes_deployment_v1.workspace[0]: Destruction complete after 0s
+2026-12-11 17:40:27.667Z Apply complete! Resources: 0 added, 0 changed, 2 destroyed.
+2026-12-11 17:40:27.667Z Outputs: 0
+=== ✔ Stopping workspace [770ms]
+==> ⧗ Cleaning Up
+=== ✔ Cleaning Up [29ms]
+
+The l4-kata-clh workspace has been stopped at Dec 11 17:40:28!
