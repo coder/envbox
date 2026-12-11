@@ -1,0 +1,9 @@
+16:57:52Z workspace core872-l4-smoke, outdir <redacted>, coder https://<coder-host> (CLI /tmp/coder.u63ERi/coder)
+16:57:53Z start state: running ready
+16:57:54Z main agent target: core872-l4-smoke.dev
+16:58:00Z check ping coder-ping: pass (5.8s) ❗ You are connected via a DERP relay, not directly (p2p)
+16:58:04Z check prep tools: pass (3.6s) kind: /home/coder/.local/bin/kind kind v0.33.0 go1.26.7 linux/amd64;devcontainer: /opt/mise/data/installs/npm-devcontainers-cli/0.87.0/node_modules/.bin/devcontainer 0.87.0;docker: 27.5.1;
+16:59:45Z check 21 coder-ssh-suite: pass (100.9s) 20/20 suite checks passed (want 20); suite exit 0; user coder; ping relayed
+17:06:06Z check 22 devcontainer-subagent: pass (380.7s) sub-agent coder connected; coder ssh core872-l4-smoke.coder rc 0
+17:06:27Z check 23 coder-port-forward: pass (21.2s) curl via coder port-forward --tcp 40207:8080 returned the nginx page
+17:09:35Z check 24 restart-persistence: fail (187.8s) docker after start true, image kept false, volume file kept true; start 36.8s (CLI), agent ready 97.4s after start, state running ready

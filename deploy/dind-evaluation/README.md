@@ -63,9 +63,36 @@ Each run writes two files:
     `/dev/kmsg`);
   - engine version and security options.
 
+`results.jsonl` also starts with one record that isn't a check, so it isn't
+counted in the totals: `{"record": "workspace-context", ...}` with the Coder
+agent's `CODER`, `CODER_WORKSPACE_TEMPLATE_NAME` and
+`CODER_WORKSPACE_AGENT_NAME` (empty outside a Coder workspace). Anything that
+scores results counts only rows with a `check` field. Results from before
+this record keep their totals.
+
 The suite can't see the node side of the security shape: privileged pods,
 node runtime installs, cluster operators, and instance-type requirements. Each
 candidate's `findings.md` must record those by hand.
+
+## Level 4: Coder workspace
+
+Levels 1 to 3 run inside the workspace, where a session that came in through
+`kubectl exec` looks the same as one through `coder ssh`. Level 4 is run by a
+driver from **outside the cluster** with the `coder` CLI, against a real
+Coder workspace. It applies only to the VM and microVM options (Kata,
+Nitro Sandboxes, KubeVirt, GKE Sandbox).
+
+| # | Check | Passes when |
+|---|---|---|
+| 21 | `coder-ssh-suite` | `coder ssh` connects, and this suite, copied in and run in that session as the workspace user (`-k -c`), gets the same totals as the option's in-pod run. `coder ping` records whether the connection is direct or relayed. |
+| 22 | `devcontainer-subagent` | A dev container started through the Dev Containers integration shows a connected sub-agent, and `coder ssh <workspace>.<sub-agent>` works. A template without a dev container fails this check. |
+| 23 | `coder-port-forward` | `docker run -d -p 8080:80` nginx in the workspace, then `coder port-forward --tcp` and `curl` from outside return the nginx page. |
+| 24 | `restart-persistence` | After pulling an image and writing a file to a named volume, `coder stop` and `coder start`: Docker works, and the image and the file are still there. Docker's data must be on a persistent volume. |
+
+Each Level 4 run is stored under `results/<candidate>/level4/`, with a
+`README.md` (Coder version, how Coder was reached, template changes),
+`level4.jsonl` (one line per check), and the suite's own `results.jsonl` and
+`security-shape.txt` from check 21.
 
 ## Results
 

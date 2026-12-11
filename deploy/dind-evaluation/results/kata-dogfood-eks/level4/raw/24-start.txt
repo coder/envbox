@@ -1,0 +1,321 @@
+the server is running a development version of Coder (v2.40.1-devel+cf1aa7c287)
+=== ✔ Queued [0ms]
+==> ⧗ Running
+==> ⧗ Running
+=== ✔ Running [268ms]
+==> ⧗ Setting up
+=== ✔ Setting up [82ms]
+==> ⧗ Initializing Terraform Directory
+2026-12-11 17:07:39.841Z Initializing the backend...
+2026-12-11 17:07:39.842Z Initializing modules...
+2026-12-11 17:07:39.930Z Initializing provider plugins...
+2026-12-11 17:07:39.930Z hashicorp/kubernetes: Reusing version 3.5.0 from the dependency lock file
+2026-12-11 17:07:39.964Z coder/coder: Reusing version 2.20.0 from the dependency lock file
+2026-12-11 17:07:39.979Z hashicorp/random: Reusing version 3.9.1 from the dependency lock file
+2026-12-11 17:07:39.994Z hashicorp/http: Reusing version 3.6.3 from the dependency lock file
+2026-12-11 17:07:40.007Z hashicorp/aws: Reusing version 6.72.0 from the dependency lock file
+2026-12-11 17:07:40.112Z Installing provider version: hashicorp/kubernetes v3.5.0...
+2026-12-11 17:07:40.904Z Installed provider version: hashicorp/kubernetes v3.5.0 (signed by HashiCorp)
+2026-12-11 17:07:40.917Z coder/coder v2.20.0: Using from the shared cache directory
+2026-12-11 17:07:41.028Z Installing provider version: hashicorp/random v3.9.1...
+2026-12-11 17:07:41.314Z Installed provider version: hashicorp/random v3.9.1 (signed by HashiCorp)
+2026-12-11 17:07:41.398Z Installing provider version: hashicorp/http v3.6.3...
+2026-12-11 17:07:41.703Z Installed provider version: hashicorp/http v3.6.3 (signed by HashiCorp)
+2026-12-11 17:07:41.759Z Installing provider version: hashicorp/aws v6.72.0...
+2026-12-11 17:07:50.070Z Installed provider version: hashicorp/aws v6.72.0 (signed by HashiCorp)
+2026-12-11 17:07:50.070Z Terraform has been successfully initialized!
+2026-12-11 17:07:50.070Z You may now begin working with Terraform. Try running "terraform plan" to see
+any changes that are required for your infrastructure. All Terraform commands
+should now work.
+
+If you ever set or change modules or backend configuration for Terraform,
+rerun this command to reinitialize your working directory. If you forget, other
+commands will detect it and remind you to do so if necessary.
+=== ✔ Initializing Terraform Directory [10268ms]
+==> ⧗ Planning Infrastructure
+2026-12-11 17:07:54.293Z data.coder_workspace_tags.tags: Refreshing...
+2026-12-11 17:07:54.293Z module.codex.module.coder_utils.data.coder_workspace_owner.me: Refreshing...
+2026-12-11 17:07:54.295Z module.codex.module.coder_utils.data.coder_workspace.me: Refreshing...
+2026-12-11 17:07:54.295Z data.coder_parameter.cpu_cores: Refreshing...
+2026-12-11 17:07:54.295Z module.codex.data.coder_workspace.me: Refreshing...
+2026-12-11 17:07:54.295Z data.coder_parameter.ide_choices: Refreshing...
+2026-12-11 17:07:54.295Z data.coder_parameter.repo_base_dir: Refreshing...
+2026-12-11 17:07:54.295Z data.coder_parameter.memory_tier: Refreshing...
+2026-12-11 17:07:54.296Z module.codex.module.coder_utils.data.coder_workspace_owner.me: Refresh complete after 0s [id=bd5b2a45-84ab-4d75-b317-1ce8011d11dc]
+2026-12-11 17:07:54.296Z data.coder_workspace_tags.tags: Refresh complete after 0s [id=3b6fed00-9d25-4b9b-ba20-b6e6430bd794]
+2026-12-11 17:07:54.296Z data.coder_parameter.devcontainer_autostart: Refreshing...
+2026-12-11 17:07:54.298Z data.coder_parameter.location: Refreshing...
+2026-12-11 17:07:54.298Z data.coder_parameter.cpu_cores: Refresh complete after 0s [id=c594f73a-69d1-4420-bf9d-db11857a10f8]
+2026-12-11 17:07:54.298Z data.coder_parameter.memory_tier: Refresh complete after 0s [id=a3e6613e-d78c-42c3-8a88-ee817121d005]
+2026-12-11 17:07:54.298Z module.codex.module.coder_utils.data.coder_workspace.me: Refresh complete after 0s [id=398f1e01-7ee9-45de-86d2-ad7597a6265b]
+2026-12-11 17:07:54.299Z module.codex.data.coder_workspace.me: Refresh complete after 0s [id=398f1e01-7ee9-45de-86d2-ad7597a6265b]
+2026-12-11 17:07:54.301Z data.coder_external_auth.github: Refreshing...
+2026-12-11 17:07:54.301Z data.coder_workspace.me: Refreshing...
+2026-12-11 17:07:54.302Z data.coder_parameter.disk_size: Refreshing...
+2026-12-11 17:07:54.302Z data.coder_parameter.repo_base_dir: Refresh complete after 0s [id=b2c5c6df-c564-444c-a107-f6f90b2e53fc]
+2026-12-11 17:07:54.302Z module.codex.data.coder_workspace_owner.me: Refreshing...
+2026-12-11 17:07:54.303Z data.coder_parameter.image_type: Refreshing...
+2026-12-11 17:07:54.303Z data.coder_parameter.devcontainer_autostart: Refresh complete after 0s [id=3594715b-182e-4e60-8cc3-8b12ae0e7d6f]
+2026-12-11 17:07:54.303Z data.coder_workspace_owner.me: Refreshing...
+2026-12-11 17:07:54.303Z data.coder_parameter.location: Refresh complete after 0s [id=1b51f1dc-01db-4f74-a7aa-8dec193a762d]
+2026-12-11 17:07:54.303Z data.coder_parameter.ide_choices: Refresh complete after 0s [id=b48a2276-dc00-4a7f-b41f-408b581acc18]
+2026-12-11 17:07:54.304Z data.coder_external_auth.github: Refresh complete after 0s [id=github]
+2026-12-11 17:07:54.309Z data.coder_parameter.image_type: Refresh complete after 0s [id=e3f169a4-9b60-4a9e-b199-6186b37e6306]
+2026-12-11 17:07:54.309Z data.coder_workspace.me: Refresh complete after 0s [id=398f1e01-7ee9-45de-86d2-ad7597a6265b]
+2026-12-11 17:07:54.309Z module.codex.data.coder_workspace_owner.me: Refresh complete after 0s [id=bd5b2a45-84ab-4d75-b317-1ce8011d11dc]
+2026-12-11 17:07:54.309Z data.coder_parameter.disk_size: Refresh complete after 0s [id=c868706b-7bcf-487d-978b-7e335ea63dbb]
+2026-12-11 17:07:54.309Z data.coder_workspace_owner.me: Refresh complete after 0s [id=bd5b2a45-84ab-4d75-b317-1ce8011d11dc]
+2026-12-11 17:07:54.592Z module.claude-code[0].data.coder_workspace.me: Refreshing...
+2026-12-11 17:07:54.592Z data.coder_workspace_preset.location["af-south-1"]: Refreshing...
+2026-12-11 17:07:54.592Z module.coder-login[0].data.coder_workspace.me: Refreshing...
+2026-12-11 17:07:54.592Z module.git-config[0].data.coder_workspace_owner.me: Refreshing...
+2026-12-11 17:07:54.592Z data.coder_workspace_preset.location["us-east-2"]: Refreshing...
+2026-12-11 17:07:54.594Z data.coder_workspace_preset.location["ap-southeast-2"]: Refreshing...
+2026-12-11 17:07:54.594Z module.claude-code[0].data.coder_workspace.me: Refresh complete after 0s [id=398f1e01-7ee9-45de-86d2-ad7597a6265b]
+2026-12-11 17:07:54.594Z data.coder_workspace_preset.location["us-east-2"]: Refresh complete after 0s [id=Ohio]
+2026-12-11 17:07:54.595Z module.git-config[0].data.coder_workspace_owner.me: Refresh complete after 0s [id=bd5b2a45-84ab-4d75-b317-1ce8011d11dc]
+2026-12-11 17:07:54.595Z data.coder_workspace_preset.location["af-south-1"]: Refresh complete after 0s [id=Cape Town]
+2026-12-11 17:07:54.597Z data.coder_workspace_preset.location["ap-southeast-2"]: Refresh complete after 0s [id=Sydney]
+2026-12-11 17:07:54.598Z module.claude-code[0].data.coder_workspace_owner.me: Refreshing...
+2026-12-11 17:07:54.598Z module.coder-login[0].data.coder_workspace.me: Refresh complete after 0s [id=398f1e01-7ee9-45de-86d2-ad7597a6265b]
+2026-12-11 17:07:54.598Z data.coder_workspace_preset.location["eu-central-1"]: Refreshing...
+2026-12-11 17:07:54.598Z data.coder_workspace_preset.location["ap-southeast-7"]: Refreshing...
+2026-12-11 17:07:54.600Z module.cursor[0].data.coder_workspace.me: Refreshing...
+2026-12-11 17:07:54.600Z module.cursor[0].data.coder_workspace_owner.me: Refreshing...
+2026-12-11 17:07:54.602Z module.cursor[0].data.coder_workspace.me: Refresh complete after 0s [id=398f1e01-7ee9-45de-86d2-ad7597a6265b]
+2026-12-11 17:07:54.602Z module.claude-code[0].module.coder_utils.data.coder_workspace.me: Refreshing...
+2026-12-11 17:07:54.602Z data.coder_workspace_preset.location["eu-central-1"]: Refresh complete after 0s [id=Frankfurt]
+2026-12-11 17:07:54.602Z module.coder-login[0].data.coder_workspace_owner.me: Refreshing...
+2026-12-11 17:07:54.602Z module.cursor[0].data.coder_workspace_owner.me: Refresh complete after 0s [id=bd5b2a45-84ab-4d75-b317-1ce8011d11dc]
+2026-12-11 17:07:54.603Z data.coder_workspace_preset.location["ap-southeast-7"]: Refresh complete after 0s [id=Bangkok]
+2026-12-11 17:07:54.603Z module.git-config[0].data.coder_workspace.me: Refreshing...
+2026-12-11 17:07:54.603Z module.claude-code[0].data.coder_workspace_owner.me: Refresh complete after 0s [id=bd5b2a45-84ab-4d75-b317-1ce8011d11dc]
+2026-12-11 17:07:54.605Z module.cursor[0].module.vscode-desktop-core.data.coder_workspace.me: Refreshing...
+2026-12-11 17:07:54.605Z module.claude-code[0].module.coder_utils.data.coder_workspace.me: Refresh complete after 0s [id=398f1e01-7ee9-45de-86d2-ad7597a6265b]
+2026-12-11 17:07:54.605Z module.git-config[0].data.coder_workspace.me: Refresh complete after 0s [id=398f1e01-7ee9-45de-86d2-ad7597a6265b]
+2026-12-11 17:07:54.606Z module.claude-code[0].module.coder_utils.data.coder_workspace_owner.me: Refreshing...
+2026-12-11 17:07:54.606Z module.cursor[0].module.vscode-desktop-core.data.coder_workspace_owner.me: Refreshing...
+2026-12-11 17:07:54.606Z module.coder-login[0].data.coder_workspace_owner.me: Refresh complete after 0s [id=bd5b2a45-84ab-4d75-b317-1ce8011d11dc]
+2026-12-11 17:07:54.609Z module.git-config[0].data.coder_parameter.user_email[0]: Refreshing...
+2026-12-11 17:07:54.609Z module.devcontainers-cli[0].module.coder_utils.data.coder_workspace_owner.me: Refreshing...
+2026-12-11 17:07:54.609Z module.devcontainers-cli[0].module.coder_utils.data.coder_workspace.me: Refreshing...
+2026-12-11 17:07:54.609Z module.cursor[0].module.vscode-desktop-core.data.coder_workspace.me: Refresh complete after 0s [id=398f1e01-7ee9-45de-86d2-ad7597a6265b]
+2026-12-11 17:07:54.610Z module.claude-code[0].module.coder_utils.data.coder_workspace_owner.me: Refresh complete after 0s [id=bd5b2a45-84ab-4d75-b317-1ce8011d11dc]
+2026-12-11 17:07:54.610Z module.cursor[0].module.vscode-desktop-core.data.coder_workspace_owner.me: Refresh complete after 0s [id=bd5b2a45-84ab-4d75-b317-1ce8011d11dc]
+2026-12-11 17:07:54.612Z module.devcontainers-cli[0].module.coder_utils.data.coder_workspace_owner.me: Refresh complete after 0s [id=bd5b2a45-84ab-4d75-b317-1ce8011d11dc]
+2026-12-11 17:07:54.612Z module.git-config[0].data.coder_parameter.username[0]: Refreshing...
+2026-12-11 17:07:54.612Z module.devcontainers-cli[0].module.coder_utils.data.coder_workspace.me: Refresh complete after 0s [id=398f1e01-7ee9-45de-86d2-ad7597a6265b]
+2026-12-11 17:07:54.612Z module.git-config[0].data.coder_parameter.user_email[0]: Refresh complete after 0s [id=0b2992b5-ff6a-4f1a-b8ec-383337e8cc31]
+2026-12-11 17:07:54.624Z module.dotfiles[0].data.coder_parameter.dotfiles_uri[0]: Refreshing...
+2026-12-11 17:07:54.624Z module.git-config[0].data.coder_parameter.username[0]: Refresh complete after 0s [id=5e8e12fd-7fbb-4b03-8a73-3e4ceac93ea2]
+2026-12-11 17:07:54.624Z module.dotfiles[0].data.coder_parameter.dotfiles_branch[0]: Refreshing...
+2026-12-11 17:07:54.625Z module.dotfiles[0].data.coder_parameter.dotfiles_uri[0]: Refresh complete after 0s [id=28514900-bd3d-4dac-a28b-170498caf250]
+2026-12-11 17:07:54.633Z module.dotfiles[0].data.coder_parameter.dotfiles_branch[0]: Refresh complete after 0s [id=3e0934bc-3b59-4f6e-8aea-a223c99e9a95]
+2026-12-11 17:07:54.635Z coder_agent.dev: Refreshing state... [id=f94263a3-2c7b-4b1c-9a59-4958704cd527]
+2026-12-11 17:07:54.638Z coder_agent.dev: Refresh complete [id=f94263a3-2c7b-4b1c-9a59-4958704cd527]
+2026-12-11 17:07:54.659Z coder_script.go-cache-cleanup-cron: Refreshing state... [id=7a0f7c38-418d-4ff6-80b9-ec849590b34f]
+2026-12-11 17:07:54.659Z coder_app.claude: Refreshing state... [id=4b7e7b23-bd30-480a-ab1d-8ed0635bba76]
+2026-12-11 17:07:54.660Z coder_script.boundary_config_setup: Refreshing state... [id=4d3fe0a0-40ec-4f14-b1c6-1e9d10f63929]
+2026-12-11 17:07:54.663Z coder_app.claude: Refresh complete [id=4b7e7b23-bd30-480a-ab1d-8ed0635bba76]
+2026-12-11 17:07:54.663Z coder_script.boundary_config_setup: Refresh complete [id=4d3fe0a0-40ec-4f14-b1c6-1e9d10f63929]
+2026-12-11 17:07:54.665Z coder_script.go-cache-cleanup-cron: Refresh complete [id=7a0f7c38-418d-4ff6-80b9-ec849590b34f]
+2026-12-11 17:07:54.666Z coder_app.codex: Refreshing state... [id=26d66c98-d8c5-49b8-9e6f-a7beb9630c18]
+2026-12-11 17:07:54.667Z coder_script.install-acp-adapters: Refreshing state... [id=8e142481-a55a-4b09-b7ef-f1f93d6c5f48]
+2026-12-11 17:07:54.667Z coder_script.gh-token-refresh-cron: Refreshing state... [id=26a9c8cd-22c9-448b-bf5a-e3be5b71e356]
+2026-12-11 17:07:54.668Z coder_app.codex: Refresh complete [id=26d66c98-d8c5-49b8-9e6f-a7beb9630c18]
+2026-12-11 17:07:54.669Z coder_script.install-acp-adapters: Refresh complete [id=8e142481-a55a-4b09-b7ef-f1f93d6c5f48]
+2026-12-11 17:07:54.669Z coder_script.gh-token-refresh-cron: Refresh complete [id=26a9c8cd-22c9-448b-bf5a-e3be5b71e356]
+2026-12-11 17:07:54.672Z coder_script.install-deps: Refreshing state... [id=35708a70-9f82-4c78-b868-de8ef018bb64]
+2026-12-11 17:07:54.675Z coder_app.agent_browser: Refreshing state... [id=3e6e5dcf-1da9-4ecc-9ff7-886d24cfc893]
+2026-12-11 17:07:54.675Z coder_script.install-deps: Refresh complete [id=35708a70-9f82-4c78-b868-de8ef018bb64]
+2026-12-11 17:07:54.677Z coder_app.agent_browser: Refresh complete [id=3e6e5dcf-1da9-4ecc-9ff7-886d24cfc893]
+2026-12-11 17:07:54.746Z module.portabledesktop.coder_script.portabledesktop: Refreshing state... [id=8c63386f-7f62-47ef-802e-1a21dff85578]
+2026-12-11 17:07:54.749Z module.codex.coder_env.ai_gateway_session_token[0]: Refreshing state... [id=03ea1b84-0200-4ebe-85af-9620c71548fe]
+2026-12-11 17:07:54.749Z module.portabledesktop.coder_script.portabledesktop: Refresh complete [id=8c63386f-7f62-47ef-802e-1a21dff85578]
+2026-12-11 17:07:54.755Z module.codex.coder_env.ai_gateway_session_token[0]: Refresh complete [id=03ea1b84-0200-4ebe-85af-9620c71548fe]
+2026-12-11 17:07:54.763Z module.codex.module.coder_utils.coder_script.install_script: Refreshing state... [id=a37ac25b-fb90-490e-b760-5af06e69339e]
+2026-12-11 17:07:54.768Z module.codex.module.coder_utils.coder_script.install_script: Refresh complete [id=a37ac25b-fb90-490e-b760-5af06e69339e]
+2026-12-11 17:07:54.887Z data.aws_eks_cluster.workspace: Refreshing...
+2026-12-11 17:07:55.021Z data.aws_eks_cluster.workspace: Refresh complete after 0s [id=dogfood-ws-us-east-2]
+2026-12-11 17:07:55.114Z kubernetes_persistent_volume_claim_v1.disk: Refreshing state... [id=kata-workspaces/coder-398f1e01-7ee9-45de-86d2-ad7597a6265b-data]
+2026-12-11 17:07:55.485Z kubernetes_persistent_volume_claim_v1.disk: Refresh complete [id=kata-workspaces/coder-398f1e01-7ee9-45de-86d2-ad7597a6265b-data]
+2026-12-11 17:07:55.491Z coder_metadata.disk: Refreshing state... [id=4e0d8621-ec6f-4754-9381-28cd8431b494]
+2026-12-11 17:07:55.492Z coder_metadata.disk: Refresh complete [id=4e0d8621-ec6f-4754-9381-28cd8431b494]
+2026-12-11 17:07:55.574Z kubernetes_persistent_volume_claim_v1.disk: Drift detected (update)
+2026-12-11 17:07:55.574Z coder_agent.dev: Drift detected (update)
+2026-12-11 17:07:55.574Z module.mux[0].random_password.mux_auth_token: Plan to create
+2026-12-11 17:07:55.574Z coder_agent.dev: Plan to replace
+2026-12-11 17:07:55.574Z module.git-config[0].coder_env.git_commmiter_email[0]: Plan to create
+2026-12-11 17:07:55.574Z module.coder-login[0].coder_env.coder_url: Plan to create
+2026-12-11 17:07:55.574Z module.personalize[0].coder_script.personalize: Plan to create
+2026-12-11 17:07:55.574Z module.git-clone[0].coder_script.git_clone: Plan to create
+2026-12-11 17:07:55.574Z module.dotfiles[0].coder_script.dotfiles: Plan to create
+2026-12-11 17:07:55.574Z module.git-config[0].coder_env.git_author_name: Plan to create
+2026-12-11 17:07:55.574Z module.coder-login[0].coder_env.coder_session_token: Plan to create
+2026-12-11 17:07:55.574Z module.git-config[0].coder_env.git_author_email[0]: Plan to create
+2026-12-11 17:07:55.574Z coder_script.go-cache-cleanup-cron: Plan to replace
+2026-12-11 17:07:55.574Z coder_script.boundary_config_setup: Plan to replace
+2026-12-11 17:07:55.574Z coder_app.claude: Plan to replace
+2026-12-11 17:07:55.574Z module.git-config[0].coder_script.git_user_config: Plan to create
+2026-12-11 17:07:55.574Z module.claude-code[0].coder_env.anthropic_base_url[0]: Plan to create
+2026-12-11 17:07:55.574Z module.git-config[0].coder_env.git_commmiter_name: Plan to create
+2026-12-11 17:07:55.574Z coder_script.install-acp-adapters: Plan to replace
+2026-12-11 17:07:55.574Z coder_app.codex: Plan to replace
+2026-12-11 17:07:55.574Z module.code-server[0].coder_script.code-server: Plan to create
+2026-12-11 17:07:55.575Z module.slackme[0].coder_script.install_slackme: Plan to create
+2026-12-11 17:07:55.575Z coder_script.gh-token-refresh-cron: Plan to replace
+2026-12-11 17:07:55.575Z coder_script.install-deps: Plan to replace
+2026-12-11 17:07:55.575Z module.cursor[0].module.vscode-desktop-core.coder_app.vscode-desktop: Plan to create
+2026-12-11 17:07:55.575Z module.code-server[0].coder_app.code-server: Plan to create
+2026-12-11 17:07:55.575Z module.mux[0].coder_app.mux: Plan to create
+2026-12-11 17:07:55.575Z coder_app.agent_browser: Plan to replace
+2026-12-11 17:07:55.575Z module.claude-code[0].module.coder_utils.coder_script.install_script: Plan to create
+2026-12-11 17:07:55.575Z module.devcontainers-cli[0].module.coder_utils.coder_script.install_script: Plan to create
+2026-12-11 17:07:55.575Z module.portabledesktop.coder_script.portabledesktop: Plan to replace
+2026-12-11 17:07:55.575Z module.codex.coder_env.ai_gateway_session_token[0]: Plan to replace
+2026-12-11 17:07:55.575Z module.mux[0].coder_script.mux: Plan to create
+2026-12-11 17:07:55.575Z module.codex.module.coder_utils.coder_script.install_script: Plan to replace
+2026-12-11 17:07:55.575Z kubernetes_pod_v1.workspace[0]: Plan to create
+2026-12-11 17:07:55.575Z coder_metadata.container_info[0]: Plan to create
+2026-12-11 17:07:55.575Z Plan: 34 to add, 0 to change, 12 to destroy.
+=== ✔ Planning Infrastructure [8649ms]
+==> ⧗ Commit quota
+2026-12-11 17:07:58.749Z Budget           —   10
+2026-12-11 17:07:58.749Z Credits consumed —   4
+=== ✔ Commit quota [12ms]
+==> ⧗ Starting workspace
+2026-12-11 17:07:58.788Z Terraform 1.17.2
+2026-12-11 17:08:01.499Z module.mux[0].random_password.mux_auth_token: Plan to create
+2026-12-11 17:08:01.499Z coder_agent.dev: Plan to replace
+2026-12-11 17:08:01.500Z module.git-config[0].coder_env.git_commmiter_email[0]: Plan to create
+2026-12-11 17:08:01.500Z module.coder-login[0].coder_env.coder_url: Plan to create
+2026-12-11 17:08:01.500Z module.personalize[0].coder_script.personalize: Plan to create
+2026-12-11 17:08:01.500Z module.git-clone[0].coder_script.git_clone: Plan to create
+2026-12-11 17:08:01.500Z module.dotfiles[0].coder_script.dotfiles: Plan to create
+2026-12-11 17:08:01.500Z module.git-config[0].coder_env.git_author_name: Plan to create
+2026-12-11 17:08:01.500Z module.coder-login[0].coder_env.coder_session_token: Plan to create
+2026-12-11 17:08:01.500Z module.git-config[0].coder_env.git_author_email[0]: Plan to create
+2026-12-11 17:08:01.500Z coder_script.go-cache-cleanup-cron: Plan to replace
+2026-12-11 17:08:01.500Z coder_script.boundary_config_setup: Plan to replace
+2026-12-11 17:08:01.500Z coder_app.claude: Plan to replace
+2026-12-11 17:08:01.500Z module.git-config[0].coder_script.git_user_config: Plan to create
+2026-12-11 17:08:01.500Z module.claude-code[0].coder_env.anthropic_base_url[0]: Plan to create
+2026-12-11 17:08:01.500Z module.git-config[0].coder_env.git_commmiter_name: Plan to create
+2026-12-11 17:08:01.500Z coder_script.install-acp-adapters: Plan to replace
+2026-12-11 17:08:01.500Z coder_app.codex: Plan to replace
+2026-12-11 17:08:01.500Z module.code-server[0].coder_script.code-server: Plan to create
+2026-12-11 17:08:01.500Z module.slackme[0].coder_script.install_slackme: Plan to create
+2026-12-11 17:08:01.500Z coder_script.gh-token-refresh-cron: Plan to replace
+2026-12-11 17:08:01.500Z coder_script.install-deps: Plan to replace
+2026-12-11 17:08:01.501Z module.cursor[0].module.vscode-desktop-core.coder_app.vscode-desktop: Plan to create
+2026-12-11 17:08:01.501Z module.code-server[0].coder_app.code-server: Plan to create
+2026-12-11 17:08:01.501Z module.mux[0].coder_app.mux: Plan to create
+2026-12-11 17:08:01.501Z coder_app.agent_browser: Plan to replace
+2026-12-11 17:08:01.501Z module.claude-code[0].module.coder_utils.coder_script.install_script: Plan to create
+2026-12-11 17:08:01.501Z module.devcontainers-cli[0].module.coder_utils.coder_script.install_script: Plan to create
+2026-12-11 17:08:01.501Z module.portabledesktop.coder_script.portabledesktop: Plan to replace
+2026-12-11 17:08:01.501Z module.codex.coder_env.ai_gateway_session_token[0]: Plan to replace
+2026-12-11 17:08:01.501Z module.mux[0].coder_script.mux: Plan to create
+2026-12-11 17:08:01.501Z module.codex.module.coder_utils.coder_script.install_script: Plan to replace
+2026-12-11 17:08:01.501Z kubernetes_pod_v1.workspace[0]: Plan to create
+2026-12-11 17:08:01.501Z coder_metadata.container_info[0]: Plan to create
+2026-12-11 17:08:01.639Z coder_script.install-deps: Destroying... [id=35708a70-9f82-4c78-b868-de8ef018bb64]
+2026-12-11 17:08:01.639Z module.codex.coder_env.ai_gateway_session_token[0]: Destroying... [id=03ea1b84-0200-4ebe-85af-9620c71548fe]
+2026-12-11 17:08:01.641Z coder_script.gh-token-refresh-cron: Destroying... [id=26a9c8cd-22c9-448b-bf5a-e3be5b71e356]
+2026-12-11 17:08:01.641Z module.portabledesktop.coder_script.portabledesktop: Destroying... [id=8c63386f-7f62-47ef-802e-1a21dff85578]
+2026-12-11 17:08:01.641Z coder_script.go-cache-cleanup-cron: Destroying... [id=7a0f7c38-418d-4ff6-80b9-ec849590b34f]
+2026-12-11 17:08:01.641Z coder_app.claude: Destroying... [id=4b7e7b23-bd30-480a-ab1d-8ed0635bba76]
+2026-12-11 17:08:01.642Z module.codex.module.coder_utils.coder_script.install_script: Destroying... [id=a37ac25b-fb90-490e-b760-5af06e69339e]
+2026-12-11 17:08:01.642Z coder_script.gh-token-refresh-cron: Destruction complete after 0s
+2026-12-11 17:08:01.642Z coder_app.codex: Destroying... [id=26d66c98-d8c5-49b8-9e6f-a7beb9630c18]
+2026-12-11 17:08:01.643Z coder_script.boundary_config_setup: Destroying... [id=4d3fe0a0-40ec-4f14-b1c6-1e9d10f63929]
+2026-12-11 17:08:01.644Z coder_app.agent_browser: Destroying... [id=3e6e5dcf-1da9-4ecc-9ff7-886d24cfc893]
+2026-12-11 17:08:01.653Z module.codex.module.coder_utils.coder_script.install_script: Destruction complete after 0s
+2026-12-11 17:08:01.654Z coder_script.install-acp-adapters: Destroying... [id=8e142481-a55a-4b09-b7ef-f1f93d6c5f48]
+2026-12-11 17:08:01.658Z module.codex.coder_env.ai_gateway_session_token[0]: Destruction complete after 0s
+2026-12-11 17:08:01.658Z coder_app.agent_browser: Destruction complete after 0s
+2026-12-11 17:08:01.658Z coder_app.codex: Destruction complete after 0s
+2026-12-11 17:08:01.658Z coder_script.boundary_config_setup: Destruction complete after 0s
+2026-12-11 17:08:01.658Z coder_script.install-acp-adapters: Destruction complete after 0s
+2026-12-11 17:08:01.659Z coder_script.install-deps: Destruction complete after 0s
+2026-12-11 17:08:01.659Z coder_script.go-cache-cleanup-cron: Destruction complete after 0s
+2026-12-11 17:08:01.659Z coder_app.claude: Destruction complete after 0s
+2026-12-11 17:08:01.659Z module.portabledesktop.coder_script.portabledesktop: Destruction complete after 0s
+2026-12-11 17:08:01.983Z coder_agent.dev: Destroying... [id=f94263a3-2c7b-4b1c-9a59-4958704cd527]
+2026-12-11 17:08:01.986Z coder_agent.dev: Destruction complete after 0s
+2026-12-11 17:08:01.988Z module.mux[0].random_password.mux_auth_token: Creating...
+2026-12-11 17:08:02.000Z coder_agent.dev: Creating...
+2026-12-11 17:08:02.004Z coder_agent.dev: Creation complete after 0s [id=ffa32e1d-4f1d-4119-a5f2-2ef2d7eaf85e]
+2026-12-11 17:08:02.016Z coder_script.install-acp-adapters: Creating...
+2026-12-11 17:08:02.024Z module.portabledesktop.coder_script.portabledesktop: Creating...
+2026-12-11 17:08:02.025Z coder_script.install-acp-adapters: Creation complete after 0s [id=b7676c85-b7f6-480b-a4df-287aebb6c840]
+2026-12-11 17:08:02.025Z coder_app.claude: Creating...
+2026-12-11 17:08:02.026Z coder_script.gh-token-refresh-cron: Creating...
+2026-12-11 17:08:02.027Z module.coder-login[0].coder_env.coder_url: Creating...
+2026-12-11 17:08:02.027Z module.dotfiles[0].coder_script.dotfiles: Creating...
+2026-12-11 17:08:02.028Z module.git-clone[0].coder_script.git_clone: Creating...
+2026-12-11 17:08:02.030Z module.slackme[0].coder_script.install_slackme: Creating...
+2026-12-11 17:08:02.031Z module.portabledesktop.coder_script.portabledesktop: Creation complete after 0s [id=a591a6ca-e8d4-4bb4-b5e7-49695005658d]
+2026-12-11 17:08:02.037Z module.git-clone[0].coder_script.git_clone: Creation complete after 0s [id=19742f2a-0426-45db-afd6-f36a5400f2d7]
+2026-12-11 17:08:02.042Z coder_script.gh-token-refresh-cron: Creation complete after 0s [id=2b88fe35-4770-4193-9efb-d9853604b0f6]
+2026-12-11 17:08:02.042Z coder_app.claude: Creation complete after 0s [id=0b34aaa2-8265-4d40-b514-a93709f763fa]
+2026-12-11 17:08:02.043Z module.dotfiles[0].coder_script.dotfiles: Creation complete after 0s [id=3733bc8d-e4d0-4357-b265-9f98f5844b87]
+2026-12-11 17:08:02.043Z module.slackme[0].coder_script.install_slackme: Creation complete after 0s [id=59435a18-d858-4161-ab7c-de07b3320d07]
+2026-12-11 17:08:02.043Z module.coder-login[0].coder_env.coder_url: Creation complete after 0s [id=166142f5-6d08-4fe0-b42a-ab5eb64fb7cd]
+2026-12-11 17:08:02.043Z coder_script.install-deps: Creating...
+2026-12-11 17:08:02.044Z module.coder-login[0].coder_env.coder_session_token: Creating...
+2026-12-11 17:08:02.055Z coder_app.agent_browser: Creating...
+2026-12-11 17:08:02.069Z coder_script.go-cache-cleanup-cron: Creating...
+2026-12-11 17:08:02.070Z coder_app.codex: Creating...
+2026-12-11 17:08:02.071Z coder_script.boundary_config_setup: Creating...
+2026-12-11 17:08:02.071Z module.devcontainers-cli[0].module.coder_utils.coder_script.install_script: Creating...
+2026-12-11 17:08:02.075Z coder_script.boundary_config_setup: Creation complete after 0s [id=66b9be54-c318-42e2-a6da-4b8e7a6fa3e4]
+2026-12-11 17:08:02.076Z coder_app.agent_browser: Creation complete after 0s [id=67b9c9ef-c149-48b2-bbb6-aff9915e5379]
+2026-12-11 17:08:02.076Z coder_script.install-deps: Creation complete after 0s [id=2d210b4d-62b7-445b-b03e-7d2ec0b69a63]
+2026-12-11 17:08:02.076Z module.coder-login[0].coder_env.coder_session_token: Creation complete after 0s [id=c6c8c1c3-f8de-49bc-a53b-297094e0e6d4]
+2026-12-11 17:08:02.076Z module.mux[0].random_password.mux_auth_token: Creation complete after 0s [id=none]
+2026-12-11 17:08:02.076Z module.devcontainers-cli[0].module.coder_utils.coder_script.install_script: Creation complete after 0s [id=80880854-565e-49b7-9993-8a0a70a78655]
+2026-12-11 17:08:02.124Z coder_script.go-cache-cleanup-cron: Creation complete after 0s [id=3b90f155-6a0f-4845-af29-215b8d8416af]
+2026-12-11 17:08:02.129Z module.cursor[0].module.vscode-desktop-core.coder_app.vscode-desktop: Creating...
+2026-12-11 17:08:02.130Z module.code-server[0].coder_script.code-server: Creating...
+2026-12-11 17:08:02.135Z coder_app.codex: Creation complete after 0s [id=e3f80239-19d3-4e79-bec3-ab24005eb3a7]
+2026-12-11 17:08:02.137Z module.code-server[0].coder_app.code-server: Creating...
+2026-12-11 17:08:02.145Z module.git-config[0].coder_env.git_commmiter_email[0]: Creating...
+2026-12-11 17:08:02.152Z module.git-config[0].coder_env.git_author_email[0]: Creating...
+2026-12-11 17:08:02.160Z module.personalize[0].coder_script.personalize: Creating...
+2026-12-11 17:08:02.172Z module.code-server[0].coder_script.code-server: Creation complete after 0s [id=7477c311-363c-4b55-9e91-1fad81b58cba]
+2026-12-11 17:08:02.173Z module.code-server[0].coder_app.code-server: Creation complete after 0s [id=3462f34f-05de-4e11-b57b-4ea4e303ea23]
+2026-12-11 17:08:02.224Z module.git-config[0].coder_env.git_author_name: Creating...
+2026-12-11 17:08:02.225Z module.claude-code[0].coder_env.anthropic_base_url[0]: Creating...
+2026-12-11 17:08:02.225Z module.git-config[0].coder_env.git_commmiter_name: Creating...
+2026-12-11 17:08:02.225Z module.git-config[0].coder_env.git_commmiter_email[0]: Creation complete after 0s [id=8324e4b9-d18d-4e8b-b44f-b20b9515a480]
+2026-12-11 17:08:02.225Z module.cursor[0].module.vscode-desktop-core.coder_app.vscode-desktop: Creation complete after 0s [id=4624e56e-e3a4-4b61-8887-12fed9dcd7d8]
+2026-12-11 17:08:02.226Z module.git-config[0].coder_env.git_author_email[0]: Creation complete after 0s [id=2208e9b8-4396-4228-8c46-ccae5ed16bff]
+2026-12-11 17:08:02.226Z module.personalize[0].coder_script.personalize: Creation complete after 0s [id=7713b1c7-36fc-481f-9c1f-d382cea95f4c]
+2026-12-11 17:08:02.228Z module.git-config[0].coder_script.git_user_config: Creating...
+2026-12-11 17:08:02.234Z module.codex.coder_env.ai_gateway_session_token[0]: Creating...
+2026-12-11 17:08:02.266Z module.git-config[0].coder_env.git_commmiter_name: Creation complete after 0s [id=e2566d9a-dbb8-426d-82bd-7278389e0508]
+2026-12-11 17:08:02.280Z module.git-config[0].coder_env.git_author_name: Creation complete after 0s [id=4ca3a426-647c-42a8-ad24-5173f66ef86a]
+2026-12-11 17:08:02.287Z module.claude-code[0].coder_env.anthropic_base_url[0]: Creation complete after 0s [id=b047276f-a91f-4800-b997-3a2d01e8c6c3]
+2026-12-11 17:08:02.287Z module.git-config[0].coder_script.git_user_config: Creation complete after 0s [id=e0df426f-83fd-4316-9af6-1d3b9b11ec0f]
+2026-12-11 17:08:02.287Z module.codex.coder_env.ai_gateway_session_token[0]: Creation complete after 0s [id=5270f43d-fd53-43b9-bc22-e7d5281d9165]
+2026-12-11 17:08:02.288Z module.codex.module.coder_utils.coder_script.install_script: Creating...
+2026-12-11 17:08:02.288Z module.claude-code[0].module.coder_utils.coder_script.install_script: Creating...
+2026-12-11 17:08:02.359Z module.mux[0].coder_app.mux: Creating...
+2026-12-11 17:08:02.360Z module.codex.module.coder_utils.coder_script.install_script: Creation complete after 0s [id=fada3190-1400-4ce2-907c-0be13995396c]
+2026-12-11 17:08:02.365Z module.mux[0].coder_script.mux: Creating...
+2026-12-11 17:08:02.367Z module.claude-code[0].module.coder_utils.coder_script.install_script: Creation complete after 0s [id=eeb23443-78bc-42a8-9518-4aa09e323926]
+2026-12-11 17:08:02.374Z module.mux[0].coder_app.mux: Creation complete after 0s [id=f85ba97e-3ec3-4b5f-9863-09ca68b74309]
+2026-12-11 17:08:02.382Z module.mux[0].coder_script.mux: Creation complete after 0s [id=87463f5b-92be-4f66-98cb-9791ff182dc2]
+2026-12-11 17:08:02.412Z kubernetes_pod_v1.workspace[0]: Creating...
+2026-12-11 17:08:08.807Z kubernetes_pod_v1.workspace[0]: Creation complete after 7s [id=kata-workspaces/coder-398f1e01-7ee9-45de-86d2-ad7597a6265b]
+2026-12-11 17:08:08.825Z coder_metadata.container_info[0]: Creating...
+2026-12-11 17:08:08.827Z coder_metadata.container_info[0]: Creation complete after 0s [id=00f7d8bd-13c1-4279-b674-bfa33f8fb2bd]
+2026-12-11 17:08:08.847Z Apply complete! Resources: 34 added, 0 changed, 12 destroyed.
+2026-12-11 17:08:08.847Z Outputs: 0
+=== ✔ Starting workspace [16235ms]
+==> ⧗ Cleaning Up
+=== ✔ Cleaning Up [26ms]
+
+The core872-l4-smoke workspace has been started at Dec 11 17:08:15!
+after start: running ready

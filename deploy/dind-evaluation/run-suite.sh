@@ -162,8 +162,22 @@ record_security_shape() {
 	} >"$f" 2>&1
 }
 
+# Not scored: records whether the suite ran in a Coder workspace, from the
+# variables the Coder agent sets in its sessions. Summaries count only rows
+# with a "check" field.
+record_workspace_context() {
+	python3 -I -c '
+import json, os, sys
+print(json.dumps({"record": "workspace-context",
+                  "coder": os.environ.get("CODER", ""),
+                  "template": os.environ.get("CODER_WORKSPACE_TEMPLATE_NAME", ""),
+                  "agent": os.environ.get("CODER_WORKSPACE_AGENT_NAME", "")}))
+' >>"$RESULTS"
+}
+
 echo "Results: $OUT"
 echo "Engine:  $ENGINE"
+record_workspace_context
 record_security_shape
 
 # Level 1: docker commands at runtime.
@@ -337,7 +351,7 @@ fi
 
 python3 -I - "$RESULTS" <<'EOF'
 import json, sys
-rows = [json.loads(l) for l in open(sys.argv[1])]
+rows = [r for r in map(json.loads, open(sys.argv[1])) if "check" in r]
 passed = sum(r["status"] == "pass" for r in rows)
 print(f"\n{passed}/{len(rows)} checks passed")
 for r in rows:

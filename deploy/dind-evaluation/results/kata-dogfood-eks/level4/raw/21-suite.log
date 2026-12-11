@@ -1,0 +1,29 @@
+the server is running a development version of Coder (v2.40.1-devel+934a2af4a9)
+uid=1000(coder) gid=1000(coder) groups=1000(coder),996(docker)
+Results: /home/coder/core872-l4/suite
+Engine:  docker
+Level 1: docker commands
+  pass    0.29s  engine-reachable
+  pass    0.45s  pull-image
+  pass    3.62s  run-container
+  pass    0.63s  outbound-network
+  pass    2.63s  run-detached
+  pass    0.14s  exec-into-container
+  pass    0.11s  published-port
+  pass    1.20s  named-volume-persists
+  pass    0.72s  memory-limit-enforced
+  pass    0.71s  cpu-limit-enforced
+  pass    0.72s  network-namespace-isolated
+Level 2: image builds
+  pass    0.96s  build-image
+  pass    0.95s  multi-stage-build
+  pass    0.65s  run-built-image
+  pass    0.24s  buildx-available
+Level 3: Compose and nested tools
+  pass    1.92s  compose-service-networking
+  pass    2.79s  devcontainer-up-image
+  pass   11.90s  devcontainer-feature-build
+  pass    4.23s  devcontainer-compose
+  pass   49.03s  kind-create-cluster-kmsg-workaround
+
+20/20 checks passed

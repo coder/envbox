@@ -1,0 +1,5 @@
+the server is running a development version of Coder (v2.40.1-devel+cf1aa7c287)
+f0b7c23e7b2d80e93e5b4a60f9a7630d2239c41b575a599aeb8c525b4a907ddc
+in-workspace ok
+the server is running a development version of Coder (v2.40.1-devel+cf1aa7c287)
+core872-l4-nginx

@@ -1,0 +1,4 @@
+the server is running a development version of Coder (v2.40.1-devel+cf1aa7c287)
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+NAME="Ubuntu"
+uid=1000(coder) gid=1000(coder) groups=1000(coder),996(docker)

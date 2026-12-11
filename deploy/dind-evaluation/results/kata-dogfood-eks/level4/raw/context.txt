@@ -1,0 +1,4 @@
+date_utc=2026-12-11T16:57:52Z
+cli=Coder v2.40.1-devel+534de3fd46 Fri Dec 11 11:49:01 UTC 2026
+server=v2.40.1-devel+934a2af4a9
+template=coder-kata template_version=914c545 build_status=running agents=dev

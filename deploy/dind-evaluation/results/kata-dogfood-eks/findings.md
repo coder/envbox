@@ -89,3 +89,16 @@ moved dogfood development to `coder-kata`. It records:
 - Nested virtualization inside the guest. There is no `/dev/kvm`, even though
   the CPU advertises `vmx`, so KubeVirt and Firecracker can't run nested
   inside a Kata workspace as configured.
+
+## Level 4 smoke test (2026-12-11)
+
+One throwaway `coder-kata` workspace on dogfood, used to test the Level 4
+driver. Dogfood isn't the Level 4 test setup, so this describes the
+`coder-kata` template. Details are in [`level4/`](level4/README.md).
+
+| # | Check | Result |
+|---|---|---|
+| 21 | `coder-ssh-suite` | pass, 20/20 |
+| 22 | `devcontainer-subagent` | pass |
+| 23 | `coder-port-forward` | pass |
+| 24 | `restart-persistence` | fail: the pulled image is gone after stop and start; Docker and the named volume's file survive |
