@@ -1,0 +1,27 @@
+Results: /work/results/kata-qemu
+Engine:  docker
+Level 1: docker commands
+  pass    0.16s  engine-reachable
+  pass    1.36s  pull-image
+  pass    0.71s  run-container
+  pass    0.65s  outbound-network
+  pass    2.61s  run-detached
+  pass    0.37s  exec-into-container
+  pass    0.11s  published-port
+  pass    1.28s  named-volume-persists
+  pass    0.64s  memory-limit-enforced
+  pass    0.63s  cpu-limit-enforced
+  pass    0.59s  network-namespace-isolated
+Level 2: image builds
+  pass    1.99s  build-image
+  pass    1.85s  multi-stage-build
+  pass    0.67s  run-built-image
+  pass    0.27s  buildx-available
+Level 3: Compose and nested tools
+  pass    1.60s  compose-service-networking
+  pass    3.10s  devcontainer-up-image
+  pass   20.33s  devcontainer-feature-build
+  pass    4.81s  devcontainer-compose
+  pass   52.47s  kind-create-cluster-kmsg-workaround
+
+20/20 checks passed

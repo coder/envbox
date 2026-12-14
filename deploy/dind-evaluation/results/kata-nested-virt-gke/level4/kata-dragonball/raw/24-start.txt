@@ -1,0 +1,60 @@
+=== ✔ Queued [0ms]
+==> ⧗ Running
+==> ⧗ Running
+=== ✔ Running [42ms]
+==> ⧗ Setting up
+=== ✔ Setting up [192ms]
+==> ⧗ Initializing Terraform Directory
+2026-12-14 17:53:41.616Z Initializing the backend...
+2026-12-14 17:53:41.621Z Initializing provider plugins...
+2026-12-14 17:53:41.621Z coder/coder: Reusing version 2.20.0 from the dependency lock file
+2026-12-14 17:53:41.732Z hashicorp/kubernetes: Reusing version 3.5.0 from the dependency lock file
+2026-12-14 17:53:41.864Z coder/coder v2.20.0: Using from the shared cache directory
+2026-12-14 17:53:42.279Z hashicorp/kubernetes v3.5.0: Using from the shared cache directory
+2026-12-14 17:53:42.854Z Terraform has been successfully initialized!
+2026-12-14 17:53:42.854Z You may now begin working with Terraform. Try running "terraform plan" to see
+any changes that are required for your infrastructure. All Terraform commands
+should now work.
+
+If you ever set or change modules or backend configuration for Terraform,
+rerun this command to reinitialize your working directory. If you forget, other
+commands will detect it and remind you to do so if necessary.
+=== ✔ Initializing Terraform Directory [1344ms]
+==> ⧗ Planning Infrastructure
+2026-12-14 17:53:44.031Z data.coder_workspace.me: Refreshing...
+2026-12-14 17:53:44.031Z data.coder_workspace_owner.me: Refreshing...
+2026-12-14 17:53:44.031Z data.coder_parameter.devcontainer_demo: Refreshing...
+2026-12-14 17:53:44.031Z data.coder_parameter.runtime: Refreshing...
+2026-12-14 17:53:44.033Z data.coder_workspace_owner.me: Refresh complete after 0s [id=582e30bc-328b-43a6-9aad-8d30df2c12f9]
+2026-12-14 17:53:44.034Z data.coder_parameter.devcontainer_demo: Refresh complete after 0s [id=5c27c202-d483-4e3a-9535-53a1eb3cc132]
+2026-12-14 17:53:44.034Z data.coder_workspace.me: Refresh complete after 0s [id=466a8d59-bccd-46d3-a7da-d8498ea5d387]
+2026-12-14 17:53:44.039Z data.coder_parameter.runtime: Refresh complete after 0s [id=01446eec-6ae6-4b9d-925f-685a23b85e25]
+2026-12-14 17:53:44.041Z kubernetes_persistent_volume_claim_v1.home: Refreshing state... [id=coder-workspaces/coder-admin-l4-kata-dragonball-home]
+2026-12-14 17:53:44.046Z kubernetes_persistent_volume_claim_v1.docker[0]: Refreshing state... [id=coder-workspaces/coder-admin-l4-kata-dragonball-docker]
+2026-12-14 17:53:44.048Z coder_agent.main: Refreshing state... [id=ed33ff6e-64f2-4f68-9d27-6f43a101541a]
+2026-12-14 17:53:44.053Z coder_agent.main: Refresh complete [id=ed33ff6e-64f2-4f68-9d27-6f43a101541a]
+2026-12-14 17:53:44.100Z kubernetes_persistent_volume_claim_v1.docker[0]: Refresh complete [id=coder-workspaces/coder-admin-l4-kata-dragonball-docker]
+2026-12-14 17:53:44.105Z kubernetes_persistent_volume_claim_v1.home: Refresh complete [id=coder-workspaces/coder-admin-l4-kata-dragonball-home]
+2026-12-14 17:53:44.208Z coder_agent.main: Drift detected (update)
+2026-12-14 17:53:44.208Z kubernetes_persistent_volume_claim_v1.docker[0]: Drift detected (update)
+2026-12-14 17:53:44.208Z kubernetes_persistent_volume_claim_v1.home: Drift detected (update)
+2026-12-14 17:53:44.208Z coder_devcontainer.demo[0]: Plan to create
+2026-12-14 17:53:44.208Z kubernetes_deployment_v1.workspace[0]: Plan to create
+2026-12-14 17:53:44.209Z Plan: 2 to add, 0 to change, 0 to destroy.
+=== ✔ Planning Infrastructure [2090ms]
+==> ⧗ Starting workspace
+2026-12-14 17:53:45.126Z Terraform 1.17.2
+2026-12-14 17:53:45.912Z coder_devcontainer.demo[0]: Plan to create
+2026-12-14 17:53:45.912Z kubernetes_deployment_v1.workspace[0]: Plan to create
+2026-12-14 17:53:46.109Z coder_devcontainer.demo[0]: Creating...
+2026-12-14 17:53:46.113Z coder_devcontainer.demo[0]: Creation complete after 0s [id=c4af5867-026a-4227-b484-45b5a47835f8]
+2026-12-14 17:53:46.205Z kubernetes_deployment_v1.workspace[0]: Creating...
+2026-12-14 17:53:46.362Z kubernetes_deployment_v1.workspace[0]: Creation complete after 0s [id=coder-workspaces/coder-admin-l4-kata-dragonball]
+2026-12-14 17:53:46.420Z Apply complete! Resources: 2 added, 0 changed, 0 destroyed.
+2026-12-14 17:53:46.420Z Outputs: 0
+=== ✔ Starting workspace [3338ms]
+==> ⧗ Cleaning Up
+=== ✔ Cleaning Up [27ms]
+
+The l4-kata-dragonball workspace has been started at Dec 14 17:53:48!
+after start: running ready

@@ -1,0 +1,154 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  annotations:
+    autopilot.gke.io/resource-adjustment: '{"input":{"containers":[{"limits":{"cpu":"1","memory":"2Gi"},"requests":{"cpu":"1","memory":"2Gi"},"name":"dind"}]},"output":{"containers":[{"limits":{"cpu":"1","memory":"2Gi"},"requests":{"cpu":"1","ephemeral-storage":"1Gi","memory":"2Gi"},"name":"dind"}]},"computeClassAtAdmission":"microvm","modified":true}'
+    autopilot.gke.io/warden-version: 37.30.0-gke.0
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"v1","kind":"Pod","metadata":{"annotations":{},"labels":{"app":"adm-probe"},"name":"adm-f9-hostusers-false","namespace":"dind-eval"},"spec":{"automountServiceAccountToken":false,"containers":[{"command":["sh","-c","uname -r; cat /sys/class/dmi/id/product_name 2\u003e\u00261; id; grep -E 'Cap|Seccomp|NoNewPrivs' /proc/self/status; cat /proc/self/attr/current 2\u003e\u00261; exec dockerd-entrypoint.sh dockerd --host=unix:///var/run/docker.sock"],"image":"public.ecr.aws/docker/library/docker:29.9.2-dind","name":"dind","resources":{"limits":{"cpu":"1","memory":"2Gi"},"requests":{"cpu":"1","memory":"2Gi"}},"securityContext":{},"volumeMounts":[{"mountPath":"/var/lib/docker","name":"docker"}]}],"hostUsers":false,"nodeSelector":{"cloud.google.com/compute-class":"microvm"},"runtimeClassName":"microvm","terminationGracePeriodSeconds":0,"volumes":[{"emptyDir":{},"name":"docker"}]}}
+  creationTimestamp: "2026-12-14T16:10:38Z"
+  generation: 1
+  labels:
+    app: adm-probe
+    topology.kubernetes.io/region: us-central1
+    topology.kubernetes.io/zone: us-central1-c
+  name: adm-f9-hostusers-false
+  namespace: dind-eval
+  resourceVersion: "1797264638807983012"
+  uid: ec45df3f-0a7e-4600-b723-f0f4cd369cf4
+spec:
+  automountServiceAccountToken: false
+  containers:
+  - command:
+    - sh
+    - -c
+    - uname -r; cat /sys/class/dmi/id/product_name 2>&1; id; grep -E 'Cap|Seccomp|NoNewPrivs'
+      /proc/self/status; cat /proc/self/attr/current 2>&1; exec dockerd-entrypoint.sh
+      dockerd --host=unix:///var/run/docker.sock
+    image: public.ecr.aws/docker/library/docker:29.9.2-dind
+    imagePullPolicy: IfNotPresent
+    name: dind
+    resources:
+      limits:
+        cpu: "1"
+        memory: 2Gi
+      requests:
+        cpu: "1"
+        ephemeral-storage: 1Gi
+        memory: 2Gi
+    securityContext:
+      capabilities:
+        drop:
+        - NET_RAW
+    terminationMessagePath: /dev/termination-log
+    terminationMessagePolicy: File
+    volumeMounts:
+    - mountPath: /var/lib/docker
+      name: docker
+  dnsPolicy: ClusterFirst
+  enableServiceLinks: true
+  hostUsers: false
+  nodeName: <redacted>
+  nodeSelector:
+    cloud.google.com/compute-class: microvm
+    sandbox.gke.io/runtime: microvm
+  overhead:
+    cpu: 250m
+    memory: 384Mi
+  preemptionPolicy: PreemptLowerPriority
+  priority: 0
+  restartPolicy: Always
+  runtimeClassName: microvm
+  schedulerName: gke.io/optimize-utilization-scheduler
+  securityContext:
+    seccompProfile:
+      type: RuntimeDefault
+  serviceAccount: default
+  serviceAccountName: default
+  terminationGracePeriodSeconds: 0
+  tolerations:
+  - effect: NoExecute
+    key: node.kubernetes.io/not-ready
+    operator: Exists
+    tolerationSeconds: 300
+  - effect: NoExecute
+    key: node.kubernetes.io/unreachable
+    operator: Exists
+    tolerationSeconds: 300
+  - effect: NoSchedule
+    key: sandbox.gke.io/runtime
+    operator: Equal
+    value: microvm
+  - effect: NoSchedule
+    key: cloud.google.com/compute-class
+    operator: Equal
+    value: microvm
+  volumes:
+  - emptyDir: {}
+    name: docker
+status:
+  allocatedResources:
+    cpu: 1250m
+    ephemeral-storage: 1Gi
+    memory: 2432Mi
+  conditions:
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-14T16:10:38Z"
+    message: no pod sandbox exists
+    observedGeneration: 1
+    reason: PodSandboxNotReady
+    status: "False"
+    type: PodReadyToStartContainers
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-14T16:10:38Z"
+    observedGeneration: 1
+    status: "True"
+    type: Initialized
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-14T16:10:38Z"
+    message: 'containers with unready status: [dind]'
+    observedGeneration: 1
+    reason: ContainersNotReady
+    status: "False"
+    type: Ready
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-14T16:10:38Z"
+    message: 'containers with unready status: [dind]'
+    observedGeneration: 1
+    reason: ContainersNotReady
+    status: "False"
+    type: ContainersReady
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-14T16:10:38Z"
+    observedGeneration: 1
+    status: "True"
+    type: PodScheduled
+  containerStatuses:
+  - image: public.ecr.aws/docker/library/docker:29.9.2-dind
+    imageID: ""
+    lastState: {}
+    name: dind
+    ready: false
+    restartCount: 0
+    started: false
+    state:
+      waiting:
+        reason: ContainerCreating
+    volumeMounts:
+    - mountPath: /var/lib/docker
+      name: docker
+  hostIP: <ip>
+  hostIPs:
+  - ip: <ip>
+  observedGeneration: 1
+  phase: Pending
+  qosClass: Guaranteed
+  resources:
+    limits:
+      cpu: 1250m
+      memory: 2432Mi
+    requests:
+      cpu: 1250m
+      ephemeral-storage: 1Gi
+      memory: 2432Mi
+  startTime: "2026-12-14T16:10:38Z"

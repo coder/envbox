@@ -1,0 +1,5 @@
+$ kubectl apply --dry-run=server -f pod.yaml   (2026-12-14T16:04:30Z)
+Error from server (GKE Warden constraints violations): error when creating "/home/coder/docs/tickets/CORE-872/gke/auto/admission/p2-privileged-noruntime/pod.yaml": admission webhook "warden-validating.common-webhooks.networking.gke.io" denied the request: GKE Warden rejected the request because it violates one or more constraints.
+Violations details: {"[denied by autogke-disallow-privilege]":["container dind is privileged; not allowed in Autopilot"]}
+Requested by user: '<redacted>', groups: 'system:authenticated'.
+exit 1

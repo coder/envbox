@@ -1,0 +1,35 @@
++ docker info
++ grep -iE 'warning|rootless|security|cgroup|Kernel'
+ Cgroup Driver: cgroupfs
++ time docker pull alpine:3.20
+ Cgroup Version: 2
+ Security Options:
+  cgroupns
+ Kernel Version: 6.6.94-g7b99f7ef5fbf
++ tail -2
+user	0m 0.01s
+sys	0m 0.03s
++ tail -3
++ docker run --rm alpine:3.20 echo default-network-run-ok
+docker: Error response from daemon: failed to create task for container: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: unable to apply cgroup configuration: mkdir /sys/fs/cgroup/docker: read-only file system
+
+Run 'docker run --help' for more information
++ docker run --rm --network host alpine:3.20 sh -c 'echo host-network-run-ok; id; cat /proc/self/uid_map'
++ tail -4
+docker: Error response from daemon: failed to create default sandbox: failed to create a netlink handle: failed to enter network namespace: operation not permitted
+
+Run 'docker run --help' for more information
++ docker run --rm --network none alpine:3.20 echo none-network-ok
++ tail -2
+
+Run 'docker run --help' for more information
++ docker run --rm --memory 64m --network host alpine:3.20 echo memlimit-ok
++ tail -2
+
+Run 'docker run --help' for more information
++ printf 'FROM alpine:3.20\nRUN echo built > /b\n'
++ docker build --network host -t t1 -f /tmp/Dockerfile /tmp
++ tail -3
+   3 |     
+--------------------
+ERROR: failed to build: failed to solve: process "/bin/sh -c echo built > /b" did not complete successfully: exit code: 1

@@ -1,0 +1,15 @@
+# CORE-872 GKE Autopilot: N4 nodes without a sandbox, for the plain-pod
+# baseline. Its workspace volumes are Hyperdisk Balanced, like the microvm
+# pods', and Autopilot's default general-purpose nodes may be a machine
+# series that can't attach Hyperdisk. Pods select it with nodeSelector
+# cloud.google.com/compute-class: n4.
+apiVersion: cloud.google.com/v1
+kind: ComputeClass
+metadata:
+  name: n4
+spec:
+  priorities:
+    - machineFamily: n4
+  nodePoolAutoCreation:
+    enabled: true
+  whenUnsatisfiable: DoNotScaleUp

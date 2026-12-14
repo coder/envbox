@@ -1,0 +1,44 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: adm-f2-sysadmin-netadmin-mknod-unconfined
+  namespace: dind-eval
+  labels:
+    app: adm-probe
+spec:
+  automountServiceAccountToken: false
+  terminationGracePeriodSeconds: 0
+  containers:
+  - name: dind
+    image: public.ecr.aws/docker/library/docker:29.9.2-dind
+    command:
+    - sh
+    - -c
+    - uname -r; cat /sys/class/dmi/id/product_name 2>&1; id; grep Cap /proc/self/status;
+      exec dockerd-entrypoint.sh dockerd --host=unix:///var/run/docker.sock
+    securityContext:
+      capabilities:
+        add:
+        - SYS_ADMIN
+        - NET_ADMIN
+        - MKNOD
+      seccompProfile:
+        type: Unconfined
+      appArmorProfile:
+        type: Unconfined
+    volumeMounts:
+    - name: docker
+      mountPath: /var/lib/docker
+    resources:
+      requests:
+        cpu: '1'
+        memory: 2Gi
+      limits:
+        cpu: '1'
+        memory: 2Gi
+  volumes:
+  - name: docker
+    emptyDir: {}
+  runtimeClassName: microvm
+  nodeSelector:
+    cloud.google.com/compute-class: microvm

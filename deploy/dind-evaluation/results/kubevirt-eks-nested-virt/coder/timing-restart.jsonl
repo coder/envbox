@@ -1,0 +1,3 @@
+{"runtime":"kubevirt","mode":"restart","round":1,"lifecycle":"ready","wall_s":28.8,"build_s":5,"connected_s":27,"ready_s":26,"nodes":3}
+{"runtime":"kubevirt","mode":"restart","round":2,"lifecycle":"ready","wall_s":32.2,"build_s":4,"connected_s":30,"ready_s":30,"nodes":3}
+{"runtime":"kubevirt","mode":"restart","round":3,"lifecycle":"ready","wall_s":31.0,"build_s":5,"connected_s":29,"ready_s":29,"nodes":3}

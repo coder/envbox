@@ -1,0 +1,123 @@
+--- coder/template/main.tf
++++ level4/template/main.tf
+@@ -1,14 +1,15 @@
+-# CORE-872: the KubeVirt workspace prototype (coder/coder@3bc67175,
+-# examples/templates/x/kubevirt-workspace) on EKS with hardware KVM
+-# (nested virtualization). Changed: the disk default (40 GiB, room for
+-# kind), and kubeconfig_path defaults to "" instead of null, which Coder
+-# treats as required.
++# CORE-872: kubevirt-golden. The KubeVirt workspace template, but the root
++# disk is a CDI clone of an administrator-built golden DataVolume (Ubuntu
++# 24.04 with Docker, Node.js and the devcontainer CLI preinstalled, cloud-init
++# state cleaned) instead of a per-workspace image import. cloud-init still
++# runs per instance on the clone: hostname, the coder user and the agent
++# bootstrap units. Adds a Dev Containers sub-agent demo.
+ terraform {
+   required_version = ">= 1.5.0"
+   required_providers {
+     coder = {
+       source  = "coder/coder"
+-      version = "2.19.0"
++      version = "2.20.0"
+     }
+     kubernetes = {
+       source  = "hashicorp/kubernetes"
+@@ -40,22 +41,14 @@
+   description = "StorageClass for persistent VM root disks. Must support filesystem ReadWriteOnce volumes."
+ }
+ 
+-variable "image_url" {
++variable "golden_namespace" {
+   type        = string
+-  description = "Administrator-approved, versioned HTTPS URL for an Ubuntu 24.04 amd64 cloud image. Mirror and verify the image before production use."
+-  validation {
+-    condition     = startswith(var.image_url, "https://")
+-    error_message = "Use an HTTPS cloud image URL."
+-  }
++  description = "Namespace of the golden DataVolume. The provisioner needs create on datavolumes/source there."
+ }
+ 
+-variable "image_sha256" {
++variable "golden_pvc" {
+   type        = string
+-  description = "SHA-256 from the verified publisher checksum file for image_url. CDI rejects an image with different content."
+-  validation {
+-    condition     = can(regex("^[a-f0-9]{64}$", var.image_sha256))
+-    error_message = "Use a lowercase, 64-character SHA-256 digest."
+-  }
++  description = "Name of the golden DataVolume (its PVC) to clone."
+ }
+ 
+ variable "ssh_public_key" {
+@@ -118,7 +111,8 @@
+   default      = "40"
+   mutable      = false
+   validation {
+-    min = 16
++    # The clone can't be smaller than the 40 GiB golden volume.
++    min = 40
+     max = 256
+   }
+ }
+@@ -144,9 +138,27 @@
+     set -eu
+     docker info >/dev/null
+     docker compose version
++    mkdir -p /home/coder/demo/.devcontainer
++    printf '{"name":"demo","image":"alpine:3.20","overrideCommand":true}\n' > /home/coder/demo/.devcontainer/devcontainer.json
+   EOT
+ }
+ 
++data "coder_parameter" "devcontainer_demo" {
++  name         = "devcontainer_demo"
++  display_name = "Dev container demo"
++  description  = "Start a demo dev container as a sub-agent. Off for timing runs."
++  type         = "bool"
++  default      = "false"
++  mutable      = false
++}
++
++# The devcontainer CLI is preinstalled in the golden image (/usr/local/bin).
++resource "coder_devcontainer" "demo" {
++  count            = data.coder_parameter.devcontainer_demo.value == "true" ? data.coder_workspace.me.start_count : 0
++  agent_id         = coder_agent.main[0].id
++  workspace_folder = "/home/coder/demo"
++}
++
+ # Keep the DataVolume outside the VM's dataVolumeTemplates and start_count.
+ # Deleting compute on stop must not delete the root disk or Docker state.
+ resource "kubernetes_manifest" "root" {
+@@ -160,9 +172,9 @@
+     }
+     spec = {
+       source = {
+-        http = {
+-          url      = var.image_url
+-          checksum = "sha256:${var.image_sha256}"
++        pvc = {
++          namespace = var.golden_namespace
++          name      = var.golden_pvc
+         }
+       }
+       storage = {
+--- coder/template/cloud-config.yaml.tftpl
++++ level4/template/cloud-config.yaml.tftpl
+@@ -11,16 +11,8 @@
+     ssh_authorized_keys: ${authorized_keys}
+     groups: [sudo, docker]
+     sudo: ALL=(ALL) NOPASSWD:ALL
+-package_update: true
+-packages:
+-  - ca-certificates
+-  - curl
+-  - docker.io
+-  - docker-buildx
+-  - docker-compose-v2
+-  - git
+-  - python3
+-  - qemu-guest-agent
++# Packages are preinstalled in the golden image.
++package_update: false
+ write_files:
+   - path: /etc/systemd/system/run-coder-credentials.mount
+     permissions: '0644'

@@ -1,0 +1,15 @@
+cg-alt=0
+cgroup.controllers
+cgroup.events
+cgroup.freeze
+mount: permission denied (are you root?)
+proc-alt=1
+/proc/interrupts rw,nosuid rw,size=65536k,mode=755
+/proc/kcore rw,nosuid rw,size=65536k,mode=755
+/proc/keys rw,nosuid rw,size=65536k,mode=755
+/proc/timer_list rw,nosuid rw,size=65536k,mode=755
+/proc/bus ro,relatime rw
+/proc/fs ro,relatime rw
+/proc/irq ro,relatime rw
+/proc/sys ro,relatime rw
+/proc/sysrq-trigger ro,relatime rw

@@ -1,0 +1,6 @@
+$ kubectl apply -f pod.yaml   (2026-12-14T16:13:58Z)
+Warning: Key 'sandbox.gke.io/runtime' is not recommended with node selector; Consider using Custom Compute Classes mechanisms, simultaneous use of both may lead to unexpected behavior, use with caution.
+Error from server (GKE Warden constraints violations): error when creating "/home/coder/docs/tickets/CORE-872/gke/auto/admission/f10-hostusers-false-procmount-unmasked/pod.yaml": admission webhook "warden-validating.common-webhooks.networking.gke.io" denied the request: GKE Warden rejected the request because it violates one or more constraints.
+Violations details: {"[denied by gke-warden-procmount-limitation]":["GKE Warden blocked container dind from using Unmasked procMountType. Only Default procMount is supported."]}
+Requested by user: '<redacted>', groups: 'system:authenticated'.
+exit 1

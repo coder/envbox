@@ -1,0 +1,16 @@
+WARN: Failed to get devcontainers for agent main: GET http://<coder-host>/api/v2/workspaceagents/2c6ff1ff-522c-4460-a3c8-21955d8a2048/containers?label=devcontainer.config_file%3D&label=devcontainer.local_folder%3D: unexpected status code 500: Could not get containers
+	Error: run docker inspect: exit status 1: error: no such object: aa4a49212c773dc27a19733af5cc9c0d86380b5cfab13aa278078bc655981431: exit status 1
+┌───────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ admin/l4-kata-clh (running since 48s) kata:bright_hunter57                                                        │
+├───────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ RESOURCE                                      STATUS       HEALTH     VERSION          ACCESS                     │
+├───────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ coder_devcontainer.demo                                                                                           │
+├───────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ kubernetes_deployment_v1.workspace                                                                                │
+│ └─ main (linux, amd64)                        ⦿ connected  ✔ healthy  v2.39.6+598972d  coder ssh l4-kata-clh.main │
+├───────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ kubernetes_persistent_volume_claim_v1.docker                                                                      │
+├───────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ kubernetes_persistent_volume_claim_v1.home                                                                        │
+└───────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘

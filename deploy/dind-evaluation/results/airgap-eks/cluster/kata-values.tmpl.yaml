@@ -1,0 +1,22 @@
+# kata-deploy 4.4.0 for the air-gap check: QEMU only, every image from the
+# private mirror (MIRROR is replaced with the ECR registry at install time).
+imagePullPolicy: IfNotPresent
+image:
+  reference: MIRROR/quay.io/kata-containers/kata-deploy
+  tag: "4.4.0"
+kubectlImage:
+  reference: MIRROR/quay.io/kata-containers/kubectl
+  tag: latest
+job:
+  dispatcherImage:
+    reference: MIRROR/ghcr.io/kata-containers/k8s-job-dispatcher
+    tag: "0.3.0"
+shims:
+  disableAll: true
+  qemu:
+    enabled: true
+defaultShim:
+  amd64: qemu
+runtimeClasses:
+  enabled: true
+  createDefault: false

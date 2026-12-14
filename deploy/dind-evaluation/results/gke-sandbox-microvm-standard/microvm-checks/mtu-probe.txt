@@ -1,0 +1,32 @@
+mtu=1300 rc=0 bytes=528768 secs=0
+Terminated
+mtu=1350 rc=143 bytes=401664 secs=15
+mtu=1380 rc=0 bytes=528768 secs=0
+Terminated
+mtu=1390 rc=143 bytes=317824 secs=15
+mtu=1200 rc=0 bytes=528768 secs=0
+mtu=1200 rc=143 bytes=380416 secs=10
+mtu=1200 rc=143 bytes=348032 secs=10
+mtu=1460 rc=0 bytes=528768 secs=0
+mtu=1460 rc=143 bytes=414208 secs=10
+mtu=1200 rc=0 bytes=528768 secs=0
+mtu=1300 rc=143 bytes=360704 secs=10
+mtu=1300 rc=143 bytes=380416 secs=10
+nonetpol try=3 rc=0 bytes=528768 secs=0
+nonetpol try=4 rc=143 bytes=360704 secs=11
+nonetpol try=5 rc=143 bytes=340736 secs=10
+runc-on-microvm-node try=1 rc=0 bytes=528768 secs=0
+runc-on-microvm-node try=2 rc=0 bytes=528768 secs=0
+runc-on-microvm-node try=5 rc=0 bytes=528768 secs=0
+runc-nv try=1 rc=0 bytes=528768 secs=0
+runc-nv try=2 rc=0 bytes=528768 secs=0
+runc-nv try=5 rc=0 bytes=528768 secs=1
+https://dl.k8s.io/release/v1.31.0/bin/linux/amd64/kubectl try1 rc=143 bytes= secs=30
+https://dl.k8s.io/release/v1.31.0/bin/linux/amd64/kubectl try2 rc=143 bytes= secs=30
+https://storage.googleapis.com/kubernetes-release/release/v1.31.0/bin/linux/amd64/kubectl try1 rc=143 bytes=789878 secs=30
+https://storage.googleapis.com/kubernetes-release/release/v1.31.0/bin/linux/amd64/kubectl try2 rc=143 bytes=174273 secs=30
+https://github.com/kubernetes-sigs/kind/releases/download/v0.33.0/kind-linux-amd64 try1 rc=143 bytes=174273 secs=30
+https://github.com/kubernetes-sigs/kind/releases/download/v0.33.0/kind-linux-amd64 try2 rc=143 bytes=174273 secs=30
+node eth0 GRO off: apkindex 5/5 ok; kubectl-50MB rc=0 bytes=56381592 secs=1
+node eth0 GRO on, rx-gro-hw off: apkindex 5/5 ok
+node eth0 GRO off, rx-gro-hw on: apkindex 0/5 ok

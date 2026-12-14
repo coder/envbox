@@ -1,0 +1,2 @@
+NAME                    READY   STATUS    RESTARTS   AGE    IP            NODE                                               NOMINATED NODE   READINESS GATES
+adm-u1-userns-dockerd   1/1     Running   0          2m3s   <ip>   <redacted>   <none>           <none>

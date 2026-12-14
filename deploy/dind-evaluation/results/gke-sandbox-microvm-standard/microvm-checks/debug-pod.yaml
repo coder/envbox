@@ -1,0 +1,56 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: docker-mvdebug
+spec:
+  accessModes:
+  - ReadWriteOnce
+  volumeMode: Block
+  storageClassName: hyperdisk-balanced
+  resources:
+    requests:
+      storage: 30Gi
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: dind-suite-mvdebug
+  labels:
+    app: dind-suite
+spec:
+  runtimeClassName: microvm
+  automountServiceAccountToken: false
+  terminationGracePeriodSeconds: 0
+  containers:
+  - name: dind
+    image: public.ecr.aws/docker/library/docker:29.9.2-dind
+    securityContext:
+      privileged: true
+    command:
+    - sh
+    - -c
+    args:
+    - sleep infinity
+    volumeDevices:
+    - name: docker-disk
+      devicePath: /dev/docker-disk
+    volumeMounts:
+    - name: run
+      mountPath: /run
+    - name: work
+      mountPath: /work
+    resources:
+      requests:
+        cpu: '4'
+        memory: 8Gi
+      limits:
+        cpu: '4'
+        memory: 8Gi
+  volumes:
+  - name: docker-disk
+    persistentVolumeClaim:
+      claimName: docker-mvdebug
+  - name: run
+    emptyDir: {}
+  - name: work
+    emptyDir: {}

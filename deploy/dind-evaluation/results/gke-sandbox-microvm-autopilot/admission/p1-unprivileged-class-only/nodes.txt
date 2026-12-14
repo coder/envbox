@@ -1,0 +1,7 @@
+NAME                                               STATUS                     ROLES    AGE     VERSION               INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                             KERNEL-VERSION     CONTAINER-RUNTIME    RUNTIME   INSTANCE-TYPE   COMPUTE-CLASS
+<redacted>   NotReady                   <none>   27s     v1.37.2-gke.1803000   <ip>     <none>        Container-Optimized OS from Google   6.18.60+ (amd64)   containerd://2.4.1   microvm   n4-standard-2   microvm
+<redacted>   Ready,SchedulingDisabled   <none>   110s    v1.37.2-gke.1803000   <ip>     <none>        Container-Optimized OS from Google   6.18.60+ (amd64)   containerd://2.4.1   microvm   n4-standard-2   microvm
+<redacted>   Ready                      <none>   86s     v1.37.2-gke.1803000   <ip>     <none>        Container-Optimized OS from Google   6.18.60+ (amd64)   containerd://2.4.1             ek-standard-8   
+<redacted>   Ready                      <none>   63s     v1.37.2-gke.1803000   <ip>     <none>        Container-Optimized OS from Google   6.18.60+ (amd64)   containerd://2.4.1   microvm   n4-standard-2   microvm
+<redacted>   Ready                      <none>   66s     v1.37.2-gke.1803000   <ip>     <none>        Container-Optimized OS from Google   6.18.60+ (amd64)   containerd://2.4.1   microvm   n4-standard-2   microvm
+<redacted>   Ready                      <none>   2m35s   v1.37.2-gke.1803000   <ip>     <none>        Container-Optimized OS from Google   6.18.60+ (amd64)   containerd://2.4.1             ek-standard-8   

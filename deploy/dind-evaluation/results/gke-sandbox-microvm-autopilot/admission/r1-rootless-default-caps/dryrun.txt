@@ -1,0 +1,4 @@
+$ kubectl apply --dry-run=server -f pod.yaml   (2026-12-14T16:14:11Z)
+Warning: Key 'sandbox.gke.io/runtime' is not recommended with node selector; Consider using Custom Compute Classes mechanisms, simultaneous use of both may lead to unexpected behavior, use with caution.
+pod/adm-r1-rootless-default-caps created (server dry run)
+exit 0

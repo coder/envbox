@@ -1,0 +1,99 @@
+# CORE-872 vm2: build the golden DataVolume for the kubevirt-golden template.
+# 1. CDI imports the Ubuntu 24.04 cloud image (sha256-checked) into a 40 GiB
+#    DataVolume in the admin-owned coder-images namespace.
+# 2. A one-off VM boots it with cloud-init that installs the template's
+#    packages plus Node.js and the devcontainer CLI, then cleans cloud-init
+#    state and the machine ID, trims the disk and powers off.
+# runStrategy RerunOnFailure: a clean guest poweroff ends the VMI and it is
+# not restarted.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: coder-images
+---
+apiVersion: cdi.kubevirt.io/v1beta1
+kind: DataVolume
+metadata:
+  name: ubuntu-2404-docker
+  namespace: coder-images
+spec:
+  source:
+    http:
+      url: https://cloud-images.ubuntu.com/releases/noble/release-20261017/ubuntu-24.04-server-cloudimg-amd64.img
+      checksum: sha256:04e8f2461a16a44e78a370284471f29616cdd9baf1893df25807b71f985b6c94
+  storage:
+    storageClassName: coder-gp3
+    volumeMode: Filesystem
+    accessModes: [ReadWriteOnce]
+    resources:
+      requests:
+        storage: 40Gi
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: golden-build-cloudinit
+  namespace: coder-images
+stringData:
+  userdata: |
+    #cloud-config
+    hostname: golden-build
+    ssh_pwauth: false
+    disable_root: true
+    package_update: true
+    packages:
+      - ca-certificates
+      - curl
+      - docker.io
+      - docker-buildx
+      - docker-compose-v2
+      - git
+      - python3
+      - qemu-guest-agent
+      - xz-utils
+    runcmd:
+      - [systemctl, enable, docker]
+      - [systemctl, enable, qemu-guest-agent]
+      - [sh, -c, 'mkdir -p /opt/node && curl -fsSL https://nodejs.org/dist/v22.23.5/node-v22.23.5-linux-x64.tar.xz | tar -xJ --strip-components=1 -C /opt/node']
+      - [sh, -c, 'ln -sf /opt/node/bin/node /opt/node/bin/npm /opt/node/bin/npx /usr/local/bin/ && /opt/node/bin/npm install -g @devcontainers/cli@0.87.0 && ln -sf /opt/node/bin/devcontainer /usr/local/bin/devcontainer']
+      - [sh, -c, 'docker --version > /var/log/golden-versions.txt; devcontainer --version >> /var/log/golden-versions.txt; node --version >> /var/log/golden-versions.txt']
+      # Seal after cloud-init finishes, from a separate unit so it doesn't
+      # wait on itself.
+      - [systemd-run, --unit=golden-seal, --no-block, sh, -c, 'cloud-init status --wait; cp /var/log/golden-versions.txt /root/; cloud-init clean --logs --machine-id || { cloud-init clean --logs; truncate -s0 /etc/machine-id; }; rm -f /etc/ssh/ssh_host_* /var/lib/dbus/machine-id; apt-get clean; fstrim -av; sync; poweroff']
+---
+apiVersion: kubevirt.io/v1
+kind: VirtualMachine
+metadata:
+  name: golden-build
+  namespace: coder-images
+spec:
+  runStrategy: RerunOnFailure
+  template:
+    spec:
+      domain:
+        cpu:
+          cores: 2
+          model: host-model
+        resources:
+          requests:
+            memory: 4Gi
+        devices:
+          disks:
+            - name: root
+              disk: {bus: virtio}
+            - name: cloudinit
+              disk: {bus: virtio}
+          interfaces:
+            - name: default
+              masquerade: {}
+      networks:
+        - name: default
+          pod: {}
+      volumes:
+        - name: root
+          dataVolume:
+            name: ubuntu-2404-docker
+        - name: cloudinit
+          cloudInitNoCloud:
+            secretRef:
+              name: golden-build-cloudinit

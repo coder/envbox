@@ -1,0 +1,41 @@
+{
+  "template_version_name": "dull_baker55",
+  "status": "running",
+  "resources": [
+    {
+      "type": "kubernetes_deployment_v1",
+      "name": "workspace",
+      "agents": [
+        {
+          "name": "demo",
+          "status": "connected",
+          "lifecycle_state": "ready",
+          "version": "v2.39.6+598972d",
+          "parent_id": "04454c41-f3e2-4721-abcb-377c4c113281"
+        },
+        {
+          "name": "main",
+          "status": "connected",
+          "lifecycle_state": "ready",
+          "version": "v2.39.6+598972d",
+          "parent_id": null
+        }
+      ]
+    },
+    {
+      "type": "coder_devcontainer",
+      "name": "demo",
+      "agents": []
+    },
+    {
+      "type": "kubernetes_persistent_volume_claim_v1",
+      "name": "docker",
+      "agents": []
+    },
+    {
+      "type": "kubernetes_persistent_volume_claim_v1",
+      "name": "home",
+      "agents": []
+    }
+  ]
+}

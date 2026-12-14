@@ -1,0 +1,31 @@
+{
+  "id": "429101c1-48c6-40fe-ac22-629c4ae6fb61",
+  "name": "demo",
+  "workspace_folder": "/home/coder/demo",
+  "config_path": "/home/coder/demo/.devcontainer/devcontainer.json",
+  "subagent_id": null,
+  "status": "running",
+  "dirty": false,
+  "container": {
+    "created_at": "2026-12-11T18:31:14.281785969Z",
+    "id": "19fd42aebae28b734475dd97b4a3886f2154cb76dfe947a58766c2e06f23a437",
+    "name": "trusting_blackwell",
+    "image": "alpine:3.20",
+    "labels": {
+      "devcontainer.config_file": "/home/coder/demo/.devcontainer/devcontainer.json",
+      "devcontainer.local_folder": "/home/coder/demo",
+      "devcontainer.metadata": "[{\"overrideCommand\":true}]"
+    },
+    "running": true,
+    "ports": [],
+    "status": "running",
+    "volumes": {
+      "/home/coder/demo": "/workspaces/demo"
+    }
+  },
+  "agent": {
+    "id": "da7e89c2-e77c-40f5-86c2-1e6e3eb6e8c1",
+    "name": "demo",
+    "directory": "/workspaces/demo"
+  }
+}

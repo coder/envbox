@@ -1,0 +1,2 @@
+NAME                             READY   STATUS    RESTARTS   AGE   IP       NODE     NOMINATED NODE   READINESS GATES
+adm-p1-unprivileged-class-only   0/1     Pending   0          27s   <none>   <none>   <none>           <none>

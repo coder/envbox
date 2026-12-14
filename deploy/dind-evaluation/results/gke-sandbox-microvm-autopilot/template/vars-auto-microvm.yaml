@@ -1,0 +1,4 @@
+namespace: coder-workspaces
+storage_class: hyperdisk-balanced
+compute_class: microvm
+plain_node_selector: cloud.google.com/compute-class=n4

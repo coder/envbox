@@ -1,0 +1,1 @@
+Error from server (BadRequest): container "dind" in pod "adm-f9-hostusers-false" is waiting to start: ContainerCreating

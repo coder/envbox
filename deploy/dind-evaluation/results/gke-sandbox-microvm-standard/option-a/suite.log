@@ -1,0 +1,27 @@
+Results: /work/results/microvm
+Engine:  docker
+Level 1: docker commands
+  pass    0.30s  engine-reachable
+  pass    1.30s  pull-image
+  pass    0.81s  run-container
+  pass    0.77s  outbound-network
+  pass    2.95s  run-detached
+  pass    0.18s  exec-into-container
+  pass    0.10s  published-port
+  pass    1.51s  named-volume-persists
+  pass    0.72s  memory-limit-enforced
+  pass    0.79s  cpu-limit-enforced
+  pass    0.70s  network-namespace-isolated
+Level 2: image builds
+  pass    2.17s  build-image
+  pass    1.91s  multi-stage-build
+  pass    0.77s  run-built-image
+  pass    0.35s  buildx-available
+Level 3: Compose and nested tools
+  pass    1.97s  compose-service-networking
+  pass    3.94s  devcontainer-up-image
+  pass   21.84s  devcontainer-feature-build
+  pass    5.66s  devcontainer-compose
+  pass   56.38s  kind-create-cluster-kmsg-workaround
+
+20/20 checks passed

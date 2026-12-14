@@ -1,0 +1,6 @@
+the server is running a development version of Coder (v2.40.1-devel+934a2af4a9)
+uid=1000(coder) gid=1000(coder) groups=1000(coder),996(docker)
+SHELL=/bin/bash
+kind: /home/coder/.local/bin/kind kind v0.33.0 go1.26.7 linux/amd64
+devcontainer: /opt/mise/data/installs/npm-devcontainers-cli/0.87.0/node_modules/.bin/devcontainer 0.87.0
+docker: 27.5.1

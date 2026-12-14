@@ -1,0 +1,3 @@
+nic=ens3
+driver: gve
+rx-gro-hw: off [fixed]

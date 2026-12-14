@@ -1,0 +1,10 @@
+{"runtime":"golden","mode":"restart","round":1,"lifecycle":"ready","wall_s":37.8,"build_s":6,"connected_s":36,"ready_s":37,"nodes":4}
+{"runtime":"golden","mode":"restart","round":2,"lifecycle":"ready","wall_s":25.9,"build_s":5,"connected_s":24,"ready_s":24,"nodes":4}
+{"runtime":"golden","mode":"restart","round":3,"lifecycle":"ready","wall_s":27.3,"build_s":6,"connected_s":26,"ready_s":26,"nodes":4}
+{"runtime":"golden","mode":"restart","round":4,"lifecycle":"ready","wall_s":34.5,"build_s":5,"connected_s":32,"ready_s":32,"nodes":4}
+{"runtime":"golden","mode":"restart","round":5,"lifecycle":"ready","wall_s":26.9,"build_s":5,"connected_s":25,"ready_s":26,"nodes":4}
+{"runtime":"plain","mode":"restart","round":1,"lifecycle":"ready","wall_s":5.6,"build_s":3,"connected_s":5,"ready_s":5,"nodes":4}
+{"runtime":"plain","mode":"restart","round":2,"lifecycle":"ready","wall_s":5.6,"build_s":2,"connected_s":4,"ready_s":4,"nodes":4}
+{"runtime":"plain","mode":"restart","round":3,"lifecycle":"ready","wall_s":5.6,"build_s":3,"connected_s":4,"ready_s":4,"nodes":4}
+{"runtime":"plain","mode":"restart","round":4,"lifecycle":"ready","wall_s":4.3,"build_s":2,"connected_s":3,"ready_s":3,"nodes":4}
+{"runtime":"plain","mode":"restart","round":5,"lifecycle":"ready","wall_s":5.7,"build_s":3,"connected_s":4,"ready_s":4,"nodes":4}

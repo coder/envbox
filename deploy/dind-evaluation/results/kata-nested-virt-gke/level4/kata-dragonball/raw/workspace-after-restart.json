@@ -1,0 +1,39 @@
+{
+  "template_version_name": "bright_hunter57",
+  "status": "running",
+  "resources": [
+    {
+      "type": "kubernetes_deployment_v1",
+      "name": "workspace",
+      "agents": [
+        {
+          "name": "demo",
+          "status": "connecting",
+          "lifecycle_state": "created",
+          "parent_id": "a2e9e710-06e1-44d3-8707-10418f5b3730"
+        },
+        {
+          "name": "main",
+          "status": "connected",
+          "lifecycle_state": "ready",
+          "parent_id": null
+        }
+      ]
+    },
+    {
+      "type": "coder_devcontainer",
+      "name": "demo",
+      "agents": []
+    },
+    {
+      "type": "kubernetes_persistent_volume_claim_v1",
+      "name": "docker",
+      "agents": []
+    },
+    {
+      "type": "kubernetes_persistent_volume_claim_v1",
+      "name": "home",
+      "agents": []
+    }
+  ]
+}

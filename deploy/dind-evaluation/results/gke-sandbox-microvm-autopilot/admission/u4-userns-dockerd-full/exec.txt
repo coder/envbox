@@ -1,0 +1,1 @@
+error: unable to upgrade connection: pod adm-u4-userns-dockerd-full does not have a host assigned

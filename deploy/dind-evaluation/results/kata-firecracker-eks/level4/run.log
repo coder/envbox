@@ -1,0 +1,119 @@
+2026-12-11T17:37:50Z create l4-kata-fc (kata runtime=kata-fc)
+No preset applied.
+Planning workspace...
+=== ✔ Queued [0ms]
+==> ⧗ Running
+==> ⧗ Running
+=== ✔ Running [21ms]
+==> ⧗ Setting up
+=== ✔ Setting up [49ms]
+==> ⧗ Initializing Terraform Directory
+=== ✔ Initializing Terraform Directory [1073ms]
+==> ⧗ Detecting persistent resources
+=== ✔ Detecting persistent resources [1054ms]
+==> ⧗ Cleaning Up
+=== ✔ Cleaning Up [25ms]
+┌────────────────────────────────────────────────────────────────────────┐
+│ Workspace Preview                                                      │
+├────────────────────────────────────────────────────────────────────────┤
+│ RESOURCE                                      ACCESS                   │
+├────────────────────────────────────────────────────────────────────────┤
+│ coder_devcontainer.demo                                                │
+├────────────────────────────────────────────────────────────────────────┤
+│ kubernetes_deployment_v1.workspace                                     │
+│ └─ main (linux, amd64)                        coder ssh l4-kata-fc     │
+├────────────────────────────────────────────────────────────────────────┤
+│ kubernetes_persistent_volume_claim_v1.docker                           │
+├────────────────────────────────────────────────────────────────────────┤
+│ kubernetes_persistent_volume_claim_v1.home                             │
+└────────────────────────────────────────────────────────────────────────┘
+=== ✔ Queued [0ms]
+==> ⧗ Running
+==> ⧗ Running
+=== ✔ Running [72ms]
+==> ⧗ Setting up
+=== ✔ Setting up [49ms]
+==> ⧗ Initializing Terraform Directory
+2026-12-11 17:38:04.257Z Initializing the backend...
+2026-12-11 17:38:04.258Z Initializing provider plugins...
+2026-12-11 17:38:04.258Z Finding matching versions for provider: coder/coder, version_constraint: "2.20.0"
+2026-12-11 17:38:04.285Z Finding matching versions for provider: hashicorp/kubernetes, version_constraint: "3.5.0"
+2026-12-11 17:38:04.384Z Installing provider version: coder/coder v2.20.0...
+2026-12-11 17:38:04.654Z Installed provider version: coder/coder v2.20.0 (signed by a HashiCorp partnerkey_id: 93C75807601AA0EC)
+2026-12-11 17:38:04.715Z Installing provider version: hashicorp/kubernetes v3.5.0...
+2026-12-11 17:38:05.418Z Installed provider version: hashicorp/kubernetes v3.5.0 (signed by HashiCorp)
+2026-12-11 17:38:05.419Z Partner and community providers are signed by their developers.
+If you'd like to know more about provider signing, you can read about it here:
+https://developer.hashicorp.com/terraform/cli/plugins/signing
+2026-12-11 17:38:05.419Z Terraform has created a lock file .terraform.lock.hcl to record the provider
+selections it made above. Include this file in your version control repository
+so that Terraform can guarantee to make the same selections by default when
+you run "terraform init" in the future.
+2026-12-11 17:38:05.419Z Terraform has been successfully initialized!
+2026-12-11 17:38:05.419Z You may now begin working with Terraform. Try running "terraform plan" to see
+any changes that are required for your infrastructure. All Terraform commands
+should now work.
+
+If you ever set or change modules or backend configuration for Terraform,
+rerun this command to reinitialize your working directory. If you forget, other
+commands will detect it and remind you to do so if necessary.
+=== ✔ Initializing Terraform Directory [1201ms]
+==> ⧗ Planning Infrastructure
+2026-12-11 17:38:05.782Z data.coder_workspace_owner.me: Refreshing...
+2026-12-11 17:38:05.782Z data.coder_parameter.devcontainer_demo: Refreshing...
+2026-12-11 17:38:05.782Z data.coder_workspace.me: Refreshing...
+2026-12-11 17:38:05.783Z data.coder_parameter.runtime: Refreshing...
+2026-12-11 17:38:05.784Z data.coder_workspace_owner.me: Refresh complete after 0s [id=71f5ce0b-f96d-4d2e-985c-7a37651ceaf9]
+2026-12-11 17:38:05.785Z data.coder_workspace.me: Refresh complete after 0s [id=8724e622-2e41-4bcf-b9b9-38cb4caf6148]
+2026-12-11 17:38:05.785Z data.coder_parameter.devcontainer_demo: Refresh complete after 0s [id=1c64e832-5dd0-415d-bd90-eb1d276df21b]
+2026-12-11 17:38:05.785Z data.coder_parameter.runtime: Refresh complete after 0s [id=b8cd8f27-c3bb-498e-9fb3-a12885e27d24]
+2026-12-11 17:38:05.828Z coder_agent.main: Plan to create
+2026-12-11 17:38:05.828Z kubernetes_persistent_volume_claim_v1.home: Plan to create
+2026-12-11 17:38:05.828Z coder_devcontainer.demo[0]: Plan to create
+2026-12-11 17:38:05.829Z kubernetes_persistent_volume_claim_v1.docker[0]: Plan to create
+2026-12-11 17:38:05.829Z kubernetes_deployment_v1.workspace[0]: Plan to create
+2026-12-11 17:38:05.829Z Plan: 5 to add, 0 to change, 0 to destroy.
+=== ✔ Planning Infrastructure [614ms]
+==> ⧗ Starting workspace
+2026-12-11 17:38:06.107Z Terraform 1.17.2
+2026-12-11 17:38:06.317Z coder_agent.main: Plan to create
+2026-12-11 17:38:06.317Z kubernetes_persistent_volume_claim_v1.home: Plan to create
+2026-12-11 17:38:06.317Z coder_devcontainer.demo[0]: Plan to create
+2026-12-11 17:38:06.317Z kubernetes_persistent_volume_claim_v1.docker[0]: Plan to create
+2026-12-11 17:38:06.317Z kubernetes_deployment_v1.workspace[0]: Plan to create
+2026-12-11 17:38:06.381Z coder_agent.main: Creating...
+2026-12-11 17:38:06.383Z coder_agent.main: Creation complete after 0s [id=09f5b070-2287-42bb-8c52-f5989e8069c3]
+2026-12-11 17:38:06.405Z coder_devcontainer.demo[0]: Creating...
+2026-12-11 17:38:06.405Z coder_devcontainer.demo[0]: Creation complete after 0s [id=5185b2d0-5778-4ed2-89fd-57f9174b19f1]
+2026-12-11 17:38:06.406Z kubernetes_persistent_volume_claim_v1.docker[0]: Creating...
+2026-12-11 17:38:06.407Z kubernetes_persistent_volume_claim_v1.home: Creating...
+2026-12-11 17:38:06.436Z kubernetes_persistent_volume_claim_v1.docker[0]: Creation complete after 0s [id=coder-workspaces/coder-admin-l4-kata-fc-docker]
+2026-12-11 17:38:06.439Z kubernetes_persistent_volume_claim_v1.home: Creation complete after 0s [id=coder-workspaces/coder-admin-l4-kata-fc-home]
+2026-12-11 17:38:06.469Z kubernetes_deployment_v1.workspace[0]: Creating...
+2026-12-11 17:38:06.532Z kubernetes_deployment_v1.workspace[0]: Creation complete after 1s [id=coder-workspaces/coder-admin-l4-kata-fc]
+2026-12-11 17:38:06.538Z Apply complete! Resources: 5 added, 0 changed, 0 destroyed.
+2026-12-11 17:38:06.538Z Outputs: 0
+=== ✔ Starting workspace [981ms]
+==> ⧗ Cleaning Up
+=== ✔ Cleaning Up [30ms]
+
+The l4-kata-fc workspace has been created at Dec 11 17:38:07!
+2026-12-11T18:25:43Z agent connected start_error
+18:25:46Z workspace l4-kata-fc, outdir /home/coder/docs/tickets/CORE-872/level4/nv/out/kata-fc, coder http://<coder-host> (CLI /home/coder/.local/coder-2.39.6/coder)
+18:25:47Z start state: running start_error
+18:25:47Z main agent target: l4-kata-fc.main
+18:25:54Z check ping coder-ping: pass (5.6s) ❗ You are connected via a DERP relay, not directly (p2p)
+18:25:56Z check prep tools: pass (2.7s) kind: /home/coder/.local/bin/kind kind v0.33.0 go1.26.7 linux/amd64;devcontainer: /home/coder/.local/node/bin/devcontainer 0.87.0;docker: 29.9.2;
+18:27:12Z check 21 coder-ssh-suite: fail (75.0s) 18/20 suite checks passed (want 20); failed: devcontainer-up-image,devcontainer-feature-build; suite exit 1; user coder; ping relayed
+18:27:22Z check 22 devcontainer-subagent: fail (9.7s) sub-agent not connected after 900s (dev container status error, error: exit status 1)
+18:27:28Z check 23 coder-port-forward: pass (5.4s) curl via coder port-forward --tcp 33547:8080 returned the nginx page
+18:27:59Z check 24 restart-persistence: pass (31.0s) docker after start true, image kept true, volume file kept true; start 4.0s (CLI), agent ready 19.6s after start, state running start_error
+
+ping	pass	5.6s	❗ You are connected via a DERP relay, not directly (p2p)
+prep	pass	2.7s	kind: /home/coder/.local/bin/kind kind v0.33.0 go1.26.7 linux/amd64;devcontainer: /home/coder/.local/node/bin/devcontainer 0.87.0;docker: 29.9.2;
+21	fail	75.0s	18/20 suite checks passed (want 20); failed: devcontainer-up-image,devcontainer-feature-build; suite exit 1; user coder; ping relayed
+22	fail	9.7s	sub-agent not connected after 900s (dev container status error, error: exit status 1)
+23	pass	5.4s	curl via coder port-forward --tcp 33547:8080 returned the nginx page
+24	pass	31.0s	docker after start true, image kept true, volume file kept true; start 4.0s (CLI), agent ready 19.6s after start, state running start_error
+2026-12-11T18:28:02Z driver exit 0
+2026-12-11T18:28:03Z done l4-kata-fc

@@ -1,0 +1,9 @@
+18:00:21Z workspace l4-microvm, outdir /home/coder/docs/tickets/CORE-872/gke/out-l4/std/microvm, coder http://<coder-host> (CLI /home/coder/.local/coder-2.39.6/coder)
+18:00:22Z start state: running ready
+18:00:22Z main agent target: l4-microvm.main
+18:00:27Z check ping coder-ping: pass (4.8s) ❗ You are connected via a DERP relay, not directly (p2p)
+18:00:29Z check prep tools: pass (2.0s) kind: /home/coder/.local/bin/kind kind v0.33.0 go1.26.7 linux/amd64;devcontainer: /home/coder/.local/node/bin/devcontainer 0.87.0;docker: 29.9.2;
+18:02:32Z check 21 coder-ssh-suite: pass (122.9s) 20/20 suite checks passed (want 20); suite exit 0; user coder; ping relayed
+18:02:34Z check 22 devcontainer-subagent: pass (1.7s) sub-agent demo connected; coder ssh l4-microvm.demo rc 0
+18:02:38Z check 23 coder-port-forward: pass (4.7s) curl via coder port-forward --tcp 33859:8080 returned the nginx page
+18:03:28Z check 24 restart-persistence: pass (49.7s) docker after start true, image kept true, volume file kept true; start 7.8s (CLI), agent ready 34.0s after start, state running ready

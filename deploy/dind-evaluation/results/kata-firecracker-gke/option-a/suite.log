@@ -1,0 +1,27 @@
+Results: /work/results/kata-fc
+Engine:  docker
+Level 1: docker commands
+  pass    0.05s  engine-reachable
+  pass    0.92s  pull-image
+  pass    0.31s  run-container
+  pass    0.31s  outbound-network
+  pass    1.74s  run-detached
+  pass    0.07s  exec-into-container
+  pass    0.03s  published-port
+  pass    0.51s  named-volume-persists
+  pass    0.22s  memory-limit-enforced
+  pass    0.20s  cpu-limit-enforced
+  pass    0.27s  network-namespace-isolated
+Level 2: image builds
+  pass    0.47s  build-image
+  pass    0.36s  multi-stage-build
+  pass    0.26s  run-built-image
+  pass    0.06s  buildx-available
+Level 3: Compose and nested tools
+  pass    0.70s  compose-service-networking
+  pass    1.48s  devcontainer-up-image
+  pass   14.32s  devcontainer-feature-build
+  pass    1.75s  devcontainer-compose
+  pass   38.77s  kind-create-cluster-kmsg-workaround
+
+20/20 checks passed

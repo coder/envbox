@@ -1,0 +1,11 @@
+T                      R                  M
+<nil>                  FailedScheduling   no nodes available to schedule pods
+<nil>                  FailedScheduling   no nodes available to schedule pods
+2026-12-14T16:05:05Z   TriggeredScaleUp   Pod triggered scale-up: [{https://www.googleapis.com/compute/v1/projects/<redacted>/zones/us-central1-f/instanceGroups/nap-146dblt3-temporary-mig-111vh425-async-1 0->1 (max: 1000)}]
+<nil>                  FailedScheduling   0/1 nodes are available: 1 node(s) didn't match Pod's node affinity/selector. preemption: 0/1 nodes are available: 1 Preemption is not helpful for scheduling.
+<nil>                  FailedScheduling   0/2 nodes are available: 1 node(s) didn't match Pod's node affinity/selector, 1 node(s) had untolerated taint(s). preemption: 0/2 nodes are available: 2 Preemption is not helpful for scheduling.
+<nil>                  FailedScheduling   0/3 nodes are available: 1 node(s) had untolerated taint(s), 2 node(s) didn't match Pod's node affinity/selector. preemption: 0/3 nodes are available: 3 Preemption is not helpful for scheduling.
+<nil>                  FailedScheduling   0/3 nodes are available: 1 node(s) didn't match Pod's node affinity/selector, 2 node(s) had untolerated taint(s). preemption: 0/3 nodes are available: 3 Preemption is not helpful for scheduling.
+<nil>                  FailedScheduling   0/4 nodes are available: 1 node(s) didn't match Pod's node affinity/selector, 3 node(s) had untolerated taint(s). preemption: 0/4 nodes are available: 4 Preemption is not helpful for scheduling.
+<nil>                  FailedScheduling   0/5 nodes are available: 2 node(s) didn't match Pod's node affinity/selector, 3 node(s) had untolerated taint(s). preemption: 0/5 nodes are available: 5 Preemption is not helpful for scheduling.
+<nil>                  FailedScheduling   0/6 nodes are available: 2 node(s) didn't match Pod's node affinity/selector, 4 node(s) had untolerated taint(s). preemption: 0/6 nodes are available: 6 Preemption is not helpful for scheduling.

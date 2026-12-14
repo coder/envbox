@@ -1,0 +1,191 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  annotations:
+    autopilot.gke.io/resource-adjustment: '{"input":{"containers":[{"limits":{"cpu":"2","memory":"8Gi"},"requests":{"cpu":"2","memory":"8Gi"},"name":"dind"}]},"output":{"containers":[{"limits":{"cpu":"2","memory":"8Gi"},"requests":{"cpu":"2","ephemeral-storage":"1Gi","memory":"8Gi"},"name":"dind"}]},"computeClassAtAdmission":"microvm","modified":true}'
+    autopilot.gke.io/warden-version: 37.30.0-gke.0
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"v1","kind":"Pod","metadata":{"annotations":{},"labels":{"app":"adm-probe"},"name":"adm-u3-userns-dockerd-slirp","namespace":"dind-eval"},"spec":{"automountServiceAccountToken":false,"containers":[{"command":["sh","-c","uname -r; cat /sys/class/dmi/id/product_name 2\u003e\u00261; id; grep -E 'Cap|Seccomp|NoNewPrivs' /proc/self/status; cat /proc/self/attr/current 2\u003e\u00261; # dockerd as root inside a child user namespace with its own mount, cgroup,\n# network and PID namespaces, in the docker:dind-rootless image run as root\n# (it has util-linux unshare and slirp4netns). No privileged, no capability\n# beyond Autopilot's default set (MKNOD for /dev/net/tun; SETUID and SETGID\n# to write the identity map 0..65535). The netns belongs to the child\n# userns, so dockerd can make its bridge and iptables rules there;\n# slirp4netns (started from the pod's root, owner of the child userns)\n# gives it outbound connectivity. /var/lib/docker is a memory emptyDir.\n# Docker Hub images through mirror.gcr.io (Cloud NAT egress from microvm\n# pods stalls; Google endpoints over Private Google Access work).\nset -x\nmkdir -p /dev/net \u0026\u0026 [ -c /dev/net/tun ] || mknod /dev/net/tun c 10 200\nls -l /dev/net/tun\nunshare --user --mount --cgroup --net --pid --fork --propagation private sh -c '\n  until [ -n \"$(cat /proc/self/uid_map)\" ]; do sleep 0.1; done\n  until ip link show tap0 \u003e/dev/null 2\u003e\u00261; do sleep 0.1; done\n  set -x\n  cat /proc/self/uid_map; grep -E \"^Cap(Eff|Bnd)\" /proc/self/status\n  mount -t tmpfs tmpfs /run \u0026\u0026 echo tmpfs-mount-ok\n  mount -t cgroup2 cgroup2 /sys/fs/cgroup \u0026\u0026 echo cgroup2-mount-ok\n  mkdir -p /sys/fs/cgroup/init \u0026\u0026 echo $$ \u003e /sys/fs/cgroup/init/cgroup.procs\n  sed -e \"s/ / +/g\" -e \"s/^/+/\" /sys/fs/cgroup/cgroup.controllers \u003e /sys/fs/cgroup/cgroup.subtree_control; cat /sys/fs/cgroup/cgroup.subtree_control\n  mount -t proc proc /proc \u0026\u0026 echo proc-mount-ok\n  mount -t sysfs sysfs /sys 2\u003e\u00261 \u0026\u0026 echo sysfs-mount-ok; mount -t cgroup2 cgroup2 /sys/fs/cgroup 2\u003e/dev/null\n  ip addr show tap0\n  exec dockerd --host=unix:///tmp/docker.sock --registry-mirror=https://mirror.gcr.io --storage-driver=overlay2 --mtu=1400\n' \u0026\npid=$!\nuntil [ -e /proc/$pid/ns/user ] \u0026\u0026 [ \"$(readlink /proc/$pid/ns/user)\" != \"$(readlink /proc/self/ns/user)\" ]; do sleep 0.1; done\n# The forked child (PID 1 of the new PID ns) is the process to map.\nsleep 0.5\nchild=$(cat /proc/$pid/task/$pid/children | awk \"{print \\$1}\")\n[ -n \"$child\" ] || child=$pid\necho \"0 0 65536\" \u003e /proc/$pid/uid_map \u0026\u0026 echo \"0 0 65536\" \u003e /proc/$pid/gid_map \u0026\u0026 echo \"maps-written for $pid (child $child)\"\nslirp4netns --configure --mtu=1400 --disable-host-loopback $pid tap0 \u0026\nwait $pid"],"image":"public.ecr.aws/docker/library/docker:29.9.2-dind-rootless","name":"dind","resources":{"limits":{"cpu":"2","memory":"8Gi"},"requests":{"cpu":"2","memory":"8Gi"}},"securityContext":{"runAsGroup":0,"runAsUser":0},"volumeMounts":[{"mountPath":"/var/lib/docker","name":"docker"}]}],"nodeSelector":{"cloud.google.com/compute-class":"microvm"},"runtimeClassName":"microvm","terminationGracePeriodSeconds":0,"volumes":[{"emptyDir":{"medium":"Memory","sizeLimit":"6Gi"},"name":"docker"}]}}
+  creationTimestamp: "2026-12-14T16:27:14Z"
+  generation: 1
+  labels:
+    app: adm-probe
+    topology.kubernetes.io/region: us-central1
+    topology.kubernetes.io/zone: us-central1-f
+  name: adm-u3-userns-dockerd-slirp
+  namespace: dind-eval
+  resourceVersion: "1797265634498479021"
+  uid: 20f10f49-fb7a-4648-8c2e-f9af436a61ca
+spec:
+  automountServiceAccountToken: false
+  containers:
+  - command:
+    - sh
+    - -c
+    - |-
+      uname -r; cat /sys/class/dmi/id/product_name 2>&1; id; grep -E 'Cap|Seccomp|NoNewPrivs' /proc/self/status; cat /proc/self/attr/current 2>&1; # dockerd as root inside a child user namespace with its own mount, cgroup,
+      # network and PID namespaces, in the docker:dind-rootless image run as root
+      # (it has util-linux unshare and slirp4netns). No privileged, no capability
+      # beyond Autopilot's default set (MKNOD for /dev/net/tun; SETUID and SETGID
+      # to write the identity map 0..65535). The netns belongs to the child
+      # userns, so dockerd can make its bridge and iptables rules there;
+      # slirp4netns (started from the pod's root, owner of the child userns)
+      # gives it outbound connectivity. /var/lib/docker is a memory emptyDir.
+      # Docker Hub images through mirror.gcr.io (Cloud NAT egress from microvm
+      # pods stalls; Google endpoints over Private Google Access work).
+      set -x
+      mkdir -p /dev/net && [ -c /dev/net/tun ] || mknod /dev/net/tun c 10 200
+      ls -l /dev/net/tun
+      unshare --user --mount --cgroup --net --pid --fork --propagation private sh -c '
+        until [ -n "$(cat /proc/self/uid_map)" ]; do sleep 0.1; done
+        until ip link show tap0 >/dev/null 2>&1; do sleep 0.1; done
+        set -x
+        cat /proc/self/uid_map; grep -E "^Cap(Eff|Bnd)" /proc/self/status
+        mount -t tmpfs tmpfs /run && echo tmpfs-mount-ok
+        mount -t cgroup2 cgroup2 /sys/fs/cgroup && echo cgroup2-mount-ok
+        mkdir -p /sys/fs/cgroup/init && echo $$ > /sys/fs/cgroup/init/cgroup.procs
+        sed -e "s/ / +/g" -e "s/^/+/" /sys/fs/cgroup/cgroup.controllers > /sys/fs/cgroup/cgroup.subtree_control; cat /sys/fs/cgroup/cgroup.subtree_control
+        mount -t proc proc /proc && echo proc-mount-ok
+        mount -t sysfs sysfs /sys 2>&1 && echo sysfs-mount-ok; mount -t cgroup2 cgroup2 /sys/fs/cgroup 2>/dev/null
+        ip addr show tap0
+        exec dockerd --host=unix:///tmp/docker.sock --registry-mirror=https://mirror.gcr.io --storage-driver=overlay2 --mtu=1400
+      ' &
+      pid=$!
+      until [ -e /proc/$pid/ns/user ] && [ "$(readlink /proc/$pid/ns/user)" != "$(readlink /proc/self/ns/user)" ]; do sleep 0.1; done
+      # The forked child (PID 1 of the new PID ns) is the process to map.
+      sleep 0.5
+      child=$(cat /proc/$pid/task/$pid/children | awk "{print \$1}")
+      [ -n "$child" ] || child=$pid
+      echo "0 0 65536" > /proc/$pid/uid_map && echo "0 0 65536" > /proc/$pid/gid_map && echo "maps-written for $pid (child $child)"
+      slirp4netns --configure --mtu=1400 --disable-host-loopback $pid tap0 &
+      wait $pid
+    image: public.ecr.aws/docker/library/docker:29.9.2-dind-rootless
+    imagePullPolicy: IfNotPresent
+    name: dind
+    resources:
+      limits:
+        cpu: "2"
+        memory: 8Gi
+      requests:
+        cpu: "2"
+        ephemeral-storage: 1Gi
+        memory: 8Gi
+    securityContext:
+      capabilities:
+        drop:
+        - NET_RAW
+      runAsGroup: 0
+      runAsUser: 0
+    terminationMessagePath: /dev/termination-log
+    terminationMessagePolicy: File
+    volumeMounts:
+    - mountPath: /var/lib/docker
+      name: docker
+  dnsPolicy: ClusterFirst
+  enableServiceLinks: true
+  nodeName: <redacted>
+  nodeSelector:
+    cloud.google.com/compute-class: microvm
+    sandbox.gke.io/runtime: microvm
+  overhead:
+    cpu: 250m
+    memory: 384Mi
+  preemptionPolicy: PreemptLowerPriority
+  priority: 0
+  restartPolicy: Always
+  runtimeClassName: microvm
+  schedulerName: gke.io/optimize-utilization-scheduler
+  securityContext:
+    seccompProfile:
+      type: RuntimeDefault
+  serviceAccount: default
+  serviceAccountName: default
+  terminationGracePeriodSeconds: 0
+  tolerations:
+  - effect: NoExecute
+    key: node.kubernetes.io/not-ready
+    operator: Exists
+    tolerationSeconds: 300
+  - effect: NoExecute
+    key: node.kubernetes.io/unreachable
+    operator: Exists
+    tolerationSeconds: 300
+  - effect: NoSchedule
+    key: sandbox.gke.io/runtime
+    operator: Equal
+    value: microvm
+  - effect: NoSchedule
+    key: cloud.google.com/compute-class
+    operator: Equal
+    value: microvm
+  volumes:
+  - emptyDir:
+      medium: Memory
+      sizeLimit: 6Gi
+    name: docker
+status:
+  allocatedResources:
+    cpu: 2250m
+    ephemeral-storage: 1Gi
+    memory: 8576Mi
+  conditions:
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-14T16:27:14Z"
+    message: no pod sandbox exists
+    observedGeneration: 1
+    reason: PodSandboxNotReady
+    status: "False"
+    type: PodReadyToStartContainers
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-14T16:27:14Z"
+    observedGeneration: 1
+    status: "True"
+    type: Initialized
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-14T16:27:14Z"
+    message: 'containers with unready status: [dind]'
+    observedGeneration: 1
+    reason: ContainersNotReady
+    status: "False"
+    type: Ready
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-14T16:27:14Z"
+    message: 'containers with unready status: [dind]'
+    observedGeneration: 1
+    reason: ContainersNotReady
+    status: "False"
+    type: ContainersReady
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-14T16:27:14Z"
+    observedGeneration: 1
+    status: "True"
+    type: PodScheduled
+  containerStatuses:
+  - image: public.ecr.aws/docker/library/docker:29.9.2-dind-rootless
+    imageID: ""
+    lastState: {}
+    name: dind
+    ready: false
+    restartCount: 0
+    started: false
+    state:
+      waiting:
+        reason: ContainerCreating
+    volumeMounts:
+    - mountPath: /var/lib/docker
+      name: docker
+  hostIP: <ip>
+  hostIPs:
+  - ip: <ip>
+  observedGeneration: 1
+  phase: Pending
+  qosClass: Guaranteed
+  resources:
+    limits:
+      cpu: 2250m
+      memory: 8576Mi
+    requests:
+      cpu: 2250m
+      ephemeral-storage: 1Gi
+      memory: 8576Mi
+  startTime: "2026-12-14T16:27:14Z"

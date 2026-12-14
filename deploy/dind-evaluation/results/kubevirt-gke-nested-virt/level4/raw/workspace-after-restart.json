@@ -1,0 +1,44 @@
+{
+  "template_version_name": "tired_cox29",
+  "status": "running",
+  "resources": [
+    {
+      "type": "kubernetes_secret_v1",
+      "name": "agent",
+      "agents": [
+        {
+          "name": "demo",
+          "status": "connected",
+          "lifecycle_state": "created",
+          "parent_id": "c2bf3fa1-0f24-45ab-88ea-f46389a385c4"
+        },
+        {
+          "name": "main",
+          "status": "connected",
+          "lifecycle_state": "ready",
+          "parent_id": null
+        }
+      ]
+    },
+    {
+      "type": "kubernetes_secret_v1",
+      "name": "cloudinit",
+      "agents": []
+    },
+    {
+      "type": "coder_devcontainer",
+      "name": "demo",
+      "agents": []
+    },
+    {
+      "type": "kubernetes_manifest",
+      "name": "root",
+      "agents": []
+    },
+    {
+      "type": "kubernetes_manifest",
+      "name": "vm",
+      "agents": []
+    }
+  ]
+}

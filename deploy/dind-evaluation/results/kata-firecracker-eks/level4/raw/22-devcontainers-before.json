@@ -1,0 +1,11 @@
+[
+  {
+    "id": "703ab5b6-1c0e-427b-a5fe-e33099a1bffc",
+    "name": "demo",
+    "workspace_folder": "/home/coder/demo",
+    "subagent_id": null,
+    "status": "error",
+    "dirty": false,
+    "error": "exit status 1"
+  }
+]

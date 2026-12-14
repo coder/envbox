@@ -1,0 +1,20 @@
+imagePullPolicy: IfNotPresent
+image:
+  reference: MIRROR/quay.io/kata-containers/kata-deploy
+  tag: 4.4.0
+kubectlImage:
+  reference: MIRROR/quay.io/kata-containers/kubectl@sha256:00b3b82858f957f45c66a72b1eaee40920c11e6372426c2efab52828faeef2d7
+  tag: ''
+job:
+  dispatcherImage:
+    reference: MIRROR/ghcr.io/kata-containers/k8s-job-dispatcher
+    tag: 0.3.0
+shims:
+  disableAll: true
+  qemu:
+    enabled: true
+defaultShim:
+  amd64: qemu
+runtimeClasses:
+  enabled: true
+  createDefault: false

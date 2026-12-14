@@ -1,0 +1,78 @@
+# CORE-872 GKE Option A: run the dind evaluation suite in a privileged
+# docker:dind pod (from ../../kata-nv/suite-pod.tmpl.yaml). run-a.sh fills
+# NAME and RUNTIME_CLASS, drops runtimeClassName for plain pods ("none"), and
+# adds a nodeSelector and tolerations when asked.
+# /var/lib/docker is a raw Hyperdisk Balanced block volume formatted and
+# mounted inside the guest: with an emptyDir, Kata's Go runtime (QEMU, Cloud
+# Hypervisor; GKE microvm is Kata with Cloud Hypervisor) shares the directory
+# over virtio-fs, which overlayfs can't use as its upper layer (EKS run,
+# 2026-12-09, kata-nv/out-emptydir/).
+#
+# Shortcuts: e2fsprogs is installed at start (docker:dind has no mkfs), and
+# the root filesystem is writable so run-a.sh can install the suite's tools.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: docker-NAME
+spec:
+  accessModes: ["ReadWriteOnce"]
+  volumeMode: Block
+  storageClassName: hyperdisk-balanced
+  resources:
+    requests:
+      storage: 30Gi
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: dind-suite-NAME
+  labels:
+    app: dind-suite
+spec:
+  runtimeClassName: RUNTIME_CLASS
+  automountServiceAccountToken: false
+  terminationGracePeriodSeconds: 0
+  containers:
+    - name: dind
+      image: public.ecr.aws/docker/library/docker:29.9.2-dind
+      securityContext:
+        privileged: true
+      command: ["sh", "-c"]
+      args:
+        - |
+          set -e
+          # busybox blkid exits 0 on a blank disk, so check the type it reports.
+          apk add --no-cache e2fsprogs >/dev/null
+          blkid -o value -s TYPE /dev/docker-disk | grep -q ext4 || mkfs.ext4 -q /dev/docker-disk
+          mount /dev/docker-disk /var/lib/docker
+          # The image entrypoint sets up cgroup v2 nesting (limits, kind).
+          exec dockerd-entrypoint.sh dockerd --host=unix:///var/run/docker.sock
+      readinessProbe:
+        exec:
+          command: ["docker", "info"]
+        initialDelaySeconds: 2
+        periodSeconds: 2
+        failureThreshold: 60
+      volumeDevices:
+        - name: docker-disk
+          devicePath: /dev/docker-disk
+      volumeMounts:
+        - name: run
+          mountPath: /run
+        - name: work
+          mountPath: /work
+      resources:
+        requests:
+          cpu: "4"
+          memory: 8Gi
+        limits:
+          cpu: "4"
+          memory: 8Gi
+  volumes:
+    - name: docker-disk
+      persistentVolumeClaim:
+        claimName: docker-NAME
+    - name: run
+      emptyDir: {}
+    - name: work
+      emptyDir: {}

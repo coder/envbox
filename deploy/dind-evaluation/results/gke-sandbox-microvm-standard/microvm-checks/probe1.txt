@@ -1,0 +1,33 @@
+uname: 6.6.94-g7b99f7ef5fbf
+dmi: Cloud Hypervisor cloud-hypervisor 
+CapEff:	000001ffffffffff
+brw-rw----    1 root     disk      253,  16 Dec 14 17:32 /dev/docker-disk
+loop0
+loop1
+loop2
+loop3
+loop4
+loop5
+loop6
+loop7
+ram0
+ram1
+ram10
+ram11
+ram12
+ram13
+ram14
+ram15
+ram2
+ram3
+ram4
+ram5
+ram6
+ram7
+ram8
+ram9
+vda
+vdb
+5
+MemTotal:        8160892 kB
+reboot=k panic=1 systemd.unit=kata-containers.target systemd.mask=systemd-networkd.service systemd.mask=systemd-networkd.socket quiet root=/dev/vda1 rootflags=data=ordered,errors=remount-ro ro rootfstype=ext4 no_timer_check noreplace-smp systemd.log_target=console agent.cdh_api_timeout=50 cgroup_no_

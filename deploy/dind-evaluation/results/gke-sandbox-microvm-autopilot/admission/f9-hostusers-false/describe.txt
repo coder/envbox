@@ -1,0 +1,66 @@
+Name:                adm-f9-hostusers-false
+Namespace:           dind-eval
+Priority:            0
+Runtime Class Name:  microvm
+Service Account:     default
+Node:                <redacted>/<ip>
+Start Time:          Mon, 14 Dec 2026 16:10:38 +0000
+Labels:              app=adm-probe
+                     topology.kubernetes.io/region=us-central1
+                     topology.kubernetes.io/zone=us-central1-c
+Annotations:         autopilot.gke.io/resource-adjustment:
+                       {"input":{"containers":[{"limits":{"cpu":"1","memory":"2Gi"},"requests":{"cpu":"1","memory":"2Gi"},"name":"dind"}]},"output":{"containers"...
+                     autopilot.gke.io/warden-version: 37.30.0-gke.0
+Status:              Pending
+SeccompProfile:      RuntimeDefault
+IP:                  
+IPs:                 <none>
+Containers:
+  dind:
+    Container ID:  
+    Image:         public.ecr.aws/docker/library/docker:29.9.2-dind
+    Image ID:      
+    Port:          <none>
+    Host Port:     <none>
+    Command:
+      sh
+      -c
+      uname -r; cat /sys/class/dmi/id/product_name 2>&1; id; grep -E 'Cap|Seccomp|NoNewPrivs' /proc/self/status; cat /proc/self/attr/current 2>&1; exec dockerd-entrypoint.sh dockerd --host=unix:///var/run/docker.sock
+    State:          Waiting
+      Reason:       ContainerCreating
+    Ready:          False
+    Restart Count:  0
+    Limits:
+      cpu:     1
+      memory:  2Gi
+    Requests:
+      cpu:                1
+      ephemeral-storage:  1Gi
+      memory:             2Gi
+    Environment:          <none>
+    Mounts:
+      /var/lib/docker from docker (rw)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   False 
+  Initialized                 True 
+  Ready                       False 
+  ContainersReady             False 
+  PodScheduled                True 
+Volumes:
+  docker:
+    Type:        EmptyDir (a temporary directory that shares a pod's lifetime)
+    Medium:      
+    SizeLimit:   <unset>
+QoS Class:       Guaranteed
+Node-Selectors:  cloud.google.com/compute-class=microvm
+                 sandbox.gke.io/runtime=microvm
+Tolerations:     cloud.google.com/compute-class=microvm:NoSchedule
+                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                 node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+                 sandbox.gke.io/runtime=microvm:NoSchedule
+Events:
+  Type     Reason                  Age                  From                                   Message
+  ----     ------                  ----                 ----                                   -------
+  Normal   Scheduled               3m16s                gke.io/optimize-utilization-scheduler  Successfully assigned dind-eval/adm-f9-hostusers-false to <redacted>
+  Warning  FailedCreatePodSandBox  7s (x16 over 3m17s)  kubelet                                Failed to create pod sandbox: can't set `spec.hostUsers: false`, RuntimeClass handler "kata-clh" does not support user namespaces

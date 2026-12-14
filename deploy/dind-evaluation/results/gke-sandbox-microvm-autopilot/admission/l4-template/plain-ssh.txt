@@ -1,0 +1,3 @@
+6.18.60+
+Google Compute Engine
+Client: Docker Engine - Community

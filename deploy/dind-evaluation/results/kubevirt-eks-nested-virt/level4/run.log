@@ -1,0 +1,224 @@
+2026-12-11T18:30:36Z create l4-kubevirt-golden (kubevirt-golden defaults)
+No preset applied.
+Using default value for CPU cores: '2'
+Using default value for Persistent root disk (GiB): '40'
+Using default value for Memory (GiB): '4'
+Planning workspace...
+=== ✔ Queued [0ms]
+==> ⧗ Running
+==> ⧗ Running
+=== ✔ Running [19ms]
+==> ⧗ Setting up
+=== ✔ Setting up [48ms]
+==> ⧗ Initializing Terraform Directory
+=== ✔ Initializing Terraform Directory [861ms]
+==> ⧗ Detecting persistent resources
+=== ✔ Detecting persistent resources [2065ms]
+==> ⧗ Cleaning Up
+=== ✔ Cleaning Up [25ms]
+┌──────────────────────────────────────────────────────────────────┐
+│ Workspace Preview                                                │
+├──────────────────────────────────────────────────────────────────┤
+│ RESOURCE                        ACCESS                           │
+├──────────────────────────────────────────────────────────────────┤
+│ coder_devcontainer.demo                                          │
+├──────────────────────────────────────────────────────────────────┤
+│ kubernetes_manifest.root                                         │
+├──────────────────────────────────────────────────────────────────┤
+│ kubernetes_manifest.vm                                           │
+├──────────────────────────────────────────────────────────────────┤
+│ kubernetes_secret_v1.agent                                       │
+│ └─ main (linux, amd64)          coder ssh l4-kubevirt-golden     │
+├──────────────────────────────────────────────────────────────────┤
+│ kubernetes_secret_v1.cloudinit                                   │
+└──────────────────────────────────────────────────────────────────┘
+=== ✔ Queued [0ms]
+==> ⧗ Running
+==> ⧗ Running
+=== ✔ Running [67ms]
+==> ⧗ Setting up
+=== ✔ Setting up [46ms]
+==> ⧗ Initializing Terraform Directory
+2026-12-11 18:30:42.754Z Initializing the backend...
+2026-12-11 18:30:42.756Z Initializing provider plugins...
+2026-12-11 18:30:42.756Z Finding matching versions for provider: hashicorp/kubernetes, version_constraint: "3.4.0"
+2026-12-11 18:30:42.780Z Finding matching versions for provider: coder/coder, version_constraint: "2.20.0"
+2026-12-11 18:30:42.865Z Installing provider version: hashicorp/kubernetes v3.4.0...
+2026-12-11 18:30:43.421Z Installed provider version: hashicorp/kubernetes v3.4.0 (signed by HashiCorp)
+2026-12-11 18:30:43.516Z Installing provider version: coder/coder v2.20.0...
+2026-12-11 18:30:43.745Z Installed provider version: coder/coder v2.20.0 (signed by a HashiCorp partnerkey_id: 93C75807601AA0EC)
+2026-12-11 18:30:43.745Z Partner and community providers are signed by their developers.
+If you'd like to know more about provider signing, you can read about it here:
+https://developer.hashicorp.com/terraform/cli/plugins/signing
+2026-12-11 18:30:43.745Z Terraform has created a lock file .terraform.lock.hcl to record the provider
+selections it made above. Include this file in your version control repository
+so that Terraform can guarantee to make the same selections by default when
+you run "terraform init" in the future.
+2026-12-11 18:30:43.745Z Terraform has been successfully initialized!
+2026-12-11 18:30:43.745Z You may now begin working with Terraform. Try running "terraform plan" to see
+any changes that are required for your infrastructure. All Terraform commands
+should now work.
+
+If you ever set or change modules or backend configuration for Terraform,
+rerun this command to reinitialize your working directory. If you forget, other
+commands will detect it and remind you to do so if necessary.
+=== ✔ Initializing Terraform Directory [1026ms]
+==> ⧗ Planning Infrastructure
+2026-12-11 18:30:44.075Z data.coder_workspace_owner.me: Refreshing...
+2026-12-11 18:30:44.075Z data.coder_parameter.devcontainer_demo: Refreshing...
+2026-12-11 18:30:44.075Z data.coder_workspace.me: Refreshing...
+2026-12-11 18:30:44.075Z data.coder_parameter.disk_size: Refreshing...
+2026-12-11 18:30:44.076Z data.coder_parameter.memory: Refreshing...
+2026-12-11 18:30:44.076Z data.coder_parameter.cpu: Refreshing...
+2026-12-11 18:30:44.078Z data.coder_workspace_owner.me: Refresh complete after 0s [id=71f5ce0b-f96d-4d2e-985c-7a37651ceaf9]
+2026-12-11 18:30:44.078Z data.coder_workspace.me: Refresh complete after 0s [id=8a39597f-e6b3-4575-9bf8-fdf15094f835]
+2026-12-11 18:30:44.079Z data.coder_parameter.memory: Refresh complete after 0s [id=6f676238-91a4-4b16-92af-6e124cc4d41e]
+2026-12-11 18:30:44.079Z data.coder_parameter.disk_size: Refresh complete after 0s [id=5e528299-f7f5-4f9a-8097-abe471f98403]
+2026-12-11 18:30:44.079Z data.coder_parameter.devcontainer_demo: Refresh complete after 0s [id=b9b0f42f-15e7-45d1-b23d-78292de53280]
+2026-12-11 18:30:44.079Z data.coder_parameter.cpu: Refresh complete after 0s [id=27edd0b3-fabf-4064-b9fe-a3de6ea56b11]
+2026-12-11 18:30:45.264Z coder_agent.main[0]: Plan to create
+2026-12-11 18:30:45.264Z coder_devcontainer.demo[0]: Plan to create
+2026-12-11 18:30:45.264Z kubernetes_secret_v1.agent[0]: Plan to create
+2026-12-11 18:30:45.264Z kubernetes_secret_v1.cloudinit[0]: Plan to create
+2026-12-11 18:30:45.264Z kubernetes_manifest.root: Plan to create
+2026-12-11 18:30:45.264Z kubernetes_manifest.vm[0]: Plan to create
+2026-12-11 18:30:45.264Z Plan: 6 to add, 0 to change, 0 to destroy.
+=== ✔ Planning Infrastructure [1712ms]
+==> ⧗ Starting workspace
+2026-12-11 18:30:45.523Z Terraform 1.17.2
+2026-12-11 18:30:45.689Z coder_agent.main[0]: Plan to create
+2026-12-11 18:30:45.689Z coder_devcontainer.demo[0]: Plan to create
+2026-12-11 18:30:45.689Z kubernetes_secret_v1.agent[0]: Plan to create
+2026-12-11 18:30:45.689Z kubernetes_secret_v1.cloudinit[0]: Plan to create
+2026-12-11 18:30:45.689Z kubernetes_manifest.root: Plan to create
+2026-12-11 18:30:45.689Z kubernetes_manifest.vm[0]: Plan to create
+2026-12-11 18:30:45.749Z coder_agent.main[0]: Creating...
+2026-12-11 18:30:45.751Z coder_agent.main[0]: Creation complete after 0s [id=dce2b83f-c592-4031-873d-37714f50e867]
+2026-12-11 18:30:45.754Z coder_devcontainer.demo[0]: Creating...
+2026-12-11 18:30:45.754Z coder_devcontainer.demo[0]: Creation complete after 0s [id=9a9f38ab-05a6-48e6-89e1-f0eac4fdd74b]
+2026-12-11 18:30:45.757Z kubernetes_secret_v1.cloudinit[0]: Creating...
+2026-12-11 18:30:45.757Z kubernetes_secret_v1.agent[0]: Creating...
+2026-12-11 18:30:45.783Z kubernetes_secret_v1.agent[0]: Creation complete after 0s [id=coder-workspaces/coder-8a39597f-e6b3-4575-9bf8-fdf15094f835-agent]
+2026-12-11 18:30:45.793Z kubernetes_secret_v1.cloudinit[0]: Creation complete after 0s [id=coder-workspaces/coder-8a39597f-e6b3-4575-9bf8-fdf15094f835-cloudinit]
+2026-12-11 18:30:46.785Z kubernetes_manifest.root: Creating...
+2026-12-11 18:30:46.862Z kubernetes_manifest.root: Creation complete after 0s
+2026-12-11 18:30:46.991Z kubernetes_manifest.vm[0]: Creating...
+2026-12-11 18:30:47.270Z kubernetes_manifest.vm[0]: Creation complete after 0s
+2026-12-11 18:30:47.284Z Apply complete! Resources: 6 added, 0 changed, 0 destroyed.
+2026-12-11 18:30:47.284Z Outputs: 0
+=== ✔ Starting workspace [2279ms]
+==> ⧗ Cleaning Up
+=== ✔ Cleaning Up [30ms]
+
+The l4-kubevirt-golden workspace has been created at Dec 11 18:30:47!
+2026-12-11T18:33:36Z agent connected ready
+18:33:36Z workspace l4-kubevirt-golden, outdir /home/coder/docs/tickets/CORE-872/level4/nv/out/kubevirt-golden, coder http://<coder-host> (CLI /home/coder/.local/coder-2.39.6/coder)
+18:33:37Z start state: running ready
+18:33:37Z main agent target: l4-kubevirt-golden.main
+18:33:43Z check ping coder-ping: pass (5.4s) ❗ You are connected via a DERP relay, not directly (p2p)
+18:33:45Z check prep tools: pass (1.8s) kind: /home/coder/.local/bin/kind kind v0.33.0 go1.26.7 linux/amd64;devcontainer: /usr/local/bin/devcontainer 0.87.0;docker: 29.1.3;
+18:35:09Z check 21 coder-ssh-suite: pass (83.5s) 20/20 suite checks passed (want 20); suite exit 0; user coder; ping relayed
+18:35:11Z check 22 devcontainer-subagent: pass (2.0s) sub-agent demo connected; coder ssh l4-kubevirt-golden.demo rc 0
+18:35:15Z check 23 coder-port-forward: pass (3.8s) curl via coder port-forward --tcp 58671:8080 returned the nginx page
+18:39:24Z check 24 restart-persistence: pass (249.1s) docker after start true, image kept true, volume file kept true; start 45.9s (CLI), agent ready 74.8s after start, state running ready
+
+ping	pass	5.4s	❗ You are connected via a DERP relay, not directly (p2p)
+prep	pass	1.8s	kind: /home/coder/.local/bin/kind kind v0.33.0 go1.26.7 linux/amd64;devcontainer: /usr/local/bin/devcontainer 0.87.0;docker: 29.1.3;
+21	pass	83.5s	20/20 suite checks passed (want 20); suite exit 0; user coder; ping relayed
+22	pass	2.0s	sub-agent demo connected; coder ssh l4-kubevirt-golden.demo rc 0
+23	pass	3.8s	curl via coder port-forward --tcp 58671:8080 returned the nginx page
+24	pass	249.1s	docker after start true, image kept true, volume file kept true; start 45.9s (CLI), agent ready 74.8s after start, state running ready
+2026-12-11T18:40:06Z driver exit 0
+admin/l4-kubevirt-golden was last used 0 days ago
+=== ✔ Queued [0ms]
+==> ⧗ Running
+==> ⧗ Running
+=== ✔ Running [77ms]
+==> ⧗ Setting up
+=== ✔ Setting up [51ms]
+==> ⧗ Initializing Terraform Directory
+2026-12-11 18:40:15.207Z Initializing the backend...
+2026-12-11 18:40:15.208Z Initializing provider plugins...
+2026-12-11 18:40:15.208Z Finding matching versions for provider: coder/coder, version_constraint: "2.20.0"
+2026-12-11 18:40:15.236Z Finding matching versions for provider: hashicorp/kubernetes, version_constraint: "3.4.0"
+2026-12-11 18:40:15.575Z Installing provider version: coder/coder v2.20.0...
+2026-12-11 18:40:15.897Z Installed provider version: coder/coder v2.20.0 (signed by a HashiCorp partnerkey_id: 93C75807601AA0EC)
+2026-12-11 18:40:15.960Z Installing provider version: hashicorp/kubernetes v3.4.0...
+2026-12-11 18:40:16.360Z Installed provider version: hashicorp/kubernetes v3.4.0 (signed by HashiCorp)
+2026-12-11 18:40:16.360Z Partner and community providers are signed by their developers.
+If you'd like to know more about provider signing, you can read about it here:
+https://developer.hashicorp.com/terraform/cli/plugins/signing
+2026-12-11 18:40:16.360Z Terraform has created a lock file .terraform.lock.hcl to record the provider
+selections it made above. Include this file in your version control repository
+so that Terraform can guarantee to make the same selections by default when
+you run "terraform init" in the future.
+2026-12-11 18:40:16.360Z Terraform has been successfully initialized!
+2026-12-11 18:40:16.360Z You may now begin working with Terraform. Try running "terraform plan" to see
+any changes that are required for your infrastructure. All Terraform commands
+should now work.
+
+If you ever set or change modules or backend configuration for Terraform,
+rerun this command to reinitialize your working directory. If you forget, other
+commands will detect it and remind you to do so if necessary.
+=== ✔ Initializing Terraform Directory [1189ms]
+==> ⧗ Planning Infrastructure
+2026-12-11 18:40:16.677Z data.coder_parameter.cpu: Refreshing...
+2026-12-11 18:40:16.677Z data.coder_workspace.me: Refreshing...
+2026-12-11 18:40:16.677Z data.coder_workspace_owner.me: Refreshing...
+2026-12-11 18:40:16.677Z data.coder_parameter.disk_size: Refreshing...
+2026-12-11 18:40:16.677Z data.coder_parameter.devcontainer_demo: Refreshing...
+2026-12-11 18:40:16.677Z data.coder_parameter.memory: Refreshing...
+2026-12-11 18:40:16.680Z data.coder_parameter.devcontainer_demo: Refresh complete after 0s [id=0dd9b613-477c-4363-8975-2a101c37a104]
+2026-12-11 18:40:16.680Z data.coder_workspace_owner.me: Refresh complete after 0s [id=71f5ce0b-f96d-4d2e-985c-7a37651ceaf9]
+2026-12-11 18:40:16.680Z data.coder_workspace.me: Refresh complete after 0s [id=8a39597f-e6b3-4575-9bf8-fdf15094f835]
+2026-12-11 18:40:16.680Z data.coder_parameter.disk_size: Refresh complete after 0s [id=a4e6f5d5-71b8-4b34-98f1-0ed428b5ece0]
+2026-12-11 18:40:16.680Z data.coder_parameter.memory: Refresh complete after 0s [id=9acb4028-8d1f-4b28-8e96-ad6549cddeeb]
+2026-12-11 18:40:16.680Z data.coder_parameter.cpu: Refresh complete after 0s [id=3472c774-52c7-42ba-96f3-11607e3a8df1]
+2026-12-11 18:40:16.682Z coder_agent.main[0]: Refreshing state... [id=9cfe8d47-87eb-4e78-92ca-446d1802fe6a]
+2026-12-11 18:40:16.683Z coder_agent.main[0]: Refresh complete [id=9cfe8d47-87eb-4e78-92ca-446d1802fe6a]
+2026-12-11 18:40:16.684Z coder_devcontainer.demo[0]: Refreshing state... [id=26b56ff7-4821-4fa4-8991-0cff6f5230bb]
+2026-12-11 18:40:16.684Z coder_devcontainer.demo[0]: Refresh complete [id=26b56ff7-4821-4fa4-8991-0cff6f5230bb]
+2026-12-11 18:40:16.686Z kubernetes_secret_v1.cloudinit[0]: Refreshing state... [id=coder-workspaces/coder-8a39597f-e6b3-4575-9bf8-fdf15094f835-cloudinit]
+2026-12-11 18:40:16.686Z kubernetes_secret_v1.agent[0]: Refreshing state... [id=coder-workspaces/coder-8a39597f-e6b3-4575-9bf8-fdf15094f835-agent]
+2026-12-11 18:40:16.720Z kubernetes_secret_v1.cloudinit[0]: Refresh complete [id=coder-workspaces/coder-8a39597f-e6b3-4575-9bf8-fdf15094f835-cloudinit]
+2026-12-11 18:40:16.721Z kubernetes_secret_v1.agent[0]: Refresh complete [id=coder-workspaces/coder-8a39597f-e6b3-4575-9bf8-fdf15094f835-agent]
+2026-12-11 18:40:17.675Z kubernetes_manifest.root: Refreshing state...
+2026-12-11 18:40:17.693Z kubernetes_manifest.root: Refresh complete
+2026-12-11 18:40:17.855Z kubernetes_manifest.vm[0]: Refreshing state...
+2026-12-11 18:40:17.986Z kubernetes_manifest.vm[0]: Refresh complete
+2026-12-11 18:40:19.154Z coder_devcontainer.demo[0]: Plan to delete
+2026-12-11 18:40:19.154Z kubernetes_manifest.vm[0]: Plan to delete
+2026-12-11 18:40:19.154Z kubernetes_secret_v1.cloudinit[0]: Plan to delete
+2026-12-11 18:40:19.154Z kubernetes_secret_v1.agent[0]: Plan to delete
+2026-12-11 18:40:19.154Z coder_agent.main[0]: Plan to delete
+2026-12-11 18:40:19.154Z kubernetes_manifest.root: Plan to delete
+2026-12-11 18:40:19.154Z Plan: 0 to add, 0 to change, 6 to destroy.
+=== ✔ Planning Infrastructure [2994ms]
+==> ⧗ Destroying workspace
+2026-12-11 18:40:19.419Z Terraform 1.17.2
+2026-12-11 18:40:19.601Z coder_devcontainer.demo[0]: Plan to delete
+2026-12-11 18:40:19.601Z kubernetes_manifest.vm[0]: Plan to delete
+2026-12-11 18:40:19.601Z kubernetes_secret_v1.cloudinit[0]: Plan to delete
+2026-12-11 18:40:19.601Z kubernetes_secret_v1.agent[0]: Plan to delete
+2026-12-11 18:40:19.601Z coder_agent.main[0]: Plan to delete
+2026-12-11 18:40:19.601Z kubernetes_manifest.root: Plan to delete
+2026-12-11 18:40:19.655Z coder_devcontainer.demo[0]: Destroying... [id=26b56ff7-4821-4fa4-8991-0cff6f5230bb]
+2026-12-11 18:40:19.655Z coder_devcontainer.demo[0]: Destruction complete after 0s
+2026-12-11 18:40:20.920Z kubernetes_manifest.vm[0]: Destroying...
+2026-12-11 18:40:23.987Z kubernetes_manifest.vm[0]: Destruction complete after 3s
+2026-12-11 18:40:24.004Z kubernetes_secret_v1.cloudinit[0]: Destroying... [id=coder-workspaces/coder-8a39597f-e6b3-4575-9bf8-fdf15094f835-cloudinit]
+2026-12-11 18:40:24.004Z kubernetes_secret_v1.agent[0]: Destroying... [id=coder-workspaces/coder-8a39597f-e6b3-4575-9bf8-fdf15094f835-agent]
+2026-12-11 18:40:24.008Z kubernetes_manifest.root: Destroying...
+2026-12-11 18:40:24.020Z kubernetes_secret_v1.cloudinit[0]: Destruction complete after 0s
+2026-12-11 18:40:24.024Z kubernetes_secret_v1.agent[0]: Destruction complete after 0s
+2026-12-11 18:40:24.030Z coder_agent.main[0]: Destroying... [id=9cfe8d47-87eb-4e78-92ca-446d1802fe6a]
+2026-12-11 18:40:24.031Z coder_agent.main[0]: Destruction complete after 0s
+2026-12-11 18:40:24.036Z kubernetes_manifest.root: Destruction complete after 0s
+2026-12-11 18:40:24.058Z Apply complete! Resources: 0 added, 0 changed, 6 destroyed.
+2026-12-11 18:40:24.058Z Outputs: 0
+=== ✔ Destroying workspace [5128ms]
+==> ⧗ Cleaning Up
+=== ✔ Cleaning Up [30ms]
+
+admin/l4-kubevirt-golden has been deleted at Dec 11 18:40:24!
+2026-12-11T18:40:25Z done l4-kubevirt-golden

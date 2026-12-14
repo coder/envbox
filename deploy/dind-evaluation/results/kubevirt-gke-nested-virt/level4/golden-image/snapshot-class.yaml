@@ -1,0 +1,14 @@
+# PD CSI VolumeSnapshotClass (GKE ships the snapshot CRDs and controller).
+# CDI uses csi-clone for the golden image (storage-class-hyperdisk.yaml), so
+# this is for snapshot-based clones if csi-clone fails, and for manual
+# snapshots. The PD CSI driver accepts labels on snapshots (parameter
+# "labels", pkg/parameters in kubernetes-sigs/gcp-compute-persistent-disk-csi-driver).
+# up.sh fills CLUSTER_NAME.
+apiVersion: snapshot.storage.k8s.io/v1
+kind: VolumeSnapshotClass
+metadata:
+  name: pd-csi
+driver: pd.csi.storage.gke.io
+deletionPolicy: Delete
+parameters:
+  labels: project=proj-dind-evaluation,ticket=core-872,cluster=CLUSTER_NAME

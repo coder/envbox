@@ -1,0 +1,28 @@
+cdi	cdi-apiserver-5fdcbd47b4-b4c5h	MIRROR/quay.io/kubevirt/cdi-apiserver:v1.67.0 
+cdi	cdi-deployment-6964cc5674-rdxkp	MIRROR/quay.io/kubevirt/cdi-controller:v1.67.0 
+cdi	cdi-operator-5b7db5dc94-jl2pj	MIRROR/quay.io/kubevirt/cdi-operator:v1.67.0 
+cdi	cdi-uploadproxy-5b8ddbffcc-blstl	MIRROR/quay.io/kubevirt/cdi-uploadproxy:v1.67.0 
+kube-system	aws-node-k2mtz	EKS-ADDON-REGISTRY.dkr.ecr.us-east-2.amazonaws.com/amazon-k8s-cni:v1.22.4-eksbuild.14 EKS-ADDON-REGISTRY.dkr.ecr.us-east-2.amazonaws.com/amazon/aws-network-policy-agent:v1.4.0-eksbuild.4 EKS-ADDON-REGISTRY.dkr.ecr.us-east-2.amazonaws.com/amazon-k8s-cni-init:v1.22.4-eksbuild.14 
+kube-system	aws-node-q55zq	EKS-ADDON-REGISTRY.dkr.ecr.us-east-2.amazonaws.com/amazon-k8s-cni:v1.22.4-eksbuild.14 EKS-ADDON-REGISTRY.dkr.ecr.us-east-2.amazonaws.com/amazon/aws-network-policy-agent:v1.4.0-eksbuild.4 EKS-ADDON-REGISTRY.dkr.ecr.us-east-2.amazonaws.com/amazon-k8s-cni-init:v1.22.4-eksbuild.14 
+kube-system	coredns-748b84dc49-6kgqz	EKS-ADDON-REGISTRY.dkr.ecr.us-east-2.amazonaws.com/eks/coredns:v1.14.7-eksbuild.35 
+kube-system	coredns-748b84dc49-kvdxg	EKS-ADDON-REGISTRY.dkr.ecr.us-east-2.amazonaws.com/eks/coredns:v1.14.7-eksbuild.35 
+kube-system	ebs-csi-controller-5d4d55d9d8-mdkgn	EKS-ADDON-REGISTRY.dkr.ecr.us-east-2.amazonaws.com/eks/aws-ebs-csi-driver:v1.69.0 EKS-ADDON-REGISTRY.dkr.ecr.us-east-2.amazonaws.com/eks/csi-provisioner:v6.4.0-eksbuild.6 EKS-ADDON-REGISTRY.dkr.ecr.us-east-2.amazonaws.com/eks/csi-attacher:v4.13.0-eksbuild.6 EKS-ADDON-REGISTRY.dkr.ecr.us-east-2.amazonaws.com/eks/csi-snapshotter:v8.7.0-eksbuild.5 EKS-ADDON-REGISTRY.dkr.ecr.us-east-2.amazonaws.com/eks/csi-resizer:v2.3.0-eksbuild.6 EKS-ADDON-REGISTRY.dkr.ecr.us-east-2.amazonaws.com/eks/livenessprobe:v2.20.0-eksbuild.6 
+kube-system	ebs-csi-controller-5d4d55d9d8-xhn6r	EKS-ADDON-REGISTRY.dkr.ecr.us-east-2.amazonaws.com/eks/aws-ebs-csi-driver:v1.69.0 EKS-ADDON-REGISTRY.dkr.ecr.us-east-2.amazonaws.com/eks/csi-provisioner:v6.4.0-eksbuild.6 EKS-ADDON-REGISTRY.dkr.ecr.us-east-2.amazonaws.com/eks/csi-attacher:v4.13.0-eksbuild.6 EKS-ADDON-REGISTRY.dkr.ecr.us-east-2.amazonaws.com/eks/csi-snapshotter:v8.7.0-eksbuild.5 EKS-ADDON-REGISTRY.dkr.ecr.us-east-2.amazonaws.com/eks/csi-resizer:v2.3.0-eksbuild.6 EKS-ADDON-REGISTRY.dkr.ecr.us-east-2.amazonaws.com/eks/livenessprobe:v2.20.0-eksbuild.6 
+kube-system	ebs-csi-node-gjbjb	EKS-ADDON-REGISTRY.dkr.ecr.us-east-2.amazonaws.com/eks/aws-ebs-csi-driver:v1.69.0 EKS-ADDON-REGISTRY.dkr.ecr.us-east-2.amazonaws.com/eks/csi-node-driver-registrar:v2.18.0-eksbuild.6 EKS-ADDON-REGISTRY.dkr.ecr.us-east-2.amazonaws.com/eks/livenessprobe:v2.20.0-eksbuild.6 
+kube-system	ebs-csi-node-vldx9	EKS-ADDON-REGISTRY.dkr.ecr.us-east-2.amazonaws.com/eks/aws-ebs-csi-driver:v1.69.0 EKS-ADDON-REGISTRY.dkr.ecr.us-east-2.amazonaws.com/eks/csi-node-driver-registrar:v2.18.0-eksbuild.6 EKS-ADDON-REGISTRY.dkr.ecr.us-east-2.amazonaws.com/eks/livenessprobe:v2.20.0-eksbuild.6 
+kube-system	kube-proxy-tgnbp	EKS-ADDON-REGISTRY.dkr.ecr.us-east-2.amazonaws.com/eks/kube-proxy:v1.36.0-eksbuild.71 
+kube-system	kube-proxy-txcfc	EKS-ADDON-REGISTRY.dkr.ecr.us-east-2.amazonaws.com/eks/kube-proxy:v1.36.0-eksbuild.71 
+kube-system	metrics-server-656654ddbc-6xz7s	EKS-ADDON-REGISTRY.dkr.ecr.us-east-2.amazonaws.com/eks/metrics-server:v0.9.1-eksbuild.2 
+kube-system	metrics-server-656654ddbc-fwqkb	EKS-ADDON-REGISTRY.dkr.ecr.us-east-2.amazonaws.com/eks/metrics-server:v0.9.1-eksbuild.2 
+kubevirt	virt-api-bf55777cf-c8x2f	MIRROR/quay.io/kubevirt/virt-api:v1.10.0 
+kubevirt	virt-api-bf55777cf-gz72d	MIRROR/quay.io/kubevirt/virt-api:v1.10.0 
+kubevirt	virt-controller-7d7d98f947-2qhb6	MIRROR/quay.io/kubevirt/virt-controller:v1.10.0 
+kubevirt	virt-controller-7d7d98f947-dvbsg	MIRROR/quay.io/kubevirt/virt-controller:v1.10.0 
+kubevirt	virt-exportproxy-785b5f4d7c-654lk	MIRROR/quay.io/kubevirt/virt-exportproxy:v1.10.0 
+kubevirt	virt-exportproxy-785b5f4d7c-8db8t	MIRROR/quay.io/kubevirt/virt-exportproxy:v1.10.0 
+kubevirt	virt-handler-28s5p	MIRROR/quay.io/kubevirt/virt-handler:v1.10.0 MIRROR/quay.io/kubevirt/virt-launcher:v1.10.0 
+kubevirt	virt-handler-bf6fl	MIRROR/quay.io/kubevirt/virt-handler:v1.10.0 MIRROR/quay.io/kubevirt/virt-launcher:v1.10.0 
+kubevirt	virt-operator-6dc7754c57-htgqd	MIRROR/quay.io/kubevirt/virt-operator:v1.10.0 
+kubevirt	virt-operator-6dc7754c57-qt55t	MIRROR/quay.io/kubevirt/virt-operator:v1.10.0 
+kubevirt	virt-template-apiserver-d7d98f655-d2x9n	MIRROR/quay.io/kubevirt/virt-template-apiserver:v0.3.0 
+kubevirt	virt-template-controller-64dcc7c594-t679c	MIRROR/quay.io/kubevirt/virt-template-controller:v0.3.0 

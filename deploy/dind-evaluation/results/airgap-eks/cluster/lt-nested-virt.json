@@ -1,0 +1,11 @@
+{
+  "InstanceType": "c8i.2xlarge",
+  "CpuOptions": {"NestedVirtualization": "enabled"},
+  "BlockDeviceMappings": [
+    {"DeviceName": "/dev/xvda", "Ebs": {"VolumeSize": 100, "VolumeType": "gp3", "DeleteOnTermination": true, "Encrypted": true}}
+  ],
+  "MetadataOptions": {"HttpTokens": "required", "HttpPutResponseHopLimit": 2},
+  "TagSpecifications": [
+    {"ResourceType": "instance", "Tags": [{"Key": "project", "Value": "proj-dind-evaluation"}, {"Key": "ticket", "Value": "CORE-872"}]}
+  ]
+}

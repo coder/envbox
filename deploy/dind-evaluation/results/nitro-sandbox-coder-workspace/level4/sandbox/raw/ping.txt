@@ -1,0 +1,22 @@
+✔ preferred DERP region: 999 (Coder Embedded Relay)
+✔ sent local data to Coder networking coordinator
+✔ received remote agent data from Coder networking coordinator
+    preferred DERP region: 999 (Coder Embedded Relay)
+    endpoints: <ip>:50366, <ip>:50366
+✔ Wireguard handshake 0s ago
+
+Possible agent-side issues with direct connections:
+
+ - Agent could not connect to STUN over UDP
+   https://coder.com/docs/@v2.39.6/admin/networking/troubleshooting#udp-blocked
+
+pong from l4-sandbox.main proxied via DERP(Coder Embedded Relay) in 3ms
+pong from l4-sandbox.main proxied via DERP(Coder Embedded Relay) in 3ms
+pong from l4-sandbox.main proxied via DERP(Coder Embedded Relay) in 3ms
+pong from l4-sandbox.main proxied via DERP(Coder Embedded Relay) in 3ms
+pong from l4-sandbox.main proxied via DERP(Coder Embedded Relay) in 4ms
+❗ You are connected via a DERP relay, not directly (p2p)
+   https://coder.com/docs/@v2.39.6/admin/networking/troubleshooting#common-problems-with-direct-connections
+---------------------------------------------------------------------------------
+WORKSPACE        TOTAL  SUCCESSFUL  MIN        AVG         MAX         VARIANCE  
+l4-sandbox.main      5           5  2.79675ms  3.465232ms  4.469579ms  379ns     

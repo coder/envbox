@@ -1,0 +1,4 @@
+timing.jsonl           kata_fc  create   N=5 p50=19.0 p95=20.0 min=15 max=20 all=[19, 15, 17, 20, 20]
+timing.jsonl           plain    create   N=5 p50=12.0 p95=15.6 min=9 max=16 all=[9, 9, 14, 12, 16]
+restart.jsonl          kata_fc  restart  N=5 p50=11.0 p95=12.0 min=11 max=12 all=[12, 11, 11, 12, 11]
+restart.jsonl          plain    restart  N=5 p50=4.0 p95=5.6 min=4 max=6 all=[6, 4, 4, 4, 4]

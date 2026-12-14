@@ -1,0 +1,28 @@
+-----------------------------------------------------------------------------
+ 1    coder-workspaces_coder-<workspace-id>   running
+
+<domain type='kvm' id='1'>
+  <memory unit='KiB'>8388608</memory>
+  <vcpu placement='static'>4</vcpu>
+  <cpu mode='custom' match='exact' check='full'>
+    <model fallback='forbid'>GraniteRapids</model>
+    <emulator>/usr/libexec/qemu-kvm</emulator>
+      <model name='pcie-root-port'/>
+      <model name='pcie-root-port'/>
+      <model name='pcie-root-port'/>
+      <model name='pcie-root-port'/>
+      <model name='pcie-root-port'/>
+      <model name='pcie-root-port'/>
+      <model name='pcie-root-port'/>
+      <model name='pcie-root-port'/>
+      <model name='pcie-root-port'/>
+      <model name='pcie-root-port'/>
+      <model name='pcie-root-port'/>
+      <model name='pcie-root-port'/>
+      <model name='pcie-root-port'/>
+      <model name='pcie-root-port'/>
+      <model name='pcie-root-port'/>
+      <model name='pcie-root-port'/>
+      <model type='virtio-non-transitional'/>
+        <model name='isa-serial'/>
+      <model type='vga' vram='16384' heads='1' primary='yes'/>

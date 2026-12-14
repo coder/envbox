@@ -1,0 +1,4 @@
+$ kubectl apply --dry-run=server -f pod.yaml   (2026-12-14T16:25:35Z)
+Warning: Key 'sandbox.gke.io/runtime' is not recommended with node selector; Consider using Custom Compute Classes mechanisms, simultaneous use of both may lead to unexpected behavior, use with caution.
+pod/adm-u2-userns-dockerd-busybox created (server dry run)
+exit 0

@@ -1,0 +1,87 @@
+# CORE-872 Option A: rootful dockerd in a pod with its own user namespace
+# (hostUsers: false), from August's rootful-dind-targeted-capabilities.yaml.
+# Not privileged: SYS_ADMIN and NET_ADMIN, unmasked /proc, no seccomp
+# filter. The runc-cgroup-writable RuntimeClass makes the pod's cgroup
+# writable, so dockerd can create child cgroups. The embedded tests are
+# replaced by the shared suite, run through kubectl exec.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: userns-dind
+  labels:
+    pod-security.kubernetes.io/enforce: privileged
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: workspace-data
+  namespace: userns-dind
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: coder-gp3
+  resources:
+    requests:
+      storage: 50Gi
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: userns-dind
+  namespace: userns-dind
+spec:
+  runtimeClassName: runc-cgroup-writable
+  hostUsers: false
+  automountServiceAccountToken: false
+  terminationGracePeriodSeconds: 0
+  containers:
+    - name: dind
+      image: public.ecr.aws/docker/library/docker:29.9.2-dind
+      securityContext:
+        privileged: false
+        allowPrivilegeEscalation: true
+        procMount: Unmasked
+        capabilities:
+          add: ["SYS_ADMIN", "NET_ADMIN"]
+        seccompProfile:
+          type: Unconfined
+      env:
+        - name: DOCKER_TLS_CERTDIR
+          value: ""
+        - name: DOCKER_HOST
+          value: unix:///run/docker.sock
+      command: ["/bin/sh", "-c"]
+      args:
+        - |
+          set -eu
+          # Keep the pod's cgroup root free of processes so domain
+          # controllers (memory, io) can be enabled for Docker's children.
+          mkdir -p /sys/fs/cgroup/workspace-processes
+          while read -r pid < /sys/fs/cgroup/cgroup.procs; do
+            [ -n "$pid" ] || break
+            echo "$pid" > /sys/fs/cgroup/workspace-processes/cgroup.procs
+          done
+          for c in cpu cpuset io memory pids; do
+            grep -qw "$c" /sys/fs/cgroup/cgroup.controllers && echo "+$c" > /sys/fs/cgroup/cgroup.subtree_control
+          done
+          mkdir -p /workspace/docker-data /work
+          exec dockerd --host=unix:///run/docker.sock --data-root=/workspace/docker-data \
+            --exec-opt=native.cgroupdriver=cgroupfs --cgroup-parent=docker
+      readinessProbe:
+        exec:
+          command: ["docker", "info"]
+        periodSeconds: 2
+        failureThreshold: 60
+      resources:
+        requests:
+          cpu: "4"
+          memory: 8Gi
+        limits:
+          cpu: "4"
+          memory: 8Gi
+      volumeMounts:
+        - name: workspace-data
+          mountPath: /workspace
+  volumes:
+    - name: workspace-data
+      persistentVolumeClaim:
+        claimName: workspace-data

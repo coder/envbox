@@ -1,0 +1,4 @@
+kata start 18:50:20
+kata done 18:52:18
+kubevirt+cdi applied 18:53:18
+kubevirt+cdi available 19:08:42

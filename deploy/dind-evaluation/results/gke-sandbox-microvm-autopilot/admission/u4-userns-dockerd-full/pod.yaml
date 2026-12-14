@@ -1,0 +1,69 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: adm-u4-userns-dockerd-full
+  namespace: dind-eval
+  labels:
+    app: adm-probe
+spec:
+  automountServiceAccountToken: false
+  terminationGracePeriodSeconds: 0
+  containers:
+  - name: dind
+    image: public.ecr.aws/docker/library/docker:29.9.2-dind-rootless
+    command:
+    - sh
+    - -c
+    - "uname -r; cat /sys/class/dmi/id/product_name 2>&1; id; grep -E 'Cap|Seccomp|NoNewPrivs'\
+      \ /proc/self/status; cat /proc/self/attr/current 2>&1; # dockerd as root inside\
+      \ a child user namespace with its own mount, cgroup,\n# network and PID namespaces\
+      \ (util-linux unshare, copied in as .apk files:\n# the image's unshare is busybox,\
+      \ and microvm pods can't reach the Alpine\n# CDN through Cloud NAT). docker:dind-rootless\
+      \ image run as root (it has\n# slirp4netns). No privileged; capabilities are\
+      \ Autopilot's default set:\n# MKNOD for /dev/net/tun, SETUID and SETGID to write\
+      \ the identity map\n# 0..65535 for the child. The netns belongs to the child\
+      \ userns, so dockerd\n# makes its bridge and iptables rules there; slirp4netns,\
+      \ run by the pod's\n# root (owner of the child userns), gives it outbound connectivity.\n\
+      # /var/lib/docker is a memory emptyDir (tmpfs in the guest). Docker Hub\n# images\
+      \ through mirror.gcr.io. Socket at /tmp/docker.sock (visible from\n# kubectl\
+      \ exec).\nuntil [ -f /tmp/go ]; do sleep 1; done\nset -x\napk add --no-network\
+      \ --allow-untrusted /tmp/apk/*.apk >/dev/null && which unshare && unshare --version\n\
+      mkdir -p /dev/net && { [ -c /dev/net/tun ] || mknod /dev/net/tun c 10 200; }\n\
+      unshare --user --mount --cgroup --net --pid --fork --propagation private sh\
+      \ -c '\n  until [ -n \"$(cat /proc/self/uid_map)\" ]; do sleep 0.1; done\n \
+      \ until ip link show tap0 >/dev/null 2>&1; do sleep 0.1; done\n  set -x\n  cat\
+      \ /proc/self/uid_map; grep -E \"^Cap(Eff|Bnd)\" /proc/self/status\n  mount -t\
+      \ proc proc /proc && echo proc-mount-ok\n  mount -t tmpfs tmpfs /run && echo\
+      \ tmpfs-run-ok\n  mount -t sysfs sysfs /sys && echo sysfs-mount-ok\n  mount\
+      \ -t cgroup2 cgroup2 /sys/fs/cgroup && echo cgroup2-mount-ok\n  mkdir -p /sys/fs/cgroup/init\
+      \ && echo 1 > /sys/fs/cgroup/init/cgroup.procs\n  for c in $(cat /sys/fs/cgroup/cgroup.controllers);\
+      \ do echo \"+$c\" > /sys/fs/cgroup/cgroup.subtree_control; done\n  cat /sys/fs/cgroup/cgroup.subtree_control\n\
+      \  ip addr show tap0; ip route\n  exec dockerd --host=unix:///tmp/docker.sock\
+      \ --registry-mirror=https://mirror.gcr.io --storage-driver=overlay2 --mtu=1400\n\
+      ' &\npid=$!\nuntil [ \"$(readlink /proc/$pid/ns/user)\" != \"$(readlink /proc/self/ns/user)\"\
+      \ ]; do sleep 0.1; done\necho \"0 0 65536\" > /proc/$pid/uid_map && echo \"\
+      0 0 65536\" > /proc/$pid/gid_map && echo \"maps-written for $pid\"\nchild=$(cat\
+      \ /proc/$pid/task/$pid/children)\necho \"netns child pid $child\"\nslirp4netns\
+      \ --configure --mtu=1400 --disable-host-loopback --userns-path=/proc/$child/ns/user\
+      \ $child tap0 &\nwait $pid"
+    securityContext:
+      runAsUser: 0
+      runAsGroup: 0
+    volumeMounts:
+    - name: docker
+      mountPath: /var/lib/docker
+    resources:
+      requests:
+        cpu: '4'
+        memory: 8Gi
+      limits:
+        cpu: '4'
+        memory: 8Gi
+  volumes:
+  - name: docker
+    emptyDir:
+      medium: Memory
+      sizeLimit: 6Gi
+  runtimeClassName: microvm
+  nodeSelector:
+    cloud.google.com/compute-class: microvm

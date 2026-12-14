@@ -1,0 +1,31 @@
+{
+  "id": "60329724-a7ff-4284-ad19-1f43dcc1ec1a",
+  "name": "demo",
+  "workspace_folder": "/home/coder/demo",
+  "config_path": "/home/coder/demo/.devcontainer/devcontainer.json",
+  "subagent_id": null,
+  "status": "running",
+  "dirty": false,
+  "container": {
+    "created_at": "2026-12-11T17:38:31.744929281Z",
+    "id": "d395e4bfa159cbe2c0379ff8944802330cd17f021150d79306b1d348f47d73e9",
+    "name": "gifted_boyd",
+    "image": "alpine:3.20",
+    "labels": {
+      "devcontainer.config_file": "/home/coder/demo/.devcontainer/devcontainer.json",
+      "devcontainer.local_folder": "/home/coder/demo",
+      "devcontainer.metadata": "[{\"overrideCommand\":true}]"
+    },
+    "running": true,
+    "ports": [],
+    "status": "running",
+    "volumes": {
+      "/home/coder/demo": "/workspaces/demo"
+    }
+  },
+  "agent": {
+    "id": "183d0d3d-5ebc-46aa-b587-579f0e57e6d9",
+    "name": "demo",
+    "directory": "/workspaces/demo"
+  }
+}

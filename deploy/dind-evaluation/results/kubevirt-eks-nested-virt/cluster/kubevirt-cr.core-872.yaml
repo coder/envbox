@@ -1,0 +1,24 @@
+# kubevirt-cr.yaml v1.10.0, with VM workloads (virt-handler and VM pods)
+# pinned to the nested-virt node group, and infra (virt-api,
+# virt-controller) placed on worker nodes explicitly.
+apiVersion: kubevirt.io/v1
+kind: KubeVirt
+metadata:
+  name: kubevirt
+  namespace: kubevirt
+spec:
+  certificateRotateStrategy: {}
+  configuration:
+    developerConfiguration:
+      featureGates: []
+  customizeComponents: {}
+  imagePullPolicy: IfNotPresent
+  workloadUpdateStrategy: {}
+  infra:
+    nodePlacement:
+      nodeSelector:
+        kubernetes.io/os: linux
+  workloads:
+    nodePlacement:
+      nodeSelector:
+        workload: nested-virt

@@ -1,0 +1,6 @@
+ping	pass	5.6s	❗ You are connected via a DERP relay, not directly (p2p)
+prep	pass	2.7s	kind: /home/coder/.local/bin/kind kind v0.33.0 go1.26.7 linux/amd64;devcontainer: /home/coder/.local/node/bin/devcontainer 0.87.0;docker: 29.9.2;
+21	fail	75.0s	18/20 suite checks passed (want 20); failed: devcontainer-up-image,devcontainer-feature-build; suite exit 1; user coder; ping relayed
+22	fail	9.7s	sub-agent not connected after 900s (dev container status error, error: exit status 1)
+23	pass	5.4s	curl via coder port-forward --tcp 33547:8080 returned the nginx page
+24	pass	31.0s	docker after start true, image kept true, volume file kept true; start 4.0s (CLI), agent ready 19.6s after start, state running start_error

@@ -1,0 +1,33 @@
+# Hyperdisk Balanced through the GKE Compute Engine PD CSI driver, for
+# workspace home volumes, Kata's and microvm's raw Block volume for
+# /var/lib/docker, and the CDI golden image and its clones. N4 machines take
+# Hyperdisk only. WaitForFirstConsumer creates each disk in the zone of the
+# node that uses it. Baseline performance (no provisioned-iops or
+# throughput parameters).
+#
+# CDI clones the golden image with CSI volume cloning (StorageProfile
+# cloneStrategy csi-clone, set by std/up.sh step storage):
+# - GKE supports PVC-to-PVC cloning with the PD CSI driver, same StorageClass
+#   and volume mode, and "all restrictions for creating a disk clone from an
+#   existing disk on Compute Engine also apply"
+#   (https://docs.cloud.google.com/kubernetes-engine/docs/how-to/persistent-volumes/volume-cloning).
+# - Compute Engine: "You can clone all Persistent Disk and Hyperdisk types if
+#   the clone is in the same location", zonal clones list "All Hyperdisk
+#   types, except Hyperdisk Balanced High Availability", "one clone of a
+#   given source disk or its clones every 30 seconds", and the source's VM
+#   can't power on while a clone is being created
+#   (https://docs.cloud.google.com/compute/docs/disks/create-disk-from-source).
+#   Checked 2026-12-14.
+# The labels go on every disk the driver creates, so down.sh and
+# leftover-check.sh can find them. up.sh fills CLUSTER_NAME.
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: hyperdisk-balanced
+provisioner: pd.csi.storage.gke.io
+reclaimPolicy: Delete
+volumeBindingMode: WaitForFirstConsumer
+allowVolumeExpansion: true
+parameters:
+  type: hyperdisk-balanced
+  labels: project=proj-dind-evaluation,ticket=core-872,cluster=CLUSTER_NAME

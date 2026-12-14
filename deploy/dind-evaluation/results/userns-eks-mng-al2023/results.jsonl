@@ -1,0 +1,20 @@
+{"level":1,"check":"engine-reachable","status":"pass","seconds":0.03,"detail":""}
+{"level":1,"check":"pull-image","status":"pass","seconds":0.64,"detail":""}
+{"level":1,"check":"run-container","status":"pass","seconds":0.40,"detail":""}
+{"level":1,"check":"outbound-network","status":"pass","seconds":0.48,"detail":""}
+{"level":1,"check":"run-detached","status":"pass","seconds":1.21,"detail":""}
+{"level":1,"check":"exec-into-container","status":"pass","seconds":0.05,"detail":""}
+{"level":1,"check":"published-port","status":"pass","seconds":0.02,"detail":""}
+{"level":1,"check":"named-volume-persists","status":"pass","seconds":0.97,"detail":""}
+{"level":1,"check":"memory-limit-enforced","status":"pass","seconds":0.44,"detail":""}
+{"level":1,"check":"cpu-limit-enforced","status":"pass","seconds":0.42,"detail":""}
+{"level":1,"check":"network-namespace-isolated","status":"pass","seconds":0.56,"detail":""}
+{"level":2,"check":"build-image","status":"pass","seconds":0.79,"detail":""}
+{"level":2,"check":"multi-stage-build","status":"pass","seconds":0.57,"detail":""}
+{"level":2,"check":"run-built-image","status":"pass","seconds":0.49,"detail":""}
+{"level":2,"check":"buildx-available","status":"pass","seconds":0.05,"detail":""}
+{"level":3,"check":"compose-service-networking","status":"pass","seconds":1.30,"detail":""}
+{"level":3,"check":"devcontainer-up-image","status":"pass","seconds":1.05,"detail":""}
+{"level":3,"check":"devcontainer-feature-build","status":"pass","seconds":12.45,"detail":""}
+{"level":3,"check":"devcontainer-compose","status":"pass","seconds":1.39,"detail":""}
+{"level":3,"check":"kind-create-cluster-kmsg-workaround","status":"fail","seconds":14.76,"detail":"Command Output: 9c1cf8a2ba4fb3f82611f60874dbbfed6b4493b23410069143da808c223c4e53\ndocker: Error response from daemon: failed to create task for container: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: error mounting \"sysfs\" to rootfs at \"/sys\": mount src=sysfs, dst=/sys, dstFd=/proc/thread-self/fd/15, flags=MS_NOSUID|MS_NODEV|MS_NOEXEC: operation not permitted\n\nRun 'docker run --help' for more information"}

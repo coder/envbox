@@ -1,0 +1,9 @@
+runtime class: kata-fc
+node: <node> (c8i.2xlarge, Amazon Linux 2023.12.20261204, kernel 6.18.65-130.183.amzn2023.x86_64)
+guest kernel: 6.18.62
+guest dmi: 
+guest uptime: 555.82s
+guest block devices: loop0 loop1 loop2 loop3 loop4 loop5 loop6 loop7 ram0 ram1 ram10 ram11 ram12 ram13 ram14 ram15 ram2 ram3 ram4 ram5 ram6 ram7 ram8 ram9 vda vdb vdc vdd vde vdf vdg vdh vdi 
+guest cpus: 5
+MemTotal:       10271464 kB
+[    0.000000] Hypervisor detected: KVM
