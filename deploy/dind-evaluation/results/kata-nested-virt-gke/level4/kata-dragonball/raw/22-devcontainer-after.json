@@ -1,0 +1,31 @@
+{
+  "id": "3d06516b-cc63-409f-9c28-194d22a685a0",
+  "name": "demo",
+  "workspace_folder": "/home/coder/demo",
+  "config_path": "/home/coder/demo/.devcontainer/devcontainer.json",
+  "subagent_id": null,
+  "status": "running",
+  "dirty": false,
+  "container": {
+    "created_at": "2026-12-14T17:51:46.390366972Z",
+    "id": "9acbcc226aa7158afae69f3482c465209333f01c7f1c64a8d9cd07c6c3fb87b5",
+    "name": "clever_hypatia",
+    "image": "alpine:3.20",
+    "labels": {
+      "devcontainer.config_file": "/home/coder/demo/.devcontainer/devcontainer.json",
+      "devcontainer.local_folder": "/home/coder/demo",
+      "devcontainer.metadata": "[{\"overrideCommand\":true}]"
+    },
+    "running": true,
+    "ports": [],
+    "status": "running",
+    "volumes": {
+      "/home/coder/demo": "/workspaces/demo"
+    }
+  },
+  "agent": {
+    "id": "ebb9f7ad-9699-42b4-a05b-dfc5b05120b7",
+    "name": "demo",
+    "directory": "/workspaces/demo"
+  }
+}

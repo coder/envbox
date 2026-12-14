@@ -1,0 +1,5 @@
+{"runtime":"golden","mode":"create","round":1,"lifecycle":"ready","wall_s":87.0,"build_s":15,"connected_s":75,"ready_s":76,"nodes":6}
+{"runtime":"golden","mode":"create","round":2,"lifecycle":"ready","wall_s":87.2,"build_s":14,"connected_s":75,"ready_s":76,"nodes":6}
+{"runtime":"golden","mode":"create","round":3,"lifecycle":"ready","wall_s":89.3,"build_s":14,"connected_s":79,"ready_s":80,"nodes":6}
+{"runtime":"golden","mode":"create","round":4,"lifecycle":"ready","wall_s":87.9,"build_s":13,"connected_s":77,"ready_s":79,"nodes":6}
+{"runtime":"golden","mode":"create","round":5,"lifecycle":"ready","wall_s":74.7,"build_s":14,"connected_s":65,"ready_s":66,"nodes":6}

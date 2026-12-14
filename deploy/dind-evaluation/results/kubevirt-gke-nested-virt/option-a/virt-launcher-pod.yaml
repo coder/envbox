@@ -1,0 +1,211 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: virt-launcher-dryrun
+  namespace: NS
+spec:
+  affinity:
+    nodeAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        nodeSelectorTerms:
+        - matchExpressions:
+          - key: node-labeller.kubevirt.io/obsolete-host-model
+            operator: DoesNotExist
+  automountServiceAccountToken: false
+  containers:
+  - args:
+    - --qemu-timeout
+    - 344s
+    - --name
+    - coder-6d035bf8-859b-42cc-92c5-5f1a682db94e
+    - --uid
+    - 8eceaad5-336e-4c9c-ac12-4ffbe11c1e89
+    - --namespace
+    - coder-workspaces
+    - --kubevirt-share-dir
+    - /var/run/kubevirt
+    - --ephemeral-disk-dir
+    - /var/run/kubevirt-ephemeral-disks
+    - --container-disk-dir
+    - /var/run/kubevirt/container-disks
+    - --grace-period-seconds
+    - '135'
+    - --hook-sidecars
+    - '0'
+    - --ovmf-path
+    - /usr/share/edk2/ovmf
+    - --disk-memory-limit
+    - '2097152000'
+    - --hypervisor
+    - kvm
+    - --run-as-nonroot
+    - --image-volume
+    command:
+    - /usr/bin/virt-launcher-monitor
+    env:
+    - name: XDG_CACHE_HOME
+      value: /var/run/kubevirt-private
+    - name: XDG_CONFIG_HOME
+      value: /var/run/kubevirt-private
+    - name: XDG_RUNTIME_DIR
+      value: /var/run
+    - name: POD_NAME
+      valueFrom:
+        fieldRef:
+          apiVersion: v1
+          fieldPath: metadata.name
+    image: quay.io/kubevirt/virt-launcher:v1.10.0
+    imagePullPolicy: IfNotPresent
+    name: compute
+    resources:
+      limits:
+        devices.kubevirt.io/kvm: '1'
+        devices.kubevirt.io/tun: '1'
+        devices.kubevirt.io/vhost-net: '1'
+      requests:
+        cpu: 200m
+        devices.kubevirt.io/kvm: '1'
+        devices.kubevirt.io/tun: '1'
+        devices.kubevirt.io/vhost-net: '1'
+        ephemeral-storage: 50M
+        memory: '4589617153'
+    securityContext:
+      allowPrivilegeEscalation: false
+      capabilities:
+        add:
+        - NET_BIND_SERVICE
+        drop:
+        - ALL
+      runAsGroup: 107
+      runAsNonRoot: true
+      runAsUser: 107
+    terminationMessagePath: /dev/termination-log
+    terminationMessagePolicy: FallbackToLogsOnError
+    volumeMounts:
+    - mountPath: /var/run/kubevirt-private
+      name: private
+    - mountPath: /var/run/kubevirt
+      name: public
+    - mountPath: /var/run/kubevirt-ephemeral-disks
+      name: ephemeral-disks
+    - mountPath: /var/run/libvirt
+      name: libvirt-runtime
+    - mountPath: /var/run/kubevirt/sockets
+      name: sockets
+    - mountPath: /var/run/kubevirt-private/secret/agent
+      name: agent
+      readOnly: true
+    - mountPath: /var/run/kubevirt-private/vmi-disks/root
+      name: root
+    - mountPath: /var/run/kubevirt-private/secret/cloudinit/userdata
+      name: cloudinit-udata
+      readOnly: true
+      subPath: userdata
+    - mountPath: /var/run/kubevirt-private/secret/cloudinit/userData
+      name: cloudinit-udata
+      readOnly: true
+      subPath: userData
+    - mountPath: /var/run/kubevirt/hotplug-disks
+      mountPropagation: HostToContainer
+      name: hotplug-disks
+  dnsPolicy: ClusterFirst
+  enableServiceLinks: false
+  hostname: coder-6d035bf8-859b-42cc-92c5-5f1a682db94e
+  initContainers:
+  - args:
+    - --logfile
+    - /var/run/kubevirt-private/8eceaad5-336e-4c9c-ac12-4ffbe11c1e89/virt-serial0-log
+    command:
+    - /usr/bin/virt-tail
+    env:
+    - name: VIRT_LAUNCHER_LOG_VERBOSITY
+      value: '2'
+    image: quay.io/kubevirt/virt-launcher:v1.10.0
+    imagePullPolicy: IfNotPresent
+    name: guest-console-log
+    resources:
+      limits:
+        cpu: 15m
+        memory: 60M
+      requests:
+        cpu: 5m
+        memory: 35M
+    restartPolicy: Always
+    securityContext:
+      allowPrivilegeEscalation: false
+      capabilities:
+        drop:
+        - ALL
+      runAsNonRoot: true
+      runAsUser: 107
+    terminationMessagePath: /dev/termination-log
+    terminationMessagePolicy: File
+    volumeMounts:
+    - mountPath: /var/run/kubevirt-private
+      name: private
+      readOnly: true
+  nodeSelector:
+    kubernetes.io/arch: amd64
+    kubevirt.io/schedulable: 'true'
+    machine-type.node.kubevirt.io/q35: 'true'
+  preemptionPolicy: PreemptLowerPriority
+  priority: 0
+  readinessGates:
+  - conditionType: kubevirt.io/virtual-machine-unpaused
+  restartPolicy: Never
+  schedulerName: default-scheduler
+  securityContext:
+    fsGroup: 107
+    runAsGroup: 107
+    runAsNonRoot: true
+    runAsUser: 107
+  serviceAccount: default
+  serviceAccountName: default
+  terminationGracePeriodSeconds: 150
+  tolerations:
+  - effect: NoExecute
+    key: node.kubernetes.io/not-ready
+    operator: Exists
+    tolerationSeconds: 300
+  - effect: NoExecute
+    key: node.kubernetes.io/unreachable
+    operator: Exists
+    tolerationSeconds: 300
+  - effect: NoSchedule
+    key: devices.kubevirt.io/kvm
+    operator: Exists
+  - effect: NoSchedule
+    key: devices.kubevirt.io/tun
+    operator: Exists
+  - effect: NoSchedule
+    key: devices.kubevirt.io/vhost-net
+    operator: Exists
+  volumes:
+  - emptyDir: {}
+    name: private
+  - emptyDir: {}
+    name: public
+  - emptyDir: {}
+    name: sockets
+  - emptyDir: {}
+    name: virt-bin-share-dir
+  - emptyDir: {}
+    name: libvirt-runtime
+  - emptyDir: {}
+    name: ephemeral-disks
+  - name: agent
+    secret:
+      defaultMode: 420
+      secretName: coder-6d035bf8-859b-42cc-92c5-5f1a682db94e-agent
+  - name: root
+    persistentVolumeClaim:
+      claimName: coder-6d035bf8-859b-42cc-92c5-5f1a682db94e-root
+  - name: cloudinit-udata
+    secret:
+      defaultMode: 420
+      secretName: coder-6d035bf8-859b-42cc-92c5-5f1a682db94e-cloudinit
+  - emptyDir:
+      medium: Memory
+      sizeLimit: 1Mi
+    name: hotplug-disks
+

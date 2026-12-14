@@ -1,0 +1,17 @@
+# cdi-cr.yaml v1.67.0 (from level4/nv/manifests), with importer and clone
+# pods on the GKE nv pool (workload=nested-virt; N4 nodes attach Hyperdisk).
+apiVersion: cdi.kubevirt.io/v1beta1
+kind: CDI
+metadata:
+  name: cdi
+spec:
+  config:
+    featureGates:
+    - HonorWaitForFirstConsumer
+  imagePullPolicy: IfNotPresent
+  infra:
+    nodeSelector:
+      kubernetes.io/os: linux
+  workload:
+    nodeSelector:
+      workload: nested-virt

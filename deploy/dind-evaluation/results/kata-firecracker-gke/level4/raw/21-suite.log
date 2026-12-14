@@ -1,0 +1,42 @@
+==> ⧗ Running workspace agent startup scripts (non-blocking)
+=== ✘ Running workspace agent startup scripts (non-blocking) [5103ms]
+Warning: A startup script exited with an error and your workspace may be incomplete.
+For more information and troubleshooting, see https://coder.com/docs/@v2.39.6/admin/templates/troubleshooting#startup-script-exited-with-an-error and https://coder.com/docs/admin/templates/troubleshooting
+uid=1000(coder) gid=1000(coder) groups=1000(coder),996(docker)
+Results: /home/coder/core872-l4/suite
+Engine:  docker
+Level 1: docker commands
+  pass    0.05s  engine-reachable
+  pass    0.96s  pull-image
+  pass    0.36s  run-container
+  pass    0.38s  outbound-network
+  pass    1.75s  run-detached
+  pass    0.08s  exec-into-container
+  pass    0.04s  published-port
+  pass    0.50s  named-volume-persists
+  pass    0.28s  memory-limit-enforced
+  pass    0.25s  cpu-limit-enforced
+  pass    0.26s  network-namespace-isolated
+Level 2: image builds
+  pass    0.60s  build-image
+  pass    0.45s  multi-stage-build
+  pass    0.24s  run-built-image
+  pass    0.07s  buildx-available
+Level 3: Compose and nested tools
+  pass    0.71s  compose-service-networking
+  fail    0.55s  devcontainer-up-image
+  fail   13.40s  devcontainer-feature-build
+  pass    2.03s  devcontainer-compose
+  pass   42.40s  kind-create-cluster-kmsg-workaround
+
+18/20 checks passed
+  FAILED level 3 devcontainer-up-image: Error: Command failed: docker run --sig-proxy=false -a STDOUT -a STDERR --mount type=bind,source=/home/coder/tmp/tmp.WSOsCcktrG/dindeval-1125-25697-dc-image,target=/workspaces/dindeval-1125-25697-dc-image -l dindeval.id=dindeval-1125-25697 -l dindeval.config=dc-image --entrypoint /bin/sh -l devcontainer.metadata=[] alpine:3.20 -c echo Container started
+trap "exit 0" 15
+exec "$@"
+while sleep 1 & wait $!; do :; done -
+{"outcome":"error","message":"Command failed: docker run --sig-proxy=false -a STDOUT -a STDERR --mount type=bind,source=/home/coder/tmp/tmp.WSOsCcktrG/dindeval-1125-25697-dc-image,target=/workspaces/dindeval-1125-25697-dc-image -l dindeval.id=dindeval-1125-25697 -l dindeval.config=dc-image --entrypoint /bin/sh -l devcontainer.metadata=[] alpine:3.20 -c echo Container started\ntrap \"exit 0\" 15\n\nexec \"$@\"\nwhile sleep 1 & wait $!; do :; done -","description":"An error occurred setting up the container."}
+  FAILED level 3 devcontainer-feature-build: Error: Command failed: docker run --sig-proxy=false -a STDOUT -a STDERR --mount type=bind,source=/home/coder/tmp/tmp.WSOsCcktrG/dindeval-1125-25697-dc-feature,target=/workspaces/dindeval-1125-25697-dc-feature -l dindeval.id=dindeval-1125-25697 -l dindeval.config=dc-feature --entrypoint /bin/sh vsc-dindeval-1125-25697-dc-feature-8d6f49e5595396297739f0cfe8408b13dd5e2a2fdd451199302b25dc0c1761db-features -c echo Container started
+trap "exit 0" 15
+exec "$@"
+while sleep 1 & wait $!; do :; done -
+{"outcome":"error","message":"Command failed: docker run --sig-proxy=false -a STDOUT -a STDERR --mount type=bind,source=/home/coder/tmp/tmp.WSOsCcktrG/dindeval-1125-25697-dc-feature,target=/workspaces/dindeval-1125-25697-dc-feature -l dindeval.id=dindeval-1125-25697 -l dindeval.config=dc-feature --entrypoint /bin/sh vsc-dindeval-1125-25697-dc-feature-8d6f49e5595396297739f0cfe8408b13dd5e2a2fdd451199302b25dc0c1761db-features -c echo Container started\ntrap \"exit 0\" 15\n\nexec \"$@\"\nwhile sleep 1 & wait $!; do :; done -","description":"An error occurred setting up the container."}

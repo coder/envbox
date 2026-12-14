@@ -1,0 +1,50 @@
+# kata-deploy 4.4.0 for CORE-872 GKE-std, from level4/nv/manifests/kata-values.yaml
+# (QEMU, Cloud Hypervisor, Dragonball and Firecracker in one release).
+# GKE changes:
+# - Install only on the nv and kata-fc pools (affinity on the workload
+#   label). The system pool is E2 (no /dev/kvm; the install Job fails a node
+#   with neither /dev/kvm nor /dev/mshv), and the microvm pool belongs to GKE
+#   Sandbox (its sandbox.gke.io/runtime taint isn't tolerated either).
+# - Tolerate the kata-fc pool's workload=kata-fc:NoSchedule taint, which is
+#   set when the pool is created (on EKS it was added after kata-deploy).
+# The devmapper pool and snapshotter config exist only on the kata-fc node
+# (manifests/kata-fc-prep.yaml), so the kata-fc RuntimeClass is pinned there;
+# kata-deploy does not set up a snapshotter.
+affinity:
+  nodeAffinity:
+    requiredDuringSchedulingIgnoredDuringExecution:
+      nodeSelectorTerms:
+        - matchExpressions:
+            - key: workload
+              operator: In
+              values: [nested-virt, kata-fc]
+tolerations:
+  - key: workload
+    operator: Equal
+    value: kata-fc
+    effect: NoSchedule
+snapshotter:
+  setup: []
+shims:
+  disableAll: true
+  qemu:
+    enabled: true
+  clh:
+    enabled: true
+  dragonball:
+    enabled: true
+  fc:
+    enabled: true
+    supportedArches:
+      - amd64
+    allowedHypervisorAnnotations: []
+    containerd:
+      snapshotter: "devmapper"
+    runtimeClass:
+      nodeSelector:
+        workload: kata-fc
+defaultShim:
+  amd64: qemu
+runtimeClasses:
+  enabled: true
+  createDefault: false

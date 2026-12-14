@@ -1,0 +1,33 @@
+[
+  {
+    "id": "78badf7f-8838-417f-b48e-40b110941c6b",
+    "name": "demo",
+    "workspace_folder": "/home/coder/demo",
+    "config_path": "/home/coder/demo/.devcontainer/devcontainer.json",
+    "subagent_id": null,
+    "status": "running",
+    "dirty": false,
+    "container": {
+      "created_at": "2026-12-14T17:51:35.808800201Z",
+      "id": "002a544c2fa4e7743bdc9d72d73cc44c9ed8699d058572d66e8aeeac8b8d589a",
+      "name": "beautiful_torvalds",
+      "image": "alpine:3.20",
+      "labels": {
+        "devcontainer.config_file": "/home/coder/demo/.devcontainer/devcontainer.json",
+        "devcontainer.local_folder": "/home/coder/demo",
+        "devcontainer.metadata": "[{\"overrideCommand\":true}]"
+      },
+      "running": true,
+      "ports": [],
+      "status": "running",
+      "volumes": {
+        "/home/coder/demo": "/workspaces/demo"
+      }
+    },
+    "agent": {
+      "id": "f336210d-f0ce-4df7-88f8-228ca3b5c4c2",
+      "name": "demo",
+      "directory": "/workspaces/demo"
+    }
+  }
+]

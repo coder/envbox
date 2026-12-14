@@ -1,0 +1,3 @@
+672930aafb4eb83dba5b601851ca5a620c272d2e36faf0bc9cd66a83c7164f84
+in-workspace ok
+core872-l4-nginx

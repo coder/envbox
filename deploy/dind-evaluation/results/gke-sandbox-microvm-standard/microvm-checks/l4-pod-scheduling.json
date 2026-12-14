@@ -1,0 +1,30 @@
+{
+  "runtimeClassName": "microvm",
+  "nodeSelector": {
+    "sandbox.gke.io/runtime": "microvm"
+  },
+  "tolerations": [
+    {
+      "effect": "NoExecute",
+      "key": "node.kubernetes.io/not-ready",
+      "operator": "Exists",
+      "tolerationSeconds": 300
+    },
+    {
+      "effect": "NoExecute",
+      "key": "node.kubernetes.io/unreachable",
+      "operator": "Exists",
+      "tolerationSeconds": 300
+    },
+    {
+      "effect": "NoSchedule",
+      "key": "sandbox.gke.io/runtime",
+      "operator": "Equal",
+      "value": "microvm"
+    }
+  ],
+  "overhead": {
+    "cpu": "250m",
+    "memory": "384Mi"
+  }
+}

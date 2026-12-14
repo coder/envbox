@@ -1,0 +1,17 @@
+Filesystem                Size      Used Available Use% Mounted on
+none                     29.4G     32.0K     27.8G   0% /var/lib/docker
+none on /var/lib/docker type virtiofs (rw,nodev,relatime)
+/dev/docker-disk on /var/lib/docker type ext4 (rw,relatime)
+guest uname: 6.6.94-g7b99f7ef5fbf
+cloud-hypervisor
+29.9.2 overlayfs 2
+Unable to find image 'public.ecr.aws/docker/library/alpine:3.20' locally
+3.20: Pulling from docker/library/alpine
+25f1d6b1951a: Pulling fs layer
+3a030ca3f633: Download complete
+d4050d56ebf2: Download complete
+25f1d6b1951a: Download complete
+25f1d6b1951a: Pull complete
+Digest: sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+Status: Downloaded newer image for public.ecr.aws/docker/library/alpine:3.20
+6.6.94-g7b99f7ef5fbf

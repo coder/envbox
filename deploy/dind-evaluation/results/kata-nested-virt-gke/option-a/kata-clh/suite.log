@@ -1,0 +1,27 @@
+Results: /work/results/kata-clh
+Engine:  docker
+Level 1: docker commands
+  pass    0.17s  engine-reachable
+  pass    1.28s  pull-image
+  pass    0.59s  run-container
+  pass    0.61s  outbound-network
+  pass    2.43s  run-detached
+  pass    0.13s  exec-into-container
+  pass    0.10s  published-port
+  pass    1.19s  named-volume-persists
+  pass    0.60s  memory-limit-enforced
+  pass    0.60s  cpu-limit-enforced
+  pass    0.58s  network-namespace-isolated
+Level 2: image builds
+  pass    1.55s  build-image
+  pass    1.32s  multi-stage-build
+  pass    0.53s  run-built-image
+  pass    0.28s  buildx-available
+Level 3: Compose and nested tools
+  pass    1.64s  compose-service-networking
+  pass    3.34s  devcontainer-up-image
+  pass   19.89s  devcontainer-feature-build
+  pass    4.56s  devcontainer-compose
+  pass   53.75s  kind-create-cluster-kmsg-workaround
+
+20/20 checks passed

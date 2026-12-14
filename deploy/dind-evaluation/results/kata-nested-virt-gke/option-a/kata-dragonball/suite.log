@@ -1,0 +1,27 @@
+Results: /work/results/kata-dragonball
+Engine:  docker
+Level 1: docker commands
+  pass    0.07s  engine-reachable
+  pass    1.25s  pull-image
+  pass    0.58s  run-container
+  pass    0.44s  outbound-network
+  pass    1.96s  run-detached
+  pass    0.11s  exec-into-container
+  pass    0.08s  published-port
+  pass    0.87s  named-volume-persists
+  pass    0.35s  memory-limit-enforced
+  pass    0.40s  cpu-limit-enforced
+  pass    0.39s  network-namespace-isolated
+Level 2: image builds
+  pass    0.82s  build-image
+  pass    0.55s  multi-stage-build
+  pass    0.38s  run-built-image
+  pass    0.09s  buildx-available
+Level 3: Compose and nested tools
+  pass    1.25s  compose-service-networking
+  pass    2.02s  devcontainer-up-image
+  pass   16.42s  devcontainer-feature-build
+  pass    2.90s  devcontainer-compose
+  pass   46.85s  kind-create-cluster-kmsg-workaround
+
+20/20 checks passed

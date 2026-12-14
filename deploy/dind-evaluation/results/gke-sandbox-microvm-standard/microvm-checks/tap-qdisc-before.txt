@@ -1,0 +1,22 @@
+qdisc fq 0: root refcnt 2 limit 10000p flow_limit 100p buckets 1024 orphan_mask 1023 bands 3 priomap 1 2 2 2 1 2 0 0 1 1 1 1 1 1 1 1 weights 589824 196608 65536 quantum 2948b initial_quantum 14740b low_rate_threshold 550Kbit refill_delay 40ms timer_slack 10us horizon 10s horizon_drop 
+ Sent 8557222 bytes 1095 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+  flows 0 (inactive 0 throttled 0) band0_pkts 0 band1_pkts 0 band2_pkts 0
+  gc 0 highprio 0 fastpath 1883 throttled 0
+qdisc ingress ffff: parent ffff:fff1 ---------------- 
+ Sent 102844 bytes 1153 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+filter parent ffff: protocol all pref 49152 u32 chain 0 
+filter parent ffff: protocol all pref 49152 u32 chain 0 fh 800: ht divisor 1 
+filter parent ffff: protocol all pref 49152 u32 chain 0 fh 800::800 order 2048 key ht 800 bkt 0 terminal flowid not_in_hw 
+  match 00000000/00000000 at 0
+	action order 1: mirred (Egress Redirect to device tap0_kata) stolen
+	index 2 ref 1 bind 1
+
+filter parent ffff: protocol all pref 49152 u32 chain 0 
+filter parent ffff: protocol all pref 49152 u32 chain 0 fh 800: ht divisor 1 
+filter parent ffff: protocol all pref 49152 u32 chain 0 fh 800::800 order 2048 key ht 800 bkt 0 terminal flowid not_in_hw 
+  match 00000000/00000000 at 0
+	action order 1: mirred (Egress Redirect to device eth0) stolen
+	index 1 ref 1 bind 1
+
