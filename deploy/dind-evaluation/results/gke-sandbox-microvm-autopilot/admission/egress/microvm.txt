@@ -1,0 +1,36 @@
+default microvm:
+wget: download timed out
+FAIL https://dl-cdn.alpinelinux.org/alpine/
+FAIL https://www.google.com/
+wget: download timed out
+OK http://<ip>/healthz
+<ip> (<ip>:53) open
+dind-eval microvm:
+wget: download timed out
+FAIL https://dl-cdn.alpinelinux.org/alpine/
+wget: download timed out
+FAIL https://www.google.com/
+wget: download timed out
+FAIL http://<ip>/healthz
+<ip> (<ip>:53) open
+default microvm (2):
+2: eth0: <NO-CARRIER,BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1460 qdisc pfifo_fast state DOWN qlen 1000
+wget: download timed out
+FAIL http://dl-cdn.alpinelinux.org/alpine/v3.20/main/x86_64/APKINDEX.tar.gz
+wget: download timed out
+FAIL https://dl-cdn.alpinelinux.org/alpine/v3.20/main/x86_64/APKINDEX.tar.gz
+OK 2B 0s http://<ip>/healthz
+OK 10734B 1s http://<ip>/
+OK 2B 0s http://coder.coder.svc.cluster.local/healthz
+dind-eval microvm (2):
+2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1460 qdisc pfifo_fast state UP qlen 1000
+wget: download timed out
+FAIL http://dl-cdn.alpinelinux.org/alpine/v3.20/main/x86_64/APKINDEX.tar.gz
+wget: download timed out
+FAIL https://dl-cdn.alpinelinux.org/alpine/v3.20/main/x86_64/APKINDEX.tar.gz
+wget: download timed out
+FAIL http://<ip>/healthz
+wget: download timed out
+FAIL http://<ip>/
+wget: download timed out
+FAIL http://coder.coder.svc.cluster.local/healthz

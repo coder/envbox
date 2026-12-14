@@ -1,0 +1,28 @@
+# CORE-872 GKE Autopilot (Tier D): ComputeClass for GKE Sandbox microvm with
+# nested virtualization, from Google's "GKE Sandbox" how-to
+# (https://docs.cloud.google.com/kubernetes-engine/docs/how-to/sandbox-pods,
+# checked 2026-12-14; the page's YAML has broken indentation, this is the
+# same structure) and the nested-virtualization how-to
+# (https://docs.cloud.google.com/kubernetes-engine/docs/how-to/nested-virtualization:
+# enableNestedVirtualization in priorityDefaults applies to every priority).
+# Needs GKE 1.37.0-gke.4713000 or later. Autopilot ignores
+# nodePoolAutoCreation (it always creates nodes); kept so the same class
+# works on Standard with node auto-provisioning.
+# Pods select it with nodeSelector cloud.google.com/compute-class: microvm
+# and runtimeClassName: microvm.
+apiVersion: cloud.google.com/v1
+kind: ComputeClass
+metadata:
+  name: microvm
+spec:
+  priorities:
+    - machineFamily: n4
+    - machineFamily: c4
+  priorityDefaults:
+    enableNestedVirtualization: true
+  nodePoolConfig:
+    sandbox:
+      type: microvm
+  nodePoolAutoCreation:
+    enabled: true
+  whenUnsatisfiable: DoNotScaleUp

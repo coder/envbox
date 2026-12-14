@@ -1,0 +1,51 @@
+apiVersion: v1
+items:
+- apiVersion: cloud.google.com/v1
+  kind: ComputeClass
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"cloud.google.com/v1","kind":"ComputeClass","metadata":{"annotations":{},"name":"microvm"},"spec":{"nodePoolAutoCreation":{"enabled":true},"nodePoolConfig":{"sandbox":{"type":"microvm"}},"priorities":[{"machineFamily":"n4"},{"machineFamily":"c4"}],"priorityDefaults":{"enableNestedVirtualization":true},"whenUnsatisfiable":"DoNotScaleUp"}}
+    creationTimestamp: "2026-12-14T16:04:05Z"
+    generation: 1
+    name: microvm
+    resourceVersion: "1797264245646175019"
+    uid: fa09d846-be05-4070-9dc8-7ab35b40967f
+  spec:
+    nodePoolAutoCreation:
+      enabled: true
+      shieldedInstanceConfig:
+        enableIntegrityMonitoring: true
+        enableSecureBoot: true
+    nodePoolConfig:
+      sandbox:
+        type: microvm
+    priorities:
+    - machineFamily: n4
+    - machineFamily: c4
+    priorityDefaults:
+      enableNestedVirtualization: true
+    whenUnsatisfiable: DoNotScaleUp
+- apiVersion: cloud.google.com/v1
+  kind: ComputeClass
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"cloud.google.com/v1","kind":"ComputeClass","metadata":{"annotations":{},"name":"n4"},"spec":{"nodePoolAutoCreation":{"enabled":true},"priorities":[{"machineFamily":"n4"}],"whenUnsatisfiable":"DoNotScaleUp"}}
+    creationTimestamp: "2026-12-14T16:04:05Z"
+    generation: 1
+    name: n4
+    resourceVersion: "1797264245770511009"
+    uid: 486f30bd-b499-48b3-9f57-02ee71d4886a
+  spec:
+    nodePoolAutoCreation:
+      enabled: true
+      shieldedInstanceConfig:
+        enableIntegrityMonitoring: true
+        enableSecureBoot: true
+    priorities:
+    - machineFamily: n4
+    whenUnsatisfiable: DoNotScaleUp
+kind: List
+metadata:
+  resourceVersion: ""

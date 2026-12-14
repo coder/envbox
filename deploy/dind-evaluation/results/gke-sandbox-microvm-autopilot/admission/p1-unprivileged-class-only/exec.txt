@@ -1,0 +1,1 @@
+error: unable to upgrade connection: pod adm-p1-unprivileged-class-only does not have a host assigned

@@ -1,0 +1,2 @@
+NAME                        READY   STATUS   RESTARTS      AGE   IP          NODE                                               NOMINATED NODE   READINESS GATES
+adm-f6-seccomp-unconfined   0/1     Error    2 (15s ago)   18s   <ip>   <redacted>   <none>           <none>

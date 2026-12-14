@@ -1,0 +1,95 @@
+No preset applied.
+Planning workspace...
+=== ✔ Queued [0ms]
+==> ⧗ Running
+==> ⧗ Running
+=== ✔ Running [15ms]
+==> ⧗ Setting up
+=== ✔ Setting up [244ms]
+==> ⧗ Initializing Terraform Directory
+=== ✔ Initializing Terraform Directory [2750ms]
+==> ⧗ Detecting persistent resources
+=== ✔ Detecting persistent resources [2411ms]
+==> ⧗ Cleaning Up
+=== ✔ Cleaning Up [22ms]
+┌────────────────────────────────────────────────────────────────────────┐
+│ Workspace Preview                                                      │
+├────────────────────────────────────────────────────────────────────────┤
+│ RESOURCE                                      ACCESS                   │
+├────────────────────────────────────────────────────────────────────────┤
+│ kubernetes_deployment_v1.workspace                                     │
+│ └─ main (linux, amd64)                        coder ssh l4-microvm     │
+├────────────────────────────────────────────────────────────────────────┤
+│ kubernetes_persistent_volume_claim_v1.docker                           │
+├────────────────────────────────────────────────────────────────────────┤
+│ kubernetes_persistent_volume_claim_v1.home                             │
+└────────────────────────────────────────────────────────────────────────┘
+=== ✔ Queued [0ms]
+==> ⧗ Running
+==> ⧗ Running
+=== ✔ Running [37ms]
+==> ⧗ Setting up
+=== ✔ Setting up [127ms]
+==> ⧗ Initializing Terraform Directory
+2026-12-14 17:40:34.850Z Initializing the backend...
+2026-12-14 17:40:34.853Z Initializing provider plugins...
+2026-12-14 17:40:34.853Z coder/coder: Reusing version 2.20.0 from the dependency lock file
+2026-12-14 17:40:34.975Z hashicorp/kubernetes: Reusing version 3.5.0 from the dependency lock file
+2026-12-14 17:40:35.272Z Installing provider version: coder/coder v2.20.0...
+2026-12-14 17:40:35.850Z Installed provider version: coder/coder v2.20.0 (signed by a HashiCorp partnerkey_id: 93C75807601AA0EC)
+2026-12-14 17:40:36.023Z Installing provider version: hashicorp/kubernetes v3.5.0...
+2026-12-14 17:40:37.229Z Installed provider version: hashicorp/kubernetes v3.5.0 (signed by HashiCorp)
+2026-12-14 17:40:37.229Z Partner and community providers are signed by their developers.
+If you'd like to know more about provider signing, you can read about it here:
+https://developer.hashicorp.com/terraform/cli/plugins/signing
+2026-12-14 17:40:37.229Z Terraform has been successfully initialized!
+2026-12-14 17:40:37.229Z You may now begin working with Terraform. Try running "terraform plan" to see
+any changes that are required for your infrastructure. All Terraform commands
+should now work.
+
+If you ever set or change modules or backend configuration for Terraform,
+rerun this command to reinitialize your working directory. If you forget, other
+commands will detect it and remind you to do so if necessary.
+=== ✔ Initializing Terraform Directory [2538ms]
+==> ⧗ Planning Infrastructure
+2026-12-14 17:40:38.030Z data.coder_parameter.devcontainer_demo: Refreshing...
+2026-12-14 17:40:38.030Z data.coder_parameter.runtime: Refreshing...
+2026-12-14 17:40:38.030Z data.coder_workspace.me: Refreshing...
+2026-12-14 17:40:38.032Z data.coder_parameter.devcontainer_demo: Refresh complete after 0s [id=55b50f9c-0284-41ce-b602-d5c5787b8182]
+2026-12-14 17:40:38.032Z data.coder_workspace.me: Refresh complete after 0s [id=fcf62076-4d20-4500-bc6d-556dc8e0f956]
+2026-12-14 17:40:38.033Z data.coder_workspace_owner.me: Refreshing...
+2026-12-14 17:40:38.033Z data.coder_parameter.runtime: Refresh complete after 0s [id=078191b1-c1d1-406d-845b-db75c8817c4a]
+2026-12-14 17:40:38.037Z data.coder_workspace_owner.me: Refresh complete after 0s [id=5d3cba7c-21c2-44ad-9057-4e47ceb7676a]
+2026-12-14 17:40:38.174Z coder_agent.main: Plan to create
+2026-12-14 17:40:38.174Z kubernetes_persistent_volume_claim_v1.home: Plan to create
+2026-12-14 17:40:38.174Z kubernetes_persistent_volume_claim_v1.docker[0]: Plan to create
+2026-12-14 17:40:38.175Z kubernetes_deployment_v1.workspace[0]: Plan to create
+2026-12-14 17:40:38.175Z Plan: 4 to add, 0 to change, 0 to destroy.
+=== ✔ Planning Infrastructure [1290ms]
+==> ⧗ Starting workspace
+2026-12-14 17:40:38.727Z Terraform 1.17.2
+2026-12-14 17:40:39.186Z coder_agent.main: Plan to create
+2026-12-14 17:40:39.186Z kubernetes_persistent_volume_claim_v1.home: Plan to create
+2026-12-14 17:40:39.186Z kubernetes_persistent_volume_claim_v1.docker[0]: Plan to create
+2026-12-14 17:40:39.186Z kubernetes_deployment_v1.workspace[0]: Plan to create
+2026-12-14 17:40:39.385Z coder_agent.main: Creating...
+2026-12-14 17:40:39.392Z coder_agent.main: Creation complete after 0s [id=932cb11a-de9d-41e3-b40e-d730dfd334ab]
+2026-12-14 17:40:39.411Z kubernetes_persistent_volume_claim_v1.home: Creating...
+2026-12-14 17:40:39.411Z kubernetes_persistent_volume_claim_v1.docker[0]: Creating...
+2026-12-14 17:40:39.484Z kubernetes_persistent_volume_claim_v1.docker[0]: Creation complete after 0s [id=coder-workspaces/coder-admin-l4-microvm-docker]
+2026-12-14 17:40:39.509Z kubernetes_persistent_volume_claim_v1.home: Creation complete after 1s [id=coder-workspaces/coder-admin-l4-microvm-home]
+2026-12-14 17:40:39.589Z kubernetes_deployment_v1.workspace[0]: Creating...
+2026-12-14 17:40:39.659Z kubernetes_deployment_v1.workspace[0]: Creation errored after 0s
+2026-12-14 17:40:39.675Z Error: Failed to create deployment: admission webhook "warden-validating.common-webhooks.networking.gke.io" denied the request: GKE Warden rejected the request because it violates one or more constraints.
+Violations details: {"[denied by autogke-disallow-privilege]":["container dind is privileged; not allowed in Autopilot","init container format-docker-disk is privileged; not allowed in Autopilot"]}
+Requested by user: 'system:serviceaccount:coder:coder', groups: 'system:serviceaccounts,system:serviceaccounts:coder,system:authenticated'.
+2026-12-14 17:40:39.675Z on main.tf line 185, in resource "kubernetes_deployment_v1" "workspace":
+2026-12-14 17:40:39.676Z   185: resource "kubernetes_deployment_v1" "workspace" {
+2026-12-14 17:40:39.676Z 
+2026-12-14 17:40:39.676Z 
+=== ✔ Starting workspace [1049ms]
+==> ⧗ Cleaning Up
+=== ✘ Cleaning Up [17ms]
+=== ✘ Cleaning Up [109ms]
+Encountered an error running "coder create", see "coder create --help" for more information
+error: watch build: terraform apply: exit status 1

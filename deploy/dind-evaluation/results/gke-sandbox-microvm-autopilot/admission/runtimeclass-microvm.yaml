@@ -1,0 +1,27 @@
+apiVersion: node.k8s.io/v1
+handler: kata-clh
+kind: RuntimeClass
+metadata:
+  annotations:
+    components.gke.io/component-name: sandbox-runtime-class
+    components.gke.io/component-version: 1.37.1
+    components.gke.io/layer: addon
+  creationTimestamp: "2026-12-14T16:04:25Z"
+  labels:
+    addonmanager.kubernetes.io/mode: Reconcile
+    kubernetes.io/cluster-service: "true"
+  name: microvm
+  resourceVersion: "1797264265511951001"
+  uid: abc15cdf-0d53-4a60-8d14-49af75b27672
+overhead:
+  podFixed:
+    cpu: 250m
+    memory: 384Mi
+scheduling:
+  nodeSelector:
+    sandbox.gke.io/runtime: microvm
+  tolerations:
+  - effect: NoSchedule
+    key: sandbox.gke.io/runtime
+    operator: Equal
+    value: microvm

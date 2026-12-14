@@ -1,0 +1,84 @@
+No preset applied.
+Planning workspace...
+=== ✔ Queued [0ms]
+==> ⧗ Running
+==> ⧗ Running
+=== ✔ Running [10ms]
+==> ⧗ Setting up
+=== ✔ Setting up [124ms]
+==> ⧗ Initializing Terraform Directory
+=== ✔ Initializing Terraform Directory [4085ms]
+==> ⧗ Detecting persistent resources
+=== ✔ Detecting persistent resources [2694ms]
+==> ⧗ Cleaning Up
+=== ✔ Cleaning Up [17ms]
+┌────────────────────────────────────────────────────────────────────┐
+│ Workspace Preview                                                  │
+├────────────────────────────────────────────────────────────────────┤
+│ RESOURCE                                    ACCESS                 │
+├────────────────────────────────────────────────────────────────────┤
+│ kubernetes_deployment_v1.workspace                                 │
+│ └─ main (linux, amd64)                      coder ssh l4-plain     │
+├────────────────────────────────────────────────────────────────────┤
+│ kubernetes_persistent_volume_claim_v1.home                         │
+└────────────────────────────────────────────────────────────────────┘
+=== ✔ Queued [0ms]
+==> ⧗ Running
+==> ⧗ Running
+=== ✔ Running [38ms]
+==> ⧗ Setting up
+=== ✔ Setting up [125ms]
+==> ⧗ Initializing Terraform Directory
+2026-12-14 17:42:01.826Z Initializing the backend...
+2026-12-14 17:42:01.830Z Initializing provider plugins...
+2026-12-14 17:42:01.830Z coder/coder: Reusing version 2.20.0 from the dependency lock file
+2026-12-14 17:42:01.956Z hashicorp/kubernetes: Reusing version 3.5.0 from the dependency lock file
+2026-12-14 17:42:02.307Z Installing provider version: coder/coder v2.20.0...
+2026-12-14 17:42:02.870Z Installed provider version: coder/coder v2.20.0 (signed by a HashiCorp partnerkey_id: 93C75807601AA0EC)
+2026-12-14 17:42:03.042Z Installing provider version: hashicorp/kubernetes v3.5.0...
+2026-12-14 17:42:04.248Z Installed provider version: hashicorp/kubernetes v3.5.0 (signed by HashiCorp)
+2026-12-14 17:42:04.248Z Partner and community providers are signed by their developers.
+If you'd like to know more about provider signing, you can read about it here:
+https://developer.hashicorp.com/terraform/cli/plugins/signing
+2026-12-14 17:42:04.248Z Terraform has been successfully initialized!
+2026-12-14 17:42:04.248Z You may now begin working with Terraform. Try running "terraform plan" to see
+any changes that are required for your infrastructure. All Terraform commands
+should now work.
+
+If you ever set or change modules or backend configuration for Terraform,
+rerun this command to reinitialize your working directory. If you forget, other
+commands will detect it and remind you to do so if necessary.
+=== ✔ Initializing Terraform Directory [2605ms]
+==> ⧗ Planning Infrastructure
+2026-12-14 17:42:05.409Z data.coder_workspace.me: Refreshing...
+2026-12-14 17:42:05.409Z data.coder_parameter.runtime: Refreshing...
+2026-12-14 17:42:05.410Z data.coder_workspace_owner.me: Refreshing...
+2026-12-14 17:42:05.410Z data.coder_parameter.devcontainer_demo: Refreshing...
+2026-12-14 17:42:05.411Z data.coder_workspace_owner.me: Refresh complete after 0s [id=5d3cba7c-21c2-44ad-9057-4e47ceb7676a]
+2026-12-14 17:42:05.419Z data.coder_parameter.devcontainer_demo: Refresh complete after 0s [id=6e9e1a93-d8c2-4248-a6dd-101c00b12a21]
+2026-12-14 17:42:05.419Z data.coder_workspace.me: Refresh complete after 0s [id=900c2f28-6964-4c04-b0ed-4a24c98b4846]
+2026-12-14 17:42:05.419Z data.coder_parameter.runtime: Refresh complete after 0s [id=2cbb4a7e-c3cc-442f-ba8a-0d949c37da90]
+2026-12-14 17:42:05.481Z kubernetes_persistent_volume_claim_v1.home: Plan to create
+2026-12-14 17:42:05.481Z coder_agent.main: Plan to create
+2026-12-14 17:42:05.481Z kubernetes_deployment_v1.workspace[0]: Plan to create
+2026-12-14 17:42:05.481Z Plan: 3 to add, 0 to change, 0 to destroy.
+=== ✔ Planning Infrastructure [1473ms]
+==> ⧗ Starting workspace
+2026-12-14 17:42:05.977Z Terraform 1.17.2
+2026-12-14 17:42:06.373Z kubernetes_persistent_volume_claim_v1.home: Plan to create
+2026-12-14 17:42:06.374Z coder_agent.main: Plan to create
+2026-12-14 17:42:06.374Z kubernetes_deployment_v1.workspace[0]: Plan to create
+2026-12-14 17:42:06.610Z coder_agent.main: Creating...
+2026-12-14 17:42:06.616Z coder_agent.main: Creation complete after 0s [id=7683d11d-252b-435e-bf20-7366d7f4251a]
+2026-12-14 17:42:06.617Z kubernetes_persistent_volume_claim_v1.home: Creating...
+2026-12-14 17:42:06.698Z kubernetes_persistent_volume_claim_v1.home: Creation complete after 0s [id=coder-workspaces/coder-admin-l4-plain-home]
+2026-12-14 17:42:06.743Z kubernetes_deployment_v1.workspace[0]: Creating...
+2026-12-14 17:42:06.848Z kubernetes_deployment_v1.workspace[0]: Creation complete after 0s [id=coder-workspaces/coder-admin-l4-plain]
+2026-12-14 17:42:06.863Z Apply complete! Resources: 3 added, 0 changed, 0 destroyed.
+2026-12-14 17:42:06.863Z Outputs: 0
+=== ✔ Starting workspace [2248ms]
+==> ⧗ Cleaning Up
+=== ✔ Cleaning Up [19ms]
+
+The l4-plain workspace has been created at Dec 14 17:43:06!
+agent connected ready after 183s

@@ -1,0 +1,7 @@
+uname -r: 6.6.94-g7b99f7ef5fbf
+product_name: cloud-hypervisor
+sys_vendor: Cloud Hypervisor
+docker  driver 
+failed to connect to the docker API at unix:///var/run/docker.sock; check if the path is correct and if the daemon is running: dial unix /var/run/docker.sock: connect: no such file or directory
+failed to connect to the docker API at unix:///var/run/docker.sock; check if the path is correct and if the daemon is running: dial unix /var/run/docker.sock: connect: no such file or directory
+node kernel 6.18.60+ os Container-Optimized OS from Google type n4-standard-4 sandbox microvm

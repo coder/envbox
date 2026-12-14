@@ -1,0 +1,50 @@
+Name:             adm-p1-unprivileged-class-only
+Namespace:        dind-eval
+Priority:         0
+Service Account:  default
+Node:             <none>
+Labels:           app=adm-probe
+Annotations:      autopilot.gke.io/resource-adjustment:
+                    {"input":{"containers":[{"limits":{"cpu":"1","memory":"2Gi"},"requests":{"cpu":"1","memory":"2Gi"},"name":"dind"}]},"output":{"containers"...
+                  autopilot.gke.io/warden-version: 37.30.0-gke.0
+Status:           Pending
+SeccompProfile:   RuntimeDefault
+IP:               
+IPs:              <none>
+Containers:
+  dind:
+    Image:      public.ecr.aws/docker/library/docker:29.9.2-dind
+    Port:       <none>
+    Host Port:  <none>
+    Command:
+      sh
+      -c
+      uname -r; cat /sys/class/dmi/id/product_name 2>&1; id; grep Cap /proc/self/status; exec dockerd-entrypoint.sh dockerd --host=unix:///var/run/docker.sock
+    Limits:
+      cpu:     1
+      memory:  2Gi
+    Requests:
+      cpu:                1
+      ephemeral-storage:  1Gi
+      memory:             2Gi
+    Environment:          <none>
+    Mounts:
+      /var/lib/docker from docker (rw)
+Conditions:
+  Type           Status
+  PodScheduled   False 
+Volumes:
+  docker:
+    Type:        EmptyDir (a temporary directory that shares a pod's lifetime)
+    Medium:      
+    SizeLimit:   <unset>
+QoS Class:       Guaranteed
+Node-Selectors:  cloud.google.com/compute-class=microvm
+Tolerations:     cloud.google.com/compute-class=microvm:NoSchedule
+                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                 node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason            Age                From                                   Message
+  ----     ------            ----               ----                                   -------
+  Warning  FailedScheduling  27s                gke.io/optimize-utilization-scheduler  no nodes available to schedule pods
+  Warning  FailedScheduling  23s (x2 over 26s)  gke.io/optimize-utilization-scheduler  no nodes available to schedule pods
