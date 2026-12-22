@@ -217,6 +217,14 @@ func dockerCmd() *cobra.Command {
 				}
 			}(&err)
 
+			// As of 0.7.2 sysbox-mgr adds /dev/net/tun to every container and
+			// fails to start all of them if the outer container doesn't have it.
+			// Not every node does, so make sure it exists first.
+			err = ensureTUNDevice(ctx, log)
+			if err != nil {
+				return xerrors.Errorf("ensure tun device: %w", err)
+			}
+
 			sysboxArgs := []string{}
 			if flags.disableIDMappedMount {
 				sysboxArgs = append(sysboxArgs, "--disable-idmapped-mount")
@@ -864,6 +872,30 @@ func runDockerCVM(ctx context.Context, log slog.Logger, client dockerutil.Client
 	}()
 
 	return bootstrapExec.ID, nil
+}
+
+// ensureTUNDevice creates /dev/net/tun in the outer container if it's missing.
+// Creating the node doesn't require the tun module to be loaded.
+func ensureTUNDevice(ctx context.Context, log slog.Logger) error {
+	fs := xunix.GetFS(ctx)
+	_, err := fs.LStat(InnerTUNPath)
+	if err == nil {
+		return nil
+	}
+	if !os.IsNotExist(err) {
+		return xerrors.Errorf("stat %s: %w", InnerTUNPath, err)
+	}
+
+	log.Debug(ctx, "creating missing TUN device", slog.F("path", InnerTUNPath))
+	// CreateTUNDevice would create the parent as 0700, which the inner
+	// container's user namespace can't traverse when --add-tun is set.
+	err = fs.MkdirAll(filepath.Dir(InnerTUNPath), 0o755)
+	if err != nil {
+		return xerrors.Errorf("create tun dir: %w", err)
+	}
+
+	_, err = xunix.CreateTUNDevice(ctx, InnerTUNPath)
+	return err
 }
 
 //nolint:revive

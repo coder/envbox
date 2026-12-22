@@ -515,6 +515,28 @@ exec "$0" "$@"
 		require.Equal(t, cli.UserNamespaceOffset, owner.GID)
 	})
 
+	// Test that /dev/net/tun is created in the outer container even if
+	// --add-tun isn't set, since sysbox-mgr won't start containers without it.
+	t.Run("EnsureOuterTUN", func(t *testing.T) {
+		t.Parallel()
+
+		ctx, cmd := clitest.New(t, "docker",
+			"--image=ubuntu",
+			"--username=root",
+			"--agent-token=hi",
+		)
+
+		fs := clitest.FS(ctx)
+		_, err := fs.LStat(cli.InnerTUNPath)
+		require.ErrorIs(t, err, os.ErrNotExist)
+
+		err = cmd.ExecuteContext(ctx)
+		require.NoError(t, err)
+
+		_, err = fs.LStat(cli.InnerTUNPath)
+		require.NoError(t, err)
+	})
+
 	// Tests that 'sleep infinity' is used if /sbin/init
 	// isn't detected.
 	t.Run("NoInit", func(t *testing.T) {
