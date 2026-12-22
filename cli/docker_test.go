@@ -376,7 +376,7 @@ exec "$0" "$@"
 		t.Parallel()
 
 		var (
-			userMounts     = []string{"/home/coder:/home/coder", "/etc/hosts:/etc/hosts:ro", "/etc/hostname:/idc/where:ro", "/usr/src:/a/b/c"}
+			userMounts     = []string{"/home/coder:/home/coder", "/etc/hosts:/etc/hosts:ro", "/etc/hostname:/idc/where:ro", "/usr/src:/a/b/c", "/custom/tun:/dev/net/tun"}
 			expectedMounts = append([]string{"/var/lib/coder/docker:/var/lib/docker", "/var/lib/coder/containers:/var/lib/containers"}, userMounts...)
 		)
 		ctx, cmd := clitest.New(t, "docker",
@@ -414,7 +414,7 @@ exec "$0" "$@"
 			require.NoError(t, err, "Sysbox needs the outer TUN node before the metadata probe")
 			if containerName == cli.InnerContainerName {
 				called = true
-				require.Equal(t, append(expectedMounts, "/dev/null:/dev/net/tun:ro"), hostConfig.Binds)
+				require.Equal(t, expectedMounts, hostConfig.Binds)
 			}
 
 			return container.CreateResponse{}, nil
@@ -495,6 +495,7 @@ exec "$0" "$@"
 			if containerName == cli.InnerContainerName {
 				called = true
 				require.Equal(t, expectedDevices, hostConfig.Devices)
+				require.NotContains(t, hostConfig.Binds, "/dev/null:/dev/net/tun:ro")
 			}
 
 			return container.CreateResponse{}, nil
@@ -503,6 +504,10 @@ exec "$0" "$@"
 		err := cmd.ExecuteContext(ctx)
 		require.NoError(t, err)
 		require.True(t, called, "container create fn not called")
+
+		dir, err := fs.Stat("/dev/net")
+		require.NoError(t, err)
+		require.Equal(t, os.FileMode(0o755), dir.Mode().Perm())
 
 		// Check that we're calling chown and shifting the ID to
 		// it maps to root of the inner container.

@@ -57,7 +57,7 @@ func TestDocker(t *testing.T) {
 				Cmd:         []string{"stat", "-c", "%t:%T", cli.InnerTUNPath},
 			})
 			require.NoError(t, err)
-			require.NotEqual(t, "a:c8", strings.TrimSpace(string(dev)))
+			require.Equal(t, "1:3", strings.TrimSpace(string(dev)), "expected /dev/null instead of TUN")
 
 			// Assert that we can run docker in the inner container.
 			_, err = integrationtest.ExecInnerContainer(t, pool, integrationtest.ExecConfig{

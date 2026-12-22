@@ -1046,6 +1046,11 @@ func ensureSysboxTUN(ctx context.Context) error {
 	if _, err := xunix.GetFS(ctx).Stat(InnerTUNPath); !xerrors.Is(err, os.ErrNotExist) {
 		return err
 	}
+	// The user-namespaced runtime must be able to traverse /dev/net when
+	// binding an explicit device. CreateTUNDevice defaults to a private dir.
+	if err := xunix.GetFS(ctx).MkdirAll(filepath.Dir(InnerTUNPath), 0o755); err != nil {
+		return xerrors.Errorf("create TUN directory: %w", err)
+	}
 	_, err := xunix.CreateTUNDevice(ctx, InnerTUNPath)
 	return err
 }
@@ -1058,7 +1063,7 @@ func configureTUNMount(mounts []xunix.Mount, devices []container.DeviceMapping) 
 		}
 	}
 	for _, m := range mounts {
-		if m.Mountpoint == InnerTUNPath {
+		if filepath.Clean(m.Mountpoint) == InnerTUNPath {
 			return mounts
 		}
 	}
