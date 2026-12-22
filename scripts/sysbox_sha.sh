@@ -3,10 +3,10 @@ set -euo pipefail
 
 case "${1:-linux/$(go env GOARCH)}" in
 	linux/amd64)
-		printf '%s\n' '9d6d5484f980d0a17f86c492c1262015c2afb66280bdb97215b79fde6a0261c5'
+		printf '%s\n' '50cde0e1124c2f028792ca66ab6b3949730ec38768dca1ef93d669802275ddd9'
 		;;
 	linux/arm64)
-		printf '%s\n' '04ca894ae0b53f0fa54eaacc173ce40363c9a95ea5450f773716a84ef650a69b'
+		printf '%s\n' 'b565c1ae4fbd4df4892e771edf121e4308db5b4699402b45768d00cda52ea2e9'
 		;;
 	*)
 		echo "unsupported architecture: ${1:-}" >&2

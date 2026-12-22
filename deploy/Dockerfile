@@ -2,12 +2,10 @@
 FROM ubuntu:jammy
 
 ARG TARGETARCH
-# This should be updated in the Makefile whenever the version is changed.
-# We don't hardcode it here because we have to be able to build both
-# amd and arm
+# Update both architectures in scripts/sysbox_sha.sh and .github/workflows/release.yaml.
 ARG SYSBOX_SHA
-ARG SYSBOX_VERSION="0.7.1"
-ARG SYSBOX_DEB="sysbox-ce_$SYSBOX_VERSION-0.linux_$TARGETARCH.deb"
+ARG SYSBOX_VERSION="0.7.2"
+ARG SYSBOX_DEB="sysbox-ce_${SYSBOX_VERSION}.linux_$TARGETARCH.deb"
 
 # Copy configuration files to appropriate locations
 COPY files /
@@ -54,7 +52,7 @@ RUN apt-get update --quiet --option Dir::Etc::SourceParts="" && \
     apt-get clean && \
     rm -rf /var/lib/apt/lists/*
 
-RUN wget https://downloads.nestybox.com/sysbox/releases/v$SYSBOX_VERSION/$SYSBOX_DEB && \
+RUN wget https://github.com/nestybox/sysbox/releases/download/v$SYSBOX_VERSION/$SYSBOX_DEB && \
   echo "$SYSBOX_SHA $SYSBOX_DEB" | sha256sum --check --status && \
   apt install -y "./$SYSBOX_DEB" && \
   rm "./$SYSBOX_DEB" && \
