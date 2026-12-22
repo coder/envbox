@@ -100,7 +100,7 @@ The entire premise of envbox is providing secure system-level capabilities witho
 - **`cli/docker.go`**: Main orchestration logic - starts sysbox, manages inner container lifecycle
 - **`cmd/envbox/main.go`**: Entry point that calls `cli.Root()`
 - **`integration/docker_test.go`**: Primary integration test suite
-- **`Makefile`**: Build targets and sysbox version pinning
+- **`Makefile`**: Build targets and Sysbox checksum selection
 - **`deploy/Dockerfile`**: Multi-stage build for envbox image
 
 ## Development Workflow
@@ -379,22 +379,20 @@ All configuration uses `CODER_*` prefixed environment variables. See README.md f
 - **Docker API client** pinned to specific version (avoid breaking changes)
 - **coder/coder v2.14.4** - Main Coder integration
 - **coder/tailscale fork** - Not important to agents; version should match coder/coder's go.mod
-- **sysbox 0.6.7** - Exact version with SHA pinned in Makefile
 
 ### Docker and System Dependencies
 
 - **Docker CE 27.3.1** - Pinned in Dockerfile
-- **sysbox 0.6.7** - Downloaded and verified via SHA256 in Dockerfile
+- **Sysbox** - Version pinned and SHA256 verified in `deploy/Dockerfile`
 - **Linux kernel** - Requires seccomp API level >= 5
 - **Ubuntu 22.04 (Jammy)** - Base image
 
 ### Version Management
 
 **Updating sysbox:**
-1. Update `SYSBOX_VERSION` in Makefile
-2. Update `SYSBOX_SHA` in Makefile (get from nestybox releases)
-3. Update both `ARG` values in deploy/Dockerfile
-4. Test thoroughly with integration tests
+1. Update `SYSBOX_VERSION` in `deploy/Dockerfile` and check the release asset names.
+2. Verify the amd64 and arm64 checksums against the upstream release and update `scripts/sysbox_sha.sh` and `.github/workflows/release.yaml`.
+3. Run `CODER_TEST_INTEGRATION=1 go test -count=1 -tags=integration ./integration/` to build and test the image.
 
 **Updating coder/coder dependency:**
 1. Check coder/coder's go.mod for tailscale version

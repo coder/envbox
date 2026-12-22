@@ -410,9 +410,11 @@ exec "$0" "$@"
 
 		var called bool
 		client.ContainerCreateFn = func(_ context.Context, _ *container.Config, hostConfig *container.HostConfig, _ *network.NetworkingConfig, _ *v1.Platform, containerName string) (container.CreateResponse, error) {
+			_, err := fs.Stat(cli.InnerTUNPath)
+			require.NoError(t, err, "Sysbox needs the outer TUN node before the metadata probe")
 			if containerName == cli.InnerContainerName {
 				called = true
-				require.Equal(t, expectedMounts, hostConfig.Binds)
+				require.Equal(t, append(expectedMounts, "/dev/null:/dev/net/tun:ro"), hostConfig.Binds)
 			}
 
 			return container.CreateResponse{}, nil

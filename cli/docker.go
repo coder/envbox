@@ -516,6 +516,10 @@ func runDockerCVM(ctx context.Context, log slog.Logger, client dockerutil.Client
 
 	log.Debug(ctx, "using mounts", slog.F("mounts", mounts))
 
+	if err := ensureSysboxTUN(ctx); err != nil {
+		return "", xerrors.Errorf("ensure sysbox TUN device: %w", err)
+	}
+
 	devices := make([]container.DeviceMapping, 0, 2)
 	if flags.addTUN {
 		log.Debug(ctx, "creating TUN device", slog.F("path", OuterTUNPath))
@@ -734,6 +738,9 @@ func runDockerCVM(ctx context.Context, log slog.Logger, client dockerutil.Client
 		}
 		envs = append(envs, xunix.GPUEnvs(ctx)...)
 	}
+
+	// Add the mask after ownership shifting so we never modify /dev/null.
+	mounts = configureTUNMount(mounts, devices)
 
 	blog.Info("Creating workspace...")
 	// If imgMeta.HasInit is true, we just use flags.boostrapScript as the entrypoint.
@@ -1031,6 +1038,31 @@ func defaultContainerEnvs(ctx context.Context, agentToken string) []string {
 		fmt.Sprintf("%s=%s", EnvAgentToken, agentToken),
 		fmt.Sprintf("%s=%s", "CODER_AGENT_SUBSYSTEM", agentSubsystem),
 	}
+}
+
+// Sysbox 0.7.2 discovers TUN at this path for every container, including
+// the metadata probe. Leave an existing host-provided device untouched.
+func ensureSysboxTUN(ctx context.Context) error {
+	if _, err := xunix.GetFS(ctx).Stat(InnerTUNPath); !xerrors.Is(err, os.ErrNotExist) {
+		return err
+	}
+	_, err := xunix.CreateTUNDevice(ctx, InnerTUNPath)
+	return err
+}
+
+// Explicit mounts take precedence over Sysbox's automatic TUN mount.
+func configureTUNMount(mounts []xunix.Mount, devices []container.DeviceMapping) []xunix.Mount {
+	for _, d := range devices {
+		if d.PathInContainer == InnerTUNPath {
+			return mounts
+		}
+	}
+	for _, m := range mounts {
+		if m.Mountpoint == InnerTUNPath {
+			return mounts
+		}
+	}
+	return append(mounts, xunix.Mount{Source: os.DevNull, Mountpoint: InnerTUNPath, ReadOnly: true})
 }
 
 // defaultMounts are bind mounts that are always provided to the inner

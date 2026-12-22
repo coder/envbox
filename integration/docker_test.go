@@ -51,6 +51,14 @@ func TestDocker(t *testing.T) {
 			// Wait for the inner container's docker daemon.
 			integrationtest.WaitForCVMDocker(t, pool, resource, time.Minute)
 
+			// Sysbox adds TUN by default, but Envbox must keep it opt-in.
+			dev, err := integrationtest.ExecInnerContainer(t, pool, integrationtest.ExecConfig{
+				ContainerID: resource.Container.ID,
+				Cmd:         []string{"stat", "-c", "%t:%T", cli.InnerTUNPath},
+			})
+			require.NoError(t, err)
+			require.NotEqual(t, "a:c8", strings.TrimSpace(string(dev)))
+
 			// Assert that we can run docker in the inner container.
 			_, err = integrationtest.ExecInnerContainer(t, pool, integrationtest.ExecConfig{
 				ContainerID: resource.Container.ID,
@@ -235,12 +243,13 @@ func TestDocker(t *testing.T) {
 		})
 		require.NoError(t, err)
 
-		// Assert that the TUN device exists.
-		_, err = integrationtest.ExecInnerContainer(t, pool, integrationtest.ExecConfig{
+		// Check the TUN major and minor (10:200), not just the path.
+		dev, err := integrationtest.ExecInnerContainer(t, pool, integrationtest.ExecConfig{
 			ContainerID: resource.Container.ID,
-			Cmd:         []string{"stat", cli.InnerTUNPath},
+			Cmd:         []string{"stat", "-c", "%t:%T", cli.InnerTUNPath},
 		})
 		require.NoError(t, err)
+		require.Equal(t, "a:c8", strings.TrimSpace(string(dev)))
 
 		// Assert that the home directory exists and has the correct shifted permissions.
 		homeDirUID, err := integrationtest.ExecEnvbox(t, pool, integrationtest.ExecConfig{

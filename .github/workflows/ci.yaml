@@ -171,7 +171,7 @@ jobs:
       - name: Run integration tests
         id: test
         shell: bash
-        run: go test -tags=integration ./...
+        run: CODER_TEST_INTEGRATION=1 go test -count=1 -tags=integration ./integration/
 
   build:
     runs-on: ubuntu-22.04
