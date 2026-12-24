@@ -1,0 +1,2 @@
+dind-eval plain: WGET_OK
+default plain: WGET_OK

@@ -1,0 +1,3 @@
+restricted: Error from server (Forbidden): error when creating "STDIN": pods "virt-launcher-dryrun" is forbidden: violates PodSecurity "restricted:latest": seccompProfile (pod or containers "guest-console-log", "compute" must set securityContext.seccompProfile.type to "RuntimeDefault" or "Localhost") 
+baseline: pod/virt-launcher-dryrun created (server dry run) 
+privileged: pod/virt-launcher-dryrun created (server dry run) 

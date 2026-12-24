@@ -1,0 +1,6 @@
+ping	pass	5.8s	❗ You are connected via a DERP relay, not directly (p2p)
+prep	pass	3.6s	kind: /home/coder/.local/bin/kind kind v0.33.0 go1.26.7 linux/amd64;devcontainer: /opt/mise/data/installs/npm-devcontainers-cli/0.87.0/node_modules/.bin/devcontainer 0.87.0;docker: 27.5.1;
+21	pass	100.9s	20/20 suite checks passed (want 20); suite exit 0; user coder; ping relayed
+22	pass	380.7s	sub-agent coder connected; coder ssh core872-l4-smoke.coder rc 0
+23	pass	21.2s	curl via coder port-forward --tcp 40207:8080 returned the nginx page
+24	fail	187.8s	docker after start true, image kept false, volume file kept true; start 36.8s (CLI), agent ready 97.4s after start, state running ready

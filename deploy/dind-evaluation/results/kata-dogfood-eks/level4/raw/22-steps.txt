@@ -1,0 +1,3 @@
+using {"id":"b64d8350-560f-4766-9bd7-5cad18e1a735","workspace_folder":"/home/coder/coder","status":"stopped"}
+POST containers/devcontainers/b64d8350-560f-4766-9bd7-5cad18e1a735/recreate
+{"message":"Devcontainer recreation initiated","detail":"Recreation process for devcontainer \"\" has started."}

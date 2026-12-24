@@ -1,0 +1,9 @@
+==> ⧗ Running workspace agent startup scripts (non-blocking)
+=== ✘ Running workspace agent startup scripts (non-blocking) [5103ms]
+Warning: A startup script exited with an error and your workspace may be incomplete.
+For more information and troubleshooting, see https://coder.com/docs/@v2.39.6/admin/templates/troubleshooting#startup-script-exited-with-an-error and https://coder.com/docs/admin/templates/troubleshooting
+Forwarding 'tcp://[::1]:52663' locally to 'tcp://127.0.0.1:8080' in the workspace
+Forwarding 'tcp://127.0.0.1:52663' locally to 'tcp://127.0.0.1:8080' in the workspace
+Ready!
+
+Received signal, closing all listeners and active connections

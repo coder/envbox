@@ -1,0 +1,93 @@
+=== ✔ Queued [0ms]
+==> ⧗ Running
+==> ⧗ Running
+=== ✔ Running [56ms]
+==> ⧗ Setting up
+=== ✔ Setting up [155ms]
+==> ⧗ Initializing Terraform Directory
+2026-12-14 17:58:59.874Z Initializing the backend...
+2026-12-14 17:58:59.878Z Initializing provider plugins...
+2026-12-14 17:58:59.878Z coder/coder: Reusing version 2.20.0 from the dependency lock file
+2026-12-14 17:59:00.083Z hashicorp/kubernetes: Reusing version 3.4.0 from the dependency lock file
+2026-12-14 17:59:00.333Z Installing provider version: hashicorp/kubernetes v3.4.0...
+2026-12-14 17:59:02.362Z Installed provider version: hashicorp/kubernetes v3.4.0 (signed by HashiCorp)
+2026-12-14 17:59:02.442Z coder/coder v2.20.0: Using from the shared cache directory
+2026-12-14 17:59:02.606Z Terraform has been successfully initialized!
+2026-12-14 17:59:02.606Z You may now begin working with Terraform. Try running "terraform plan" to see
+any changes that are required for your infrastructure. All Terraform commands
+should now work.
+
+If you ever set or change modules or backend configuration for Terraform,
+rerun this command to reinitialize your working directory. If you forget, other
+commands will detect it and remind you to do so if necessary.
+=== ✔ Initializing Terraform Directory [2838ms]
+==> ⧗ Planning Infrastructure
+2026-12-14 17:59:03.868Z data.coder_workspace_owner.me: Refreshing...
+2026-12-14 17:59:03.871Z data.coder_parameter.devcontainer_demo: Refreshing...
+2026-12-14 17:59:03.871Z data.coder_workspace_owner.me: Refresh complete after 0s [id=582e30bc-328b-43a6-9aad-8d30df2c12f9]
+2026-12-14 17:59:03.872Z data.coder_parameter.cpu: Refreshing...
+2026-12-14 17:59:03.872Z data.coder_workspace.me: Refreshing...
+2026-12-14 17:59:03.872Z data.coder_parameter.memory: Refreshing...
+2026-12-14 17:59:03.873Z data.coder_parameter.disk_size: Refreshing...
+2026-12-14 17:59:03.879Z data.coder_parameter.disk_size: Refresh complete after 0s [id=e1096de6-1fe8-4e54-8ae3-3928bc36afd6]
+2026-12-14 17:59:03.888Z data.coder_workspace.me: Refresh complete after 0s [id=bd0cd1d9-ec85-4773-af92-007549b50dd3]
+2026-12-14 17:59:03.891Z data.coder_parameter.memory: Refresh complete after 0s [id=e9678802-e5cc-48c7-8402-a43c609829cd]
+2026-12-14 17:59:03.893Z data.coder_parameter.devcontainer_demo: Refresh complete after 0s [id=bb4910c0-db81-41ef-b5d3-e65fcb90d1aa]
+2026-12-14 17:59:03.896Z data.coder_parameter.cpu: Refresh complete after 0s [id=2eeed2b5-97ba-44b7-aa61-644e7b3db2cd]
+2026-12-14 17:59:03.897Z kubernetes_secret_v1.cloudinit[0]: Refreshing state... [id=coder-workspaces/coder-bd0cd1d9-ec85-4773-af92-007549b50dd3-cloudinit]
+2026-12-14 17:59:03.900Z coder_agent.main[0]: Refreshing state... [id=c1703c6f-7d5b-4dcc-94d0-7037baf5c8e8]
+2026-12-14 17:59:03.905Z coder_agent.main[0]: Refresh complete [id=c1703c6f-7d5b-4dcc-94d0-7037baf5c8e8]
+2026-12-14 17:59:03.908Z coder_devcontainer.demo[0]: Refreshing state... [id=ba860931-3f62-48e4-8206-96e62f847318]
+2026-12-14 17:59:03.911Z coder_devcontainer.demo[0]: Refresh complete [id=ba860931-3f62-48e4-8206-96e62f847318]
+2026-12-14 17:59:03.917Z kubernetes_secret_v1.agent[0]: Refreshing state... [id=coder-workspaces/coder-bd0cd1d9-ec85-4773-af92-007549b50dd3-agent]
+2026-12-14 17:59:03.987Z kubernetes_secret_v1.agent[0]: Refresh complete [id=coder-workspaces/coder-bd0cd1d9-ec85-4773-af92-007549b50dd3-agent]
+2026-12-14 17:59:03.999Z kubernetes_secret_v1.cloudinit[0]: Refresh complete [id=coder-workspaces/coder-bd0cd1d9-ec85-4773-af92-007549b50dd3-cloudinit]
+2026-12-14 17:59:06.669Z kubernetes_manifest.root: Refreshing state...
+2026-12-14 17:59:06.742Z kubernetes_manifest.root: Refresh complete
+2026-12-14 17:59:07.267Z kubernetes_manifest.vm[0]: Refreshing state...
+2026-12-14 17:59:07.753Z kubernetes_manifest.vm[0]: Refresh complete
+2026-12-14 17:59:07.871Z kubernetes_manifest.vm[0]: Drift detected (update)
+2026-12-14 17:59:07.871Z kubernetes_secret_v1.agent[0]: Drift detected (update)
+2026-12-14 17:59:07.871Z kubernetes_manifest.root: Drift detected (update)
+2026-12-14 17:59:07.871Z kubernetes_secret_v1.cloudinit[0]: Drift detected (update)
+2026-12-14 17:59:07.871Z coder_agent.main[0]: Drift detected (update)
+2026-12-14 17:59:07.872Z coder_agent.main[0]: Plan to delete
+2026-12-14 17:59:07.874Z coder_devcontainer.demo[0]: Plan to delete
+2026-12-14 17:59:07.874Z kubernetes_secret_v1.agent[0]: Plan to delete
+2026-12-14 17:59:07.874Z kubernetes_secret_v1.cloudinit[0]: Plan to delete
+2026-12-14 17:59:07.874Z kubernetes_manifest.vm[0]: Plan to delete
+2026-12-14 17:59:07.874Z Plan: 0 to add, 0 to change, 5 to destroy.
+=== ✔ Planning Infrastructure [6241ms]
+==> ⧗ Stopping workspace
+2026-12-14 17:59:09.064Z Terraform 1.17.2
+2026-12-14 17:59:09.864Z coder_agent.main[0]: Plan to delete
+2026-12-14 17:59:09.864Z coder_devcontainer.demo[0]: Plan to delete
+2026-12-14 17:59:09.864Z kubernetes_secret_v1.agent[0]: Plan to delete
+2026-12-14 17:59:09.864Z kubernetes_secret_v1.cloudinit[0]: Plan to delete
+2026-12-14 17:59:09.865Z kubernetes_manifest.vm[0]: Plan to delete
+2026-12-14 17:59:10.021Z coder_devcontainer.demo[0]: Destroying... [id=ba860931-3f62-48e4-8206-96e62f847318]
+2026-12-14 17:59:10.023Z coder_devcontainer.demo[0]: Destruction complete after 0s
+2026-12-14 17:59:13.352Z kubernetes_manifest.vm[0]: Destroying...
+2026-12-14 17:59:23.355Z kubernetes_manifest.vm[0]: Still destroying... [10s elapsed]
+2026-12-14 17:59:33.358Z kubernetes_manifest.vm[0]: Still destroying... [20s elapsed]
+2026-12-14 17:59:43.360Z kubernetes_manifest.vm[0]: Still destroying... [30s elapsed]
+2026-12-14 17:59:53.361Z kubernetes_manifest.vm[0]: Still destroying... [40s elapsed]
+2026-12-14 18:00:03.363Z kubernetes_manifest.vm[0]: Still destroying... [50s elapsed]
+2026-12-14 18:00:13.365Z kubernetes_manifest.vm[0]: Still destroying... [1m0s elapsed]
+2026-12-14 18:00:23.367Z kubernetes_manifest.vm[0]: Still destroying... [1m10s elapsed]
+2026-12-14 18:00:33.370Z kubernetes_manifest.vm[0]: Still destroying... [1m20s elapsed]
+2026-12-14 18:00:43.374Z kubernetes_manifest.vm[0]: Still destroying... [1m30s elapsed]
+2026-12-14 18:00:51.113Z kubernetes_manifest.vm[0]: Destruction complete after 1m38s
+2026-12-14 18:00:51.146Z kubernetes_secret_v1.cloudinit[0]: Destroying... [id=coder-workspaces/coder-bd0cd1d9-ec85-4773-af92-007549b50dd3-cloudinit]
+2026-12-14 18:00:51.147Z kubernetes_secret_v1.agent[0]: Destroying... [id=coder-workspaces/coder-bd0cd1d9-ec85-4773-af92-007549b50dd3-agent]
+2026-12-14 18:00:51.530Z kubernetes_secret_v1.cloudinit[0]: Destruction complete after 1s
+2026-12-14 18:00:51.530Z kubernetes_secret_v1.agent[0]: Destruction complete after 1s
+2026-12-14 18:00:51.603Z coder_agent.main[0]: Destroying... [id=c1703c6f-7d5b-4dcc-94d0-7037baf5c8e8]
+2026-12-14 18:00:51.606Z coder_agent.main[0]: Destruction complete after 0s
+2026-12-14 18:00:51.648Z Apply complete! Resources: 0 added, 0 changed, 5 destroyed.
+2026-12-14 18:00:51.648Z Outputs: 0
+=== ✔ Stopping workspace [104639ms]
+==> ⧗ Cleaning Up
+=== ✔ Cleaning Up [18ms]
+
+The l4-kubevirt-golden workspace has been stopped at Dec 14 18:00:53!

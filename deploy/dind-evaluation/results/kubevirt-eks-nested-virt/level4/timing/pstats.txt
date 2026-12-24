@@ -1,0 +1,4 @@
+timing.jsonl           golden   create   N=5 p50=149.0 p95=156.0 min=133 max=157 all=[157, 133, 152, 149, 143]
+timing.jsonl           plain    create   N=5 p50=14.0 p95=15.8 min=10 max=16 all=[10, 16, 15, 10, 14]
+restart.jsonl          golden   restart  N=5 p50=26.0 p95=36.0 min=24 max=37 all=[37, 24, 26, 32, 26]
+restart.jsonl          plain    restart  N=5 p50=4.0 p95=4.8 min=3 max=5 all=[5, 4, 4, 3, 4]

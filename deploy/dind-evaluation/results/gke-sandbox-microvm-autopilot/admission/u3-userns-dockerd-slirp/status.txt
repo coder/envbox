@@ -1,0 +1,2 @@
+NAME                          READY   STATUS    RESTARTS   AGE   IP            NODE                                               NOMINATED NODE   READINESS GATES
+adm-u3-userns-dockerd-slirp   1/1     Running   0          20s   <ip>   <redacted>   <none>           <none>

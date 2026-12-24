@@ -1,0 +1,5 @@
+{"runtime":"microvm","mode":"restart","round":1,"lifecycle":"ready","wall_s":16.1,"build_s":7,"connected_s":14,"ready_s":15,"nodes":6}
+{"runtime":"microvm","mode":"restart","round":2,"lifecycle":"ready","wall_s":28.4,"build_s":7,"connected_s":26,"ready_s":27,"nodes":6}
+{"runtime":"microvm","mode":"restart","round":3,"lifecycle":"ready","wall_s":16.3,"build_s":7,"connected_s":14,"ready_s":15,"nodes":6}
+{"runtime":"microvm","mode":"restart","round":4,"lifecycle":"ready","wall_s":27.0,"build_s":7,"connected_s":26,"ready_s":27,"nodes":6}
+{"runtime":"microvm","mode":"restart","round":5,"lifecycle":"ready","wall_s":16.7,"build_s":7,"connected_s":15,"ready_s":16,"nodes":6}

@@ -1,0 +1,5 @@
+uid=1001(coder) gid=1001(coder) groups=1001(coder),27(sudo),112(docker)
+SHELL=/bin/bash
+kind: /home/coder/.local/bin/kind kind v0.33.0 go1.26.7 linux/amd64
+devcontainer: /usr/local/bin/devcontainer 0.87.0
+docker: 29.1.3

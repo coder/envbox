@@ -1,0 +1,9 @@
+17:38:40Z workspace l4-kata-clh, outdir /home/coder/docs/tickets/CORE-872/level4/nv/out/kata-clh, coder http://<coder-host> (CLI /home/coder/.local/coder-2.39.6/coder)
+17:38:41Z start state: running ready
+17:38:41Z main agent target: l4-kata-clh.main
+17:38:47Z check ping coder-ping: pass (5.4s) ❗ You are connected via a DERP relay, not directly (p2p)
+17:38:50Z check prep tools: pass (1.8s) kind: /home/coder/.local/bin/kind kind v0.33.0 go1.26.7 linux/amd64;devcontainer: /home/coder/.local/node/bin/devcontainer 0.87.0;docker: 29.9.2;
+17:40:19Z check 21 coder-ssh-suite: pass (89.3s) 20/20 suite checks passed (want 20); suite exit 0; user coder; ping relayed
+17:40:20Z check 22 devcontainer-subagent: pass (1.1s) sub-agent demo connected; coder ssh l4-kata-clh.demo rc 0
+17:40:23Z check 23 coder-port-forward: pass (2.8s) curl via coder port-forward --tcp 41493:8080 returned the nginx page
+17:40:47Z check 24 restart-persistence: pass (24.0s) docker after start true, image kept true, volume file kept true; start 3.0s (CLI), agent ready 16.7s after start, state running ready

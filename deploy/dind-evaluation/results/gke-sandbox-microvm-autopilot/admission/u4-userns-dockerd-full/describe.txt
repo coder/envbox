@@ -1,0 +1,90 @@
+Name:                adm-u4-userns-dockerd-full
+Namespace:           dind-eval
+Priority:            0
+Runtime Class Name:  microvm
+Service Account:     default
+Node:                <none>
+Labels:              app=adm-probe
+Annotations:         autopilot.gke.io/resource-adjustment:
+                       {"input":{"containers":[{"limits":{"cpu":"4","memory":"8Gi"},"requests":{"cpu":"4","memory":"8Gi"},"name":"dind"}]},"output":{"containers"...
+                     autopilot.gke.io/warden-version: 37.30.0-gke.0
+Status:              Pending
+SeccompProfile:      RuntimeDefault
+IP:                  
+IPs:                 <none>
+Containers:
+  dind:
+    Image:      public.ecr.aws/docker/library/docker:29.9.2-dind-rootless
+    Port:       <none>
+    Host Port:  <none>
+    Command:
+      sh
+      -c
+      uname -r; cat /sys/class/dmi/id/product_name 2>&1; id; grep -E 'Cap|Seccomp|NoNewPrivs' /proc/self/status; cat /proc/self/attr/current 2>&1; # dockerd as root inside a child user namespace with its own mount, cgroup,
+      # network and PID namespaces (util-linux unshare, copied in as .apk files:
+      # the image's unshare is busybox, and microvm pods can't reach the Alpine
+      # CDN through Cloud NAT). docker:dind-rootless image run as root (it has
+      # slirp4netns). No privileged; capabilities are Autopilot's default set:
+      # MKNOD for /dev/net/tun, SETUID and SETGID to write the identity map
+      # 0..65535 for the child. The netns belongs to the child userns, so dockerd
+      # makes its bridge and iptables rules there; slirp4netns, run by the pod's
+      # root (owner of the child userns), gives it outbound connectivity.
+      # /var/lib/docker is a memory emptyDir (tmpfs in the guest). Docker Hub
+      # images through mirror.gcr.io. Socket at /tmp/docker.sock (visible from
+      # kubectl exec).
+      until [ -f /tmp/go ]; do sleep 1; done
+      set -x
+      apk add --no-network --allow-untrusted /tmp/apk/*.apk >/dev/null && which unshare && unshare --version
+      mkdir -p /dev/net && { [ -c /dev/net/tun ] || mknod /dev/net/tun c 10 200; }
+      unshare --user --mount --cgroup --net --pid --fork --propagation private sh -c '
+        until [ -n "$(cat /proc/self/uid_map)" ]; do sleep 0.1; done
+        until ip link show tap0 >/dev/null 2>&1; do sleep 0.1; done
+        set -x
+        cat /proc/self/uid_map; grep -E "^Cap(Eff|Bnd)" /proc/self/status
+        mount -t proc proc /proc && echo proc-mount-ok
+        mount -t tmpfs tmpfs /run && echo tmpfs-run-ok
+        mount -t sysfs sysfs /sys && echo sysfs-mount-ok
+        mount -t cgroup2 cgroup2 /sys/fs/cgroup && echo cgroup2-mount-ok
+        mkdir -p /sys/fs/cgroup/init && echo 1 > /sys/fs/cgroup/init/cgroup.procs
+        for c in $(cat /sys/fs/cgroup/cgroup.controllers); do echo "+$c" > /sys/fs/cgroup/cgroup.subtree_control; done
+        cat /sys/fs/cgroup/cgroup.subtree_control
+        ip addr show tap0; ip route
+        exec dockerd --host=unix:///tmp/docker.sock --registry-mirror=https://mirror.gcr.io --storage-driver=overlay2 --mtu=1400
+      ' &
+      pid=$!
+      until [ "$(readlink /proc/$pid/ns/user)" != "$(readlink /proc/self/ns/user)" ]; do sleep 0.1; done
+      echo "0 0 65536" > /proc/$pid/uid_map && echo "0 0 65536" > /proc/$pid/gid_map && echo "maps-written for $pid"
+      child=$(cat /proc/$pid/task/$pid/children)
+      echo "netns child pid $child"
+      slirp4netns --configure --mtu=1400 --disable-host-loopback --userns-path=/proc/$child/ns/user $child tap0 &
+      wait $pid
+    Limits:
+      cpu:     4
+      memory:  8Gi
+    Requests:
+      cpu:                4
+      ephemeral-storage:  1Gi
+      memory:             8Gi
+    Environment:          <none>
+    Mounts:
+      /var/lib/docker from docker (rw)
+Conditions:
+  Type           Status
+  PodScheduled   False 
+Volumes:
+  docker:
+    Type:        EmptyDir (a temporary directory that shares a pod's lifetime)
+    Medium:      Memory
+    SizeLimit:   6Gi
+QoS Class:       Guaranteed
+Node-Selectors:  cloud.google.com/compute-class=microvm
+                 sandbox.gke.io/runtime=microvm
+Tolerations:     cloud.google.com/compute-class=microvm:NoSchedule
+                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                 node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+                 sandbox.gke.io/runtime=microvm:NoSchedule
+Events:
+  Type     Reason            Age   From                                   Message
+  ----     ------            ----  ----                                   -------
+  Warning  FailedScheduling  47s   gke.io/optimize-utilization-scheduler  0/2 nodes are available: 2 node(s) didn't match Pod's node affinity/selector. preemption: 0/2 nodes are available: 2 Preemption is not helpful for scheduling.
+  Normal   TriggeredScaleUp  47s   cluster-autoscaler                     Pod triggered scale-up: [{https://www.googleapis.com/compute/v1/projects/<redacted>/zones/us-central1-f/instanceGroups/nap-1dwu41tk-temporary-mig-x26ap790-async-1 0->1 (max: 1000)}]

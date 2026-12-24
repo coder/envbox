@@ -1,0 +1,17 @@
+# kata-deploy 4.4.0 for CORE-872: only the VMMs we compare.
+# qemu: what dogfood's coder-kata runs. clh: Cloud Hypervisor.
+# dragonball: the VMM built into Kata's Rust runtime.
+# Firecracker (fc) is left out: it needs a devmapper thin pool on each node.
+shims:
+  disableAll: true
+  qemu:
+    enabled: true
+  clh:
+    enabled: true
+  dragonball:
+    enabled: true
+defaultShim:
+  amd64: qemu
+runtimeClasses:
+  enabled: true
+  createDefault: false

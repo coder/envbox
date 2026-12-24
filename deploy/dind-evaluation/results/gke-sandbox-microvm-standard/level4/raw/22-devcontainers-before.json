@@ -1,0 +1,33 @@
+[
+  {
+    "id": "868ad396-57d2-4924-83ba-b44b54b84352",
+    "name": "demo",
+    "workspace_folder": "/home/coder/demo",
+    "config_path": "/home/coder/demo/.devcontainer/devcontainer.json",
+    "subagent_id": null,
+    "status": "running",
+    "dirty": false,
+    "container": {
+      "created_at": "2026-12-14T18:00:13.968600221Z",
+      "id": "0097437136eff7f32ef0437322476e6e814a367c051dd9f0d15d211f91e1051e",
+      "name": "mystifying_rosalind",
+      "image": "alpine:3.20",
+      "labels": {
+        "devcontainer.config_file": "/home/coder/demo/.devcontainer/devcontainer.json",
+        "devcontainer.local_folder": "/home/coder/demo",
+        "devcontainer.metadata": "[{\"overrideCommand\":true}]"
+      },
+      "running": true,
+      "ports": [],
+      "status": "running",
+      "volumes": {
+        "/home/coder/demo": "/workspaces/demo"
+      }
+    },
+    "agent": {
+      "id": "8a167e2e-9be3-44cd-adf5-373b7050c231",
+      "name": "demo",
+      "directory": "/workspaces/demo"
+    }
+  }
+]

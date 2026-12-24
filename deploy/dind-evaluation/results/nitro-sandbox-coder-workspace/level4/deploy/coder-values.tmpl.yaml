@@ -1,0 +1,43 @@
+# Helm values for a throwaway Coder v2.39.6 (CORE-872 Level 4) on EKS Auto
+# Mode. coderd is reached over HTTP through an internet-facing NLB from EKS
+# Auto Mode's built-in controller, limited by source IP to this workspace's
+# egress IP and the cluster's NAT gateway EIPs (workspace agents reach the
+# access URL through the NAT gateway). up.sh renders SOURCE_RANGES and
+# ACCESS_URL; the chart has no loadBalancerSourceRanges field, so the ranges
+# go in the annotation (applied from the first reconcile) and up.sh also
+# patches spec.loadBalancerSourceRanges.
+coder:
+  image:
+    tag: "v2.39.6"
+  replicaCount: 1
+  podAnnotations:
+    karpenter.sh/do-not-disrupt: "true"
+  service:
+    type: LoadBalancer
+    loadBalancerClass: eks.amazonaws.com/nlb
+    externalTrafficPolicy: Cluster
+    annotations:
+      service.beta.kubernetes.io/aws-load-balancer-scheme: internet-facing
+      service.beta.kubernetes.io/aws-load-balancer-nlb-target-type: ip
+      service.beta.kubernetes.io/load-balancer-source-ranges: "SOURCE_RANGES"
+      service.beta.kubernetes.io/aws-load-balancer-additional-resource-tags: "project=proj-dind-evaluation,ticket=CORE-872"
+  serviceAccount:
+    name: coder
+    workspacePerms: false
+    enableDeployments: false
+  resources:
+    requests:
+      cpu: "1"
+      memory: 2Gi
+  env:
+    - name: CODER_ACCESS_URL
+      value: "ACCESS_URL"
+    - name: CODER_PROVISIONER_DAEMONS
+      value: "10"
+    - name: CODER_TELEMETRY_ENABLE
+      value: "false"
+    - name: CODER_PG_CONNECTION_URL
+      valueFrom:
+        secretKeyRef:
+          name: coder-db-url
+          key: url

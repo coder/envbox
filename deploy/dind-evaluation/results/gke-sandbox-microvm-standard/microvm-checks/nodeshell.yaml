@@ -1,0 +1,18 @@
+# Privileged host shell on the microvm node (diagnosis only).
+apiVersion: v1
+kind: Pod
+metadata:
+  name: mv-nodeshell
+  namespace: default
+spec:
+  nodeSelector: {workload: microvm}
+  tolerations: [{key: sandbox.gke.io/runtime, operator: Exists, effect: NoSchedule}]
+  hostPID: true
+  hostNetwork: true
+  automountServiceAccountToken: false
+  terminationGracePeriodSeconds: 0
+  containers:
+    - name: sh
+      image: public.ecr.aws/docker/library/alpine:3.20
+      command: ["sleep", "infinity"]
+      securityContext: {privileged: true}

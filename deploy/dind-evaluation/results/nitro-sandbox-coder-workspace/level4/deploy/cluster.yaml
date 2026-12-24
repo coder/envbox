@@ -1,0 +1,17 @@
+# CORE-872 Level 4 on Nitro Sandboxes: EKS 1.36 Auto Mode, the same shape as
+# the earlier Nitro runs (`eksctl create cluster --enable-auto-mode`),
+# written as a config file so the tags are set. Auto Mode brings the
+# general-purpose and system node pools, the EBS CSI driver
+# (ebs.csi.eks.amazonaws.com), the built-in NLB controller
+# (eks.amazonaws.com/nlb) and the isolated-sandbox RuntimeClass.
+apiVersion: eksctl.io/v1alpha5
+kind: ClusterConfig
+metadata:
+  name: core-872-l4-nitro
+  region: us-east-2
+  version: "1.36"
+  tags:
+    project: proj-dind-evaluation
+    ticket: CORE-872
+autoModeConfig:
+  enabled: true

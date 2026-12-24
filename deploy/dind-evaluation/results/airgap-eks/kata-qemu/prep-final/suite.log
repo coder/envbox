@@ -1,0 +1,36 @@
+pod/dind-suite-kata-qemu condition met
+pod_ready_seconds=20
+docker 29.9.2
+kind v0.33.0 go1.26.7 linux/amd64
+0.87.0
+v24.24.0
+guest kernel: 6.18.62
+Results: /work/results/kata-prep-final
+Engine:  docker
+Level 1: docker commands
+  pass    0.12s  engine-reachable
+  pass    0.53s  pull-image
+  pass    0.39s  run-container
+  fail   10.37s  outbound-network
+  pass    1.27s  run-detached
+  pass    0.10s  exec-into-container
+  pass    0.06s  published-port
+  pass    0.63s  named-volume-persists
+  pass    0.33s  memory-limit-enforced
+  pass    0.36s  cpu-limit-enforced
+  pass    0.40s  network-namespace-isolated
+Level 2: image builds
+  pass    1.16s  build-image
+  pass    0.96s  multi-stage-build
+  pass    0.35s  run-built-image
+  pass    0.16s  buildx-available
+Level 3: Compose and nested tools
+  pass    0.96s  compose-service-networking
+  pass    1.93s  devcontainer-up-image
+  pass   10.89s  devcontainer-feature-build
+  pass    2.69s  devcontainer-compose
+  pass   44.63s  kind-create-cluster-kmsg-workaround
+19/20 checks passed
+  FAILED level 1 outbound-network: wget: download timed out
+command terminated with exit code 1
+exit 0

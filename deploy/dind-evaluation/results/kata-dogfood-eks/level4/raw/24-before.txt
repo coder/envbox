@@ -1,0 +1,15 @@
+the server is running a development version of Coder (v2.40.1-devel+cf1aa7c287)
+docker.io/library/busybox:1.36.1
+image_id=sha256:b116e155074440ffd9e449559433feb4cd2341eb3554b1da1c638c976e56451d
+docker_root=/var/lib/docker
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          6         1         12.65GB   12.65GB (100%)
+Containers      1         1         56.11MB   0B (0%)
+Local Volumes   3         2         3.279GB   20B (0%)
+Build Cache     103       0         100.8MB   100.8MB
+vsc-coder-16501171b99410a3c45670c2393882c63fca0ca319d89a5c3f48672fec889697-features-uid:latest 747517fb82a8
+vsc-coder-16501171b99410a3c45670c2393882c63fca0ca319d89a5c3f48672fec889697-features:latest 331e7d9e2b9d
+kindest/node:<none> 24f646398ba8
+alpine:3.20 bf8527eb54c3
+nginx:1.27-alpine 6769dc3a703c
+busybox:1.36.1 b116e1550744

@@ -1,0 +1,45 @@
+## identity
+uid=1000 gid=1000 user=coder
+passwordless sudo: yes
+root capabilities via sudo: CapEff:	00000000a80425fb
+## process status
+CapInh:	0000000000000000
+CapPrm:	0000000000000000
+CapEff:	0000000000000000
+CapBnd:	00000000a80425fb
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+Seccomp:	0
+Seccomp_filters:	0
+## user namespace (identity map means none)
+         0          0 4294967295
+## kernel and virtualization
+Linux 6.18.56-125.164.amzn2023.x86_64 x86_64
+docker
+## cgroups
+cgroupfs type: cgroup2fs
+/sys/fs/cgroup read-only
+## devices
+/dev/kvm absent
+/dev/fuse absent
+/dev/net/tun absent
+/dev/kmsg absent
+## engine
+Client:        Podman Engine
+Version:       5.7.0
+API Version:   5.7.0
+Go Version:    go1.25.0
+Built:         Mon Feb 23 15:35:32 2026
+Build Origin:  Ubuntu
+OS/Arch:       linux/amd64
+  cgroupControllers:
+  cgroupManager: cgroupfs
+  cgroupVersion: v2
+  ociRuntime:
+      +SYSTEMD +SELINUX +APPARMOR +CAP +SECCOMP +EBPF +CRIU +WASM:wasmedge +YAJL
+  rootlessNetworkCmd: pasta
+  security:
+    rootless: true
+    seccompEnabled: true
+    seccompProfilePath: /usr/share/containers/seccomp.json
+      libseccomp: 2.6.0

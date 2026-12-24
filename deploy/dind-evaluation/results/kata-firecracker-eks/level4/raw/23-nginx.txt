@@ -1,0 +1,11 @@
+==> ⧗ Running workspace agent startup scripts (non-blocking)
+=== ✘ Running workspace agent startup scripts (non-blocking) [3830ms]
+Warning: A startup script exited with an error and your workspace may be incomplete.
+For more information and troubleshooting, see https://coder.com/docs/@v2.39.6/admin/templates/troubleshooting#startup-script-exited-with-an-error and https://coder.com/docs/admin/templates/troubleshooting
+6ae2ec73974dcb6678f1bd6d1459c9744354cdd2c6e3188f33b78e60a8c62e94
+in-workspace ok
+==> ⧗ Running workspace agent startup scripts (non-blocking)
+=== ✘ Running workspace agent startup scripts (non-blocking) [3830ms]
+Warning: A startup script exited with an error and your workspace may be incomplete.
+For more information and troubleshooting, see https://coder.com/docs/@v2.39.6/admin/templates/troubleshooting#startup-script-exited-with-an-error and https://coder.com/docs/admin/templates/troubleshooting
+core872-l4-nginx

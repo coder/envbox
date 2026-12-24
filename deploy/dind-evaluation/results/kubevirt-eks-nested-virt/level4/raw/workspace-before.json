@@ -1,0 +1,46 @@
+{
+  "template_version_name": "lively_tran77",
+  "status": "running",
+  "resources": [
+    {
+      "type": "kubernetes_secret_v1",
+      "name": "agent",
+      "agents": [
+        {
+          "name": "demo",
+          "status": "connected",
+          "lifecycle_state": "ready",
+          "version": "v2.39.6+598972d",
+          "parent_id": "efa53946-c796-42ec-a368-53424ebc4715"
+        },
+        {
+          "name": "main",
+          "status": "connected",
+          "lifecycle_state": "ready",
+          "version": "v2.39.6+598972d",
+          "parent_id": null
+        }
+      ]
+    },
+    {
+      "type": "kubernetes_secret_v1",
+      "name": "cloudinit",
+      "agents": []
+    },
+    {
+      "type": "coder_devcontainer",
+      "name": "demo",
+      "agents": []
+    },
+    {
+      "type": "kubernetes_manifest",
+      "name": "root",
+      "agents": []
+    },
+    {
+      "type": "kubernetes_manifest",
+      "name": "vm",
+      "agents": []
+    }
+  ]
+}

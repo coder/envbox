@@ -1,0 +1,39 @@
+logged-in
+docker 29.1.3
+Docker Compose version 2.40.3+ds1-0ubuntu1~24.04.1
+github.com/docker/buildx 0.30.1 0.30.1-0ubuntu1~24.04.1
+kind v0.33.0 go1.26.7 linux/amd64
+0.87.0
+v22.23.4
+guest kernel: 6.8.0-147-generic
+kvm
+started
+Results: results/kubevirt-prep-final
+Engine:  docker
+Level 1: docker commands
+  pass    0.04s  engine-reachable
+  pass    0.55s  pull-image
+  pass    0.41s  run-container
+  fail   10.37s  outbound-network
+  pass    1.86s  run-detached
+  pass    0.04s  exec-into-container
+  pass    0.02s  published-port
+  pass    0.77s  named-volume-persists
+  pass    0.34s  memory-limit-enforced
+  pass    0.37s  cpu-limit-enforced
+  pass    0.36s  network-namespace-isolated
+Level 2: image builds
+  pass    0.82s  build-image
+  pass    0.77s  multi-stage-build
+  pass    0.36s  run-built-image
+  pass    0.04s  buildx-available
+Level 3: Compose and nested tools
+  pass    0.87s  compose-service-networking
+  pass    0.89s  devcontainer-up-image
+  pass   16.89s  devcontainer-feature-build
+  pass    1.26s  devcontainer-compose
+  pass   43.93s  kind-create-cluster
+19/20 checks passed
+  FAILED level 1 outbound-network: wget: download timed out
+exit 1
+exit 0

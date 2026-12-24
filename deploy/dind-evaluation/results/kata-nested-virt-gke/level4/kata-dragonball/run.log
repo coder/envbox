@@ -1,0 +1,188 @@
+2026-12-14T17:50:29Z create l4-kata-dragonball (kata runtime=kata-dragonball)
+No preset applied.
+Planning workspace...
+=== ✔ Queued [0ms]
+==> ⧗ Running
+==> ⧗ Running
+=== ✔ Running [76ms]
+==> ⧗ Setting up
+=== ✔ Setting up [246ms]
+==> ⧗ Initializing Terraform Directory
+=== ✔ Initializing Terraform Directory [4284ms]
+==> ⧗ Detecting persistent resources
+=== ✔ Detecting persistent resources [5257ms]
+==> ⧗ Cleaning Up
+=== ✔ Cleaning Up [25ms]
+┌────────────────────────────────────────────────────────────────────────────────┐
+│ Workspace Preview                                                              │
+├────────────────────────────────────────────────────────────────────────────────┤
+│ RESOURCE                                      ACCESS                           │
+├────────────────────────────────────────────────────────────────────────────────┤
+│ coder_devcontainer.demo                                                        │
+├────────────────────────────────────────────────────────────────────────────────┤
+│ kubernetes_deployment_v1.workspace                                             │
+│ └─ main (linux, amd64)                        coder ssh l4-kata-dragonball     │
+├────────────────────────────────────────────────────────────────────────────────┤
+│ kubernetes_persistent_volume_claim_v1.docker                                   │
+├────────────────────────────────────────────────────────────────────────────────┤
+│ kubernetes_persistent_volume_claim_v1.home                                     │
+└────────────────────────────────────────────────────────────────────────────────┘
+=== ✔ Queued [0ms]
+==> ⧗ Running
+==> ⧗ Running
+=== ✔ Running [39ms]
+==> ⧗ Setting up
+=== ✔ Setting up [198ms]
+==> ⧗ Initializing Terraform Directory
+2026-12-14 17:50:40.047Z Initializing the backend...
+2026-12-14 17:50:40.052Z Initializing provider plugins...
+2026-12-14 17:50:40.052Z coder/coder: Reusing version 2.20.0 from the dependency lock file
+2026-12-14 17:50:40.176Z hashicorp/kubernetes: Reusing version 3.5.0 from the dependency lock file
+2026-12-14 17:50:40.461Z Installing provider version: coder/coder v2.20.0...
+2026-12-14 17:50:41.340Z Installed provider version: coder/coder v2.20.0 (signed by a HashiCorp partnerkey_id: 93C75807601AA0EC)
+2026-12-14 17:50:41.519Z Installing provider version: hashicorp/kubernetes v3.5.0...
+2026-12-14 17:50:44.131Z Installed provider version: hashicorp/kubernetes v3.5.0 (signed by HashiCorp)
+2026-12-14 17:50:44.131Z Partner and community providers are signed by their developers.
+If you'd like to know more about provider signing, you can read about it here:
+https://developer.hashicorp.com/terraform/cli/plugins/signing
+2026-12-14 17:50:44.132Z Terraform has been successfully initialized!
+2026-12-14 17:50:44.132Z You may now begin working with Terraform. Try running "terraform plan" to see
+any changes that are required for your infrastructure. All Terraform commands
+should now work.
+
+If you ever set or change modules or backend configuration for Terraform,
+rerun this command to reinitialize your working directory. If you forget, other
+commands will detect it and remind you to do so if necessary.
+=== ✔ Initializing Terraform Directory [4227ms]
+==> ⧗ Planning Infrastructure
+2026-12-14 17:50:45.920Z data.coder_workspace.me: Refreshing...
+2026-12-14 17:50:45.923Z data.coder_workspace_owner.me: Refreshing...
+2026-12-14 17:50:45.923Z data.coder_parameter.devcontainer_demo: Refreshing...
+2026-12-14 17:50:45.923Z data.coder_parameter.runtime: Refreshing...
+2026-12-14 17:50:45.923Z data.coder_workspace.me: Refresh complete after 0s [id=466a8d59-bccd-46d3-a7da-d8498ea5d387]
+2026-12-14 17:50:45.931Z data.coder_workspace_owner.me: Refresh complete after 0s [id=582e30bc-328b-43a6-9aad-8d30df2c12f9]
+2026-12-14 17:50:45.931Z data.coder_parameter.devcontainer_demo: Refresh complete after 0s [id=4b5f9fa8-ae01-4940-9c68-6f3c77a2979b]
+2026-12-14 17:50:45.931Z data.coder_parameter.runtime: Refresh complete after 0s [id=606eee59-3c47-4d51-8a6a-d2f862b090b0]
+2026-12-14 17:50:46.082Z kubernetes_persistent_volume_claim_v1.home: Plan to create
+2026-12-14 17:50:46.083Z kubernetes_persistent_volume_claim_v1.docker[0]: Plan to create
+2026-12-14 17:50:46.084Z coder_agent.main: Plan to create
+2026-12-14 17:50:46.084Z coder_devcontainer.demo[0]: Plan to create
+2026-12-14 17:50:46.084Z kubernetes_deployment_v1.workspace[0]: Plan to create
+2026-12-14 17:50:46.086Z Plan: 5 to add, 0 to change, 0 to destroy.
+=== ✔ Planning Infrastructure [3049ms]
+==> ⧗ Starting workspace
+2026-12-14 17:50:47.433Z Terraform 1.17.2
+2026-12-14 17:50:48.481Z kubernetes_persistent_volume_claim_v1.home: Plan to create
+2026-12-14 17:50:48.481Z kubernetes_persistent_volume_claim_v1.docker[0]: Plan to create
+2026-12-14 17:50:48.481Z coder_agent.main: Plan to create
+2026-12-14 17:50:48.482Z coder_devcontainer.demo[0]: Plan to create
+2026-12-14 17:50:48.482Z kubernetes_deployment_v1.workspace[0]: Plan to create
+2026-12-14 17:50:48.770Z coder_agent.main: Creating...
+2026-12-14 17:50:48.781Z coder_agent.main: Creation complete after 0s [id=ed33ff6e-64f2-4f68-9d27-6f43a101541a]
+2026-12-14 17:50:48.792Z kubernetes_persistent_volume_claim_v1.home: Creating...
+2026-12-14 17:50:48.794Z kubernetes_persistent_volume_claim_v1.docker[0]: Creating...
+2026-12-14 17:50:48.795Z coder_devcontainer.demo[0]: Creating...
+2026-12-14 17:50:48.798Z coder_devcontainer.demo[0]: Creation complete after 0s [id=a7a820a2-2b4e-4d8b-909a-699e76803b2e]
+2026-12-14 17:50:49.212Z kubernetes_persistent_volume_claim_v1.home: Creation complete after 0s [id=coder-workspaces/coder-admin-l4-kata-dragonball-home]
+2026-12-14 17:50:49.316Z kubernetes_persistent_volume_claim_v1.docker[0]: Creation complete after 0s [id=coder-workspaces/coder-admin-l4-kata-dragonball-docker]
+2026-12-14 17:50:49.465Z kubernetes_deployment_v1.workspace[0]: Creating...
+2026-12-14 17:50:49.856Z kubernetes_deployment_v1.workspace[0]: Creation complete after 1s [id=coder-workspaces/coder-admin-l4-kata-dragonball]
+2026-12-14 17:50:49.918Z Apply complete! Resources: 5 added, 0 changed, 0 destroyed.
+2026-12-14 17:50:49.918Z Outputs: 0
+=== ✔ Starting workspace [5116ms]
+==> ⧗ Cleaning Up
+=== ✔ Cleaning Up [21ms]
+
+The l4-kata-dragonball workspace has been created at Dec 14 17:50:52!
+2026-12-14T17:51:51Z agent connected ready
+17:51:51Z workspace l4-kata-dragonball, outdir /home/coder/docs/tickets/CORE-872/gke/out-l4/std/kata-dragonball, coder http://<coder-host> (CLI /home/coder/.local/coder-2.39.6/coder)
+17:51:52Z start state: running ready
+17:51:52Z main agent target: l4-kata-dragonball.main
+17:51:57Z check ping coder-ping: pass (4.8s) ❗ You are connected via a DERP relay, not directly (p2p)
+17:51:58Z check prep tools: pass (1.6s) kind: /home/coder/.local/bin/kind kind v0.33.0 go1.26.7 linux/amd64;devcontainer: /home/coder/.local/node/bin/devcontainer 0.87.0;docker: 29.9.2;
+17:53:24Z check 21 coder-ssh-suite: pass (85.5s) 20/20 suite checks passed (want 20); suite exit 0; user coder; ping relayed
+17:53:26Z check 22 devcontainer-subagent: pass (1.6s) sub-agent demo connected; coder ssh l4-kata-dragonball.demo rc 0
+17:53:30Z check 23 coder-port-forward: pass (4.2s) curl via coder port-forward --tcp 56871:8080 returned the nginx page
+17:54:15Z check 24 restart-persistence: pass (45.0s) docker after start true, image kept true, volume file kept true; start 7.7s (CLI), agent ready 31.9s after start, state running ready
+
+ping	pass	4.8s	❗ You are connected via a DERP relay, not directly (p2p)
+prep	pass	1.6s	kind: /home/coder/.local/bin/kind kind v0.33.0 go1.26.7 linux/amd64;devcontainer: /home/coder/.local/node/bin/devcontainer 0.87.0;docker: 29.9.2;
+21	pass	85.5s	20/20 suite checks passed (want 20); suite exit 0; user coder; ping relayed
+22	pass	1.6s	sub-agent demo connected; coder ssh l4-kata-dragonball.demo rc 0
+23	pass	4.2s	curl via coder port-forward --tcp 56871:8080 returned the nginx page
+24	pass	45.0s	docker after start true, image kept true, volume file kept true; start 7.7s (CLI), agent ready 31.9s after start, state running ready
+2026-12-14T17:54:17Z driver exit 0
+admin/l4-kata-dragonball was last used 0 days ago
+=== ✔ Queued [0ms]
+==> ⧗ Running
+==> ⧗ Running
+=== ✔ Running [39ms]
+==> ⧗ Setting up
+=== ✔ Setting up [159ms]
+==> ⧗ Initializing Terraform Directory
+2026-12-14 17:54:18.301Z Initializing the backend...
+2026-12-14 17:54:18.306Z Initializing provider plugins...
+2026-12-14 17:54:18.306Z coder/coder: Reusing version 2.20.0 from the dependency lock file
+2026-12-14 17:54:18.461Z hashicorp/kubernetes: Reusing version 3.5.0 from the dependency lock file
+2026-12-14 17:54:18.608Z coder/coder v2.20.0: Using from the shared cache directory
+2026-12-14 17:54:18.995Z hashicorp/kubernetes v3.5.0: Using from the shared cache directory
+2026-12-14 17:54:19.485Z Terraform has been successfully initialized!
+2026-12-14 17:54:19.486Z You may now begin working with Terraform. Try running "terraform plan" to see
+any changes that are required for your infrastructure. All Terraform commands
+should now work.
+
+If you ever set or change modules or backend configuration for Terraform,
+rerun this command to reinitialize your working directory. If you forget, other
+commands will detect it and remind you to do so if necessary.
+=== ✔ Initializing Terraform Directory [1303ms]
+==> ⧗ Planning Infrastructure
+2026-12-14 17:54:20.687Z data.coder_workspace.me: Refreshing...
+2026-12-14 17:54:20.687Z data.coder_workspace_owner.me: Refreshing...
+2026-12-14 17:54:20.688Z data.coder_parameter.devcontainer_demo: Refreshing...
+2026-12-14 17:54:20.688Z data.coder_parameter.runtime: Refreshing...
+2026-12-14 17:54:20.689Z data.coder_workspace_owner.me: Refresh complete after 0s [id=582e30bc-328b-43a6-9aad-8d30df2c12f9]
+2026-12-14 17:54:20.692Z data.coder_workspace.me: Refresh complete after 0s [id=466a8d59-bccd-46d3-a7da-d8498ea5d387]
+2026-12-14 17:54:20.693Z data.coder_parameter.devcontainer_demo: Refresh complete after 0s [id=9c8190e4-7dba-4457-bc7d-b728ce0d3dcd]
+2026-12-14 17:54:20.696Z data.coder_parameter.runtime: Refresh complete after 0s [id=08595c81-aeab-4b65-8684-4c3667ea8898]
+2026-12-14 17:54:20.704Z coder_agent.main: Refreshing state... [id=ed33ff6e-64f2-4f68-9d27-6f43a101541a]
+2026-12-14 17:54:20.711Z coder_agent.main: Refresh complete [id=ed33ff6e-64f2-4f68-9d27-6f43a101541a]
+2026-12-14 17:54:20.717Z kubernetes_persistent_volume_claim_v1.home: Refreshing state... [id=coder-workspaces/coder-admin-l4-kata-dragonball-home]
+2026-12-14 17:54:20.719Z kubernetes_persistent_volume_claim_v1.docker[0]: Refreshing state... [id=coder-workspaces/coder-admin-l4-kata-dragonball-docker]
+2026-12-14 17:54:20.729Z coder_devcontainer.demo[0]: Refreshing state... [id=c4af5867-026a-4227-b484-45b5a47835f8]
+2026-12-14 17:54:20.732Z coder_devcontainer.demo[0]: Refresh complete [id=c4af5867-026a-4227-b484-45b5a47835f8]
+2026-12-14 17:54:20.762Z kubernetes_persistent_volume_claim_v1.home: Refresh complete [id=coder-workspaces/coder-admin-l4-kata-dragonball-home]
+2026-12-14 17:54:20.767Z kubernetes_persistent_volume_claim_v1.docker[0]: Refresh complete [id=coder-workspaces/coder-admin-l4-kata-dragonball-docker]
+2026-12-14 17:54:20.804Z kubernetes_deployment_v1.workspace[0]: Refreshing state... [id=coder-workspaces/coder-admin-l4-kata-dragonball]
+2026-12-14 17:54:20.870Z kubernetes_deployment_v1.workspace[0]: Refresh complete [id=coder-workspaces/coder-admin-l4-kata-dragonball]
+2026-12-14 17:54:21.110Z coder_devcontainer.demo[0]: Plan to delete
+2026-12-14 17:54:21.110Z kubernetes_deployment_v1.workspace[0]: Plan to delete
+2026-12-14 17:54:21.110Z kubernetes_persistent_volume_claim_v1.docker[0]: Plan to delete
+2026-12-14 17:54:21.110Z coder_agent.main: Plan to delete
+2026-12-14 17:54:21.111Z kubernetes_persistent_volume_claim_v1.home: Plan to delete
+2026-12-14 17:54:21.111Z Plan: 0 to add, 0 to change, 5 to destroy.
+=== ✔ Planning Infrastructure [2336ms]
+==> ⧗ Destroying workspace
+2026-12-14 17:54:22.069Z Terraform 1.17.2
+2026-12-14 17:54:22.868Z coder_devcontainer.demo[0]: Plan to delete
+2026-12-14 17:54:22.868Z kubernetes_deployment_v1.workspace[0]: Plan to delete
+2026-12-14 17:54:22.868Z kubernetes_persistent_volume_claim_v1.docker[0]: Plan to delete
+2026-12-14 17:54:22.868Z coder_agent.main: Plan to delete
+2026-12-14 17:54:22.868Z kubernetes_persistent_volume_claim_v1.home: Plan to delete
+2026-12-14 17:54:23.076Z coder_devcontainer.demo[0]: Destroying... [id=c4af5867-026a-4227-b484-45b5a47835f8]
+2026-12-14 17:54:23.077Z coder_devcontainer.demo[0]: Destruction complete after 0s
+2026-12-14 17:54:23.112Z kubernetes_deployment_v1.workspace[0]: Destroying... [id=coder-workspaces/coder-admin-l4-kata-dragonball]
+2026-12-14 17:54:23.418Z kubernetes_deployment_v1.workspace[0]: Destruction complete after 0s
+2026-12-14 17:54:23.451Z kubernetes_persistent_volume_claim_v1.docker[0]: Destroying... [id=coder-workspaces/coder-admin-l4-kata-dragonball-docker]
+2026-12-14 17:54:23.451Z kubernetes_persistent_volume_claim_v1.home: Destroying... [id=coder-workspaces/coder-admin-l4-kata-dragonball-home]
+2026-12-14 17:54:23.451Z coder_agent.main: Destroying... [id=ed33ff6e-64f2-4f68-9d27-6f43a101541a]
+2026-12-14 17:54:23.454Z coder_agent.main: Destruction complete after 0s
+2026-12-14 17:54:27.132Z kubernetes_persistent_volume_claim_v1.docker[0]: Destruction complete after 4s
+2026-12-14 17:54:27.155Z kubernetes_persistent_volume_claim_v1.home: Destruction complete after 4s
+2026-12-14 17:54:27.175Z Apply complete! Resources: 0 added, 0 changed, 5 destroyed.
+2026-12-14 17:54:27.175Z Outputs: 0
+=== ✔ Destroying workspace [7259ms]
+==> ⧗ Cleaning Up
+=== ✔ Cleaning Up [18ms]
+
+admin/l4-kata-dragonball has been deleted at Dec 14 17:54:29!
+2026-12-14T17:54:29Z done l4-kata-dragonball

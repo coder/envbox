@@ -1,0 +1,72 @@
+# Air-gap check: a plain KubeVirt VirtualMachine (no Coder). The root disk is
+# imported by CDI from a presigned HTTPS URL for the private S3 bucket,
+# reached through the S3 gateway endpoint, and checked against the
+# publisher's sha256. cloud-init downloads the tools bundle the same way and
+# installs Docker from the bundled packages. IMAGE_URL, TOOLS_URL,
+# TOOLS_SHA256 and SSH_KEY are filled in at apply time.
+apiVersion: cdi.kubevirt.io/v1beta1
+kind: DataVolume
+metadata:
+  name: airgap-vm-root
+spec:
+  source:
+    http:
+      url: "IMAGE_URL"
+      checksum: "sha256:04e8f2461a16a44e78a370284471f29616cdd9baf1893df25807b71f985b6c94"
+  storage:
+    storageClassName: coder-gp3
+    volumeMode: Filesystem
+    accessModes: ["ReadWriteOnce"]
+    resources:
+      requests:
+        storage: 40Gi
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: airgap-vm-cloudinit
+stringData:
+  userdata: |
+    #cloud-config
+    ssh_pwauth: false
+    ssh_authorized_keys:
+      - SSH_KEY
+    runcmd:
+      - [sh, -c, 'curl -fsS -o /opt/vmtools.tgz "TOOLS_URL" && echo "TOOLS_SHA256  /opt/vmtools.tgz" | sha256sum -c && mkdir -p /opt/airgap && tar -xzf /opt/vmtools.tgz -C /opt/airgap && /opt/airgap/vm-setup.sh > /var/log/airgap-setup.log 2>&1; echo "setup exit $?" >> /var/log/airgap-setup.log']
+---
+apiVersion: kubevirt.io/v1
+kind: VirtualMachine
+metadata:
+  name: airgap-vm
+spec:
+  runStrategy: Always
+  template:
+    metadata:
+      labels:
+        app: airgap-vm
+    spec:
+      domain:
+        cpu:
+          cores: 4
+          model: host-model
+        resources:
+          requests:
+            memory: 8Gi
+        devices:
+          disks:
+            - name: root
+              disk: {bus: virtio}
+            - name: cloudinit
+              disk: {bus: virtio}
+          interfaces:
+            - name: default
+              masquerade: {}
+      networks:
+        - name: default
+          pod: {}
+      volumes:
+        - name: root
+          dataVolume: {name: airgap-vm-root}
+        - name: cloudinit
+          cloudInitNoCloud:
+            secretRef: {name: airgap-vm-cloudinit}

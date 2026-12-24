@@ -1,0 +1,27 @@
+Results: /work/results/plain
+Engine:  docker
+Level 1: docker commands
+  pass    0.03s  engine-reachable
+  pass    1.00s  pull-image
+  pass    0.45s  run-container
+  pass    0.46s  outbound-network
+  pass    2.07s  run-detached
+  pass    0.05s  exec-into-container
+  pass    0.02s  published-port
+  pass    0.87s  named-volume-persists
+  pass    0.42s  memory-limit-enforced
+  pass    0.40s  cpu-limit-enforced
+  pass    0.42s  network-namespace-isolated
+Level 2: image builds
+  pass    1.08s  build-image
+  pass    0.88s  multi-stage-build
+  pass    0.40s  run-built-image
+  pass    0.05s  buildx-available
+Level 3: Compose and nested tools
+  pass    0.95s  compose-service-networking
+  pass    1.27s  devcontainer-up-image
+  pass   14.59s  devcontainer-feature-build
+  pass    1.75s  devcontainer-compose
+  pass   40.60s  kind-create-cluster
+
+20/20 checks passed

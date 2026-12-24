@@ -1,0 +1,31 @@
+{
+  "id": "dc4919fe-72cf-4b61-9138-96b9ba448085",
+  "name": "demo",
+  "workspace_folder": "/home/coder/demo",
+  "config_path": "/home/coder/demo/.devcontainer/devcontainer.json",
+  "subagent_id": null,
+  "status": "running",
+  "dirty": false,
+  "container": {
+    "created_at": "2026-12-11T18:33:30.630960876Z",
+    "id": "42854e2a68762c0ebcdc2fc57007b1a20e840053c3ac76aa6c1c1f803983167e",
+    "name": "amazing_williamson",
+    "image": "alpine:3.20",
+    "labels": {
+      "devcontainer.config_file": "/home/coder/demo/.devcontainer/devcontainer.json",
+      "devcontainer.local_folder": "/home/coder/demo",
+      "devcontainer.metadata": "[{\"overrideCommand\":true}]"
+    },
+    "running": true,
+    "ports": [],
+    "status": "running",
+    "volumes": {
+      "/home/coder/demo": "/workspaces/demo"
+    }
+  },
+  "agent": {
+    "id": "e1f5be4c-0c03-4543-9094-7f89681e96e2",
+    "name": "demo",
+    "directory": "/workspaces/demo"
+  }
+}

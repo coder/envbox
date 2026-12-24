@@ -1,0 +1,93 @@
+Name:                adm-u1-userns-dockerd
+Namespace:           dind-eval
+Priority:            0
+Runtime Class Name:  microvm
+Service Account:     default
+Node:                <redacted>/<ip>
+Start Time:          Mon, 14 Dec 2026 16:16:37 +0000
+Labels:              app=adm-probe
+                     topology.kubernetes.io/region=us-central1
+                     topology.kubernetes.io/zone=us-central1-f
+Annotations:         autopilot.gke.io/resource-adjustment:
+                       {"input":{"containers":[{"limits":{"cpu":"2","memory":"8Gi"},"requests":{"cpu":"2","memory":"8Gi"},"name":"dind"}]},"output":{"containers"...
+                     autopilot.gke.io/warden-version: 37.30.0-gke.0
+Status:              Running
+SeccompProfile:      RuntimeDefault
+IP:                  <ip>
+IPs:
+  IP:  <ip>
+Containers:
+  dind:
+    Container ID:  containerd://d945c9abca25b89db7eeae99d535af03a9eb9b5590dfad661a4e694fd833b169
+    Image:         public.ecr.aws/docker/library/docker:29.9.2-dind
+    Image ID:      public.ecr.aws/docker/library/docker@sha256:9e79b879b177fbd72c34376a3dd3d91747da5db49e1f560f76aea59561471977
+    Port:          <none>
+    Host Port:     <none>
+    Command:
+      sh
+      -c
+      uname -r; cat /sys/class/dmi/id/product_name 2>&1; id; grep -E 'Cap|Seccomp|NoNewPrivs' /proc/self/status; cat /proc/self/attr/current 2>&1; # Runs dockerd as root inside a child user namespace (identity map 0..65535,
+      # written by root in the pod, which holds CAP_SETUID and CAP_SETGID), with its
+      # own mount and cgroup namespaces. No privileged, no added capabilities
+      # beyond Autopilot's default set. /var/lib/docker is a memory emptyDir (a
+      # tmpfs in the microVM guest; overlayfs can't use virtio-fs as upper).
+      # Networking: the pod's netns belongs to the initial user namespace, so
+      # dockerd can't create bridges or iptables rules: --bridge=none --iptables=false.
+      set -x
+      apk add --no-cache util-linux-misc >/dev/null
+      exec unshare --user --map-users=0:0:65536 --map-groups=0:0:65536 --mount --cgroup --propagation private --fork -- sh -c '
+        set -x
+        grep -E "^Cap(Eff|Bnd)" /proc/self/status
+        cat /proc/self/uid_map
+        mount -t tmpfs tmpfs /run && mkdir -p /run/dind && echo tmpfs-mount-ok
+        mount -t cgroup2 cgroup2 /sys/fs/cgroup 2>&1 && echo cgroup2-mount-ok
+        exec dockerd --host=unix:///var/run/docker.sock --bridge=none --iptables=false --ip6tables=false --storage-driver=overlay2
+      '
+    State:          Running
+      Started:      Mon, 14 Dec 2026 16:17:02 +0000
+    Ready:          True
+    Restart Count:  0
+    Limits:
+      cpu:     2
+      memory:  8Gi
+    Requests:
+      cpu:                2
+      ephemeral-storage:  1Gi
+      memory:             8Gi
+    Environment:          <none>
+    Mounts:
+      /var/lib/docker from docker (rw)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       True 
+  ContainersReady             True 
+  PodScheduled                True 
+Volumes:
+  docker:
+    Type:        EmptyDir (a temporary directory that shares a pod's lifetime)
+    Medium:      Memory
+    SizeLimit:   6Gi
+QoS Class:       Guaranteed
+Node-Selectors:  cloud.google.com/compute-class=microvm
+                 sandbox.gke.io/runtime=microvm
+Tolerations:     cloud.google.com/compute-class=microvm:NoSchedule
+                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                 node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+                 sandbox.gke.io/runtime=microvm:NoSchedule
+Events:
+  Type     Reason            Age                From                                   Message
+  ----     ------            ----               ----                                   -------
+  Warning  FailedScheduling  2m3s               gke.io/optimize-utilization-scheduler  0/3 nodes are available: 1 Insufficient cpu, 1 Insufficient memory, 2 node(s) didn't match Pod's node affinity/selector. preemption: 0/3 nodes are available: 3 Preemption is not helpful for scheduling.
+  Warning  FailedScheduling  61s                gke.io/optimize-utilization-scheduler  0/4 nodes are available: 1 Insufficient cpu, 1 Insufficient memory, 1 node(s) had untolerated taint(s), 2 node(s) didn't match Pod's node affinity/selector. preemption: 0/4 nodes are available: 4 Preemption is not helpful for scheduling.
+  Warning  FailedScheduling  59s                gke.io/optimize-utilization-scheduler  0/4 nodes are available: 1 Insufficient ephemeral-storage, 1 Too many pods, 2 Insufficient cpu, 2 Insufficient memory, 2 node(s) didn't match Pod's node affinity/selector. preemption: 0/4 nodes are available: 4 Preemption is not helpful for scheduling.
+  Normal   Scheduled         42s                gke.io/optimize-utilization-scheduler  Successfully assigned dind-eval/adm-u1-userns-dockerd to <redacted>
+  Normal   TriggeredScaleUp  2m                 cluster-autoscaler                     Pod triggered scale-up: [{https://www.googleapis.com/compute/v1/projects/<redacted>/zones/us-central1-f/instanceGroups/nap-lnnkk3eb-temporary-mig-t3zwpq2o-async-1 0->1 (max: 1000)}]
+  Warning  NetworkNotReady   38s (x3 over 42s)  kubelet                                network is not ready: container runtime network not ready: NetworkReady=false reason:NetworkPluginNotReady message:Network plugin returns error: cni plugin not initialized
+  Warning  NetworkNotReady   32s (x3 over 36s)  kubelet                                network is not ready: container runtime network not ready: NetworkReady=false reason:NetworkPluginNotReady message:Network plugin returns error: DaemonHealthzFailed; Cilium agent healthz check failed: Get "http://localhost/v1/healthz": dial unix /var/run/cilium/cilium.sock: connect: no such file or directory
+Is the agent running?
+  Normal  Pulling  22s  kubelet  spec.containers{dind}: Pulling image "public.ecr.aws/docker/library/docker:29.9.2-dind"
+  Normal  Pulled   17s  kubelet  spec.containers{dind}: Successfully pulled image "public.ecr.aws/docker/library/docker:29.9.2-dind" in 4.933s (4.933s including waiting). Image size: 122027562 bytes.
+  Normal  Created  17s  kubelet  spec.containers{dind}: Container created
+  Normal  Started  17s  kubelet  spec.containers{dind}: Container started

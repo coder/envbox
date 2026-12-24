@@ -1,0 +1,21 @@
+Filesystem      Size  Used Avail Use% Mounted on
+tmpfs           2.0G  210M  1.8G  11% /home/coder
+NAME   MAJ:MIN RM SIZE RO TYPE MOUNTPOINTS
+vda    254:0    0  97M  1 disk 
+├─vda1 254:1    0  93M  1 part 
+└─vda2 254:2    0   1M  1 part 
+vdb    254:16   0  10G  0 disk 
+vdc    254:32   0  10G  0 disk /
+vdd    254:48   0  10G  0 disk 
+vde    254:64   0  30G  0 disk 
+vdf    254:80   0   0B  0 disk 
+vdg    254:96   0   0B  0 disk 
+vdh    254:112  0   0B  0 disk 
+vdi    254:128  0   0B  1 disk 
+--- dind
+Filesystem                Size      Used Available Use% Mounted on
+tmpfs                     2.0G    209.6M      1.8G  10% /home/coder
+total 4
+drwxrwsr-x    3 root     1000            60 Dec 11 18:27 .
+drwxr-xr-x    4 root     root          4096 Dec 11 18:27 ..
+drwxrws---    2 root     1000            40 Dec 11 18:27 lost+found

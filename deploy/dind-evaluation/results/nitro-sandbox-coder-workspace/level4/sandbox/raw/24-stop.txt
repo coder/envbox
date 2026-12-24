@@ -1,0 +1,69 @@
+=== ✔ Queued [0ms]
+==> ⧗ Running
+==> ⧗ Running
+=== ✔ Running [64ms]
+==> ⧗ Setting up
+=== ✔ Setting up [86ms]
+==> ⧗ Initializing Terraform Directory
+2026-12-11 17:13:58.692Z Initializing the backend...
+2026-12-11 17:13:58.694Z Initializing provider plugins...
+2026-12-11 17:13:58.694Z coder/coder: Reusing version 2.20.0 from the dependency lock file
+2026-12-11 17:13:58.727Z hashicorp/kubernetes: Reusing version 3.5.0 from the dependency lock file
+2026-12-11 17:13:58.842Z Installing provider version: coder/coder v2.20.0...
+2026-12-11 17:13:59.192Z Installed provider version: coder/coder v2.20.0 (signed by a HashiCorp partnerkey_id: 93C75807601AA0EC)
+2026-12-11 17:13:59.259Z Installing provider version: hashicorp/kubernetes v3.5.0...
+2026-12-11 17:14:00.106Z Installed provider version: hashicorp/kubernetes v3.5.0 (signed by HashiCorp)
+2026-12-11 17:14:00.106Z Partner and community providers are signed by their developers.
+If you'd like to know more about provider signing, you can read about it here:
+https://developer.hashicorp.com/terraform/cli/plugins/signing
+2026-12-11 17:14:00.106Z Terraform has been successfully initialized!
+2026-12-11 17:14:00.106Z You may now begin working with Terraform. Try running "terraform plan" to see
+any changes that are required for your infrastructure. All Terraform commands
+should now work.
+
+If you ever set or change modules or backend configuration for Terraform,
+rerun this command to reinitialize your working directory. If you forget, other
+commands will detect it and remind you to do so if necessary.
+=== ✔ Initializing Terraform Directory [1475ms]
+==> ⧗ Planning Infrastructure
+2026-12-11 17:14:00.667Z data.coder_workspace_owner.me: Refreshing...
+2026-12-11 17:14:00.668Z data.coder_parameter.devcontainer_demo: Refreshing...
+2026-12-11 17:14:00.668Z data.coder_parameter.runtime: Refreshing...
+2026-12-11 17:14:00.671Z data.coder_parameter.devcontainer_demo: Refresh complete after 0s [id=f61c89b2-423c-4c9a-af77-5f03e6650c94]
+2026-12-11 17:14:00.671Z data.coder_workspace.me: Refreshing...
+2026-12-11 17:14:00.672Z data.coder_workspace_owner.me: Refresh complete after 0s [id=84fd7b2f-6791-4191-ac5b-95931f19b44d]
+2026-12-11 17:14:00.673Z data.coder_workspace.me: Refresh complete after 0s [id=d82c1891-586a-480a-9bef-3a289552dc32]
+2026-12-11 17:14:00.674Z data.coder_parameter.runtime: Refresh complete after 0s [id=5a631c92-532f-464b-bb94-c13806ebb5d3]
+2026-12-11 17:14:00.679Z kubernetes_persistent_volume_claim_v1.home: Refreshing state... [id=coder-workspaces/coder-admin-l4-sandbox-home]
+2026-12-11 17:14:00.681Z coder_agent.main: Refreshing state... [id=e004fd10-9f85-44bf-bc4a-9a140686b337]
+2026-12-11 17:14:00.683Z kubernetes_persistent_volume_claim_v1.docker[0]: Refreshing state... [id=coder-workspaces/coder-admin-l4-sandbox-docker]
+2026-12-11 17:14:00.684Z coder_agent.main: Refresh complete [id=e004fd10-9f85-44bf-bc4a-9a140686b337]
+2026-12-11 17:14:00.691Z coder_devcontainer.demo[0]: Refreshing state... [id=dce54940-124a-4e10-a858-1550e9298f1b]
+2026-12-11 17:14:00.692Z coder_devcontainer.demo[0]: Refresh complete [id=dce54940-124a-4e10-a858-1550e9298f1b]
+2026-12-11 17:14:00.697Z kubernetes_persistent_volume_claim_v1.docker[0]: Refresh complete [id=coder-workspaces/coder-admin-l4-sandbox-docker]
+2026-12-11 17:14:00.708Z kubernetes_persistent_volume_claim_v1.home: Refresh complete [id=coder-workspaces/coder-admin-l4-sandbox-home]
+2026-12-11 17:14:00.740Z kubernetes_deployment_v1.workspace[0]: Refreshing state... [id=coder-workspaces/coder-admin-l4-sandbox]
+2026-12-11 17:14:00.766Z kubernetes_deployment_v1.workspace[0]: Refresh complete [id=coder-workspaces/coder-admin-l4-sandbox]
+2026-12-11 17:14:00.785Z kubernetes_persistent_volume_claim_v1.home: Drift detected (update)
+2026-12-11 17:14:00.786Z coder_agent.main: Drift detected (update)
+2026-12-11 17:14:00.786Z kubernetes_persistent_volume_claim_v1.docker[0]: Drift detected (update)
+2026-12-11 17:14:00.786Z kubernetes_deployment_v1.workspace[0]: Drift detected (update)
+2026-12-11 17:14:00.786Z coder_devcontainer.demo[0]: Plan to delete
+2026-12-11 17:14:00.786Z kubernetes_deployment_v1.workspace[0]: Plan to delete
+2026-12-11 17:14:00.786Z Plan: 0 to add, 0 to change, 2 to destroy.
+=== ✔ Planning Infrastructure [968ms]
+==> ⧗ Stopping workspace
+2026-12-11 17:14:01.186Z Terraform 1.17.2
+2026-12-11 17:14:01.464Z coder_devcontainer.demo[0]: Plan to delete
+2026-12-11 17:14:01.464Z kubernetes_deployment_v1.workspace[0]: Plan to delete
+2026-12-11 17:14:01.571Z coder_devcontainer.demo[0]: Destroying... [id=dce54940-124a-4e10-a858-1550e9298f1b]
+2026-12-11 17:14:01.574Z coder_devcontainer.demo[0]: Destruction complete after 0s
+2026-12-11 17:14:01.602Z kubernetes_deployment_v1.workspace[0]: Destroying... [id=coder-workspaces/coder-admin-l4-sandbox]
+2026-12-11 17:14:01.636Z kubernetes_deployment_v1.workspace[0]: Destruction complete after 0s
+2026-12-11 17:14:01.646Z Apply complete! Resources: 0 added, 0 changed, 2 destroyed.
+2026-12-11 17:14:01.647Z Outputs: 0
+=== ✔ Stopping workspace [1258ms]
+==> ⧗ Cleaning Up
+=== ✔ Cleaning Up [25ms]
+
+The l4-sandbox workspace has been stopped at Dec 11 17:14:02!

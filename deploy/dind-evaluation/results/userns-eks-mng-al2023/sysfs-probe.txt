@@ -1,0 +1,13 @@
+/sys sysfs /
+/sys/fs/cgroup cgroup /
+
+mount: permission denied (are you root?)
+sysfs-mount-failed
+3089 3084 0:295 / /sys ro,nosuid,nodev,noexec,relatime - sysfs sysfs ro,seclabel
+ro,nosuid,nodev,noexec: ok
+mount: permission denied (are you root?)
+rw,nosuid,nodev,noexec: failed
+
+Run 'docker run --help' for more information
+3008 3003 0:310 / /sys ro,nosuid,nodev,noexec,relatime - sysfs sysfs ro,seclabel
+2919 3005 0:307 /sys /proc/sys ro,nosuid,nodev,noexec,relatime - proc proc rw

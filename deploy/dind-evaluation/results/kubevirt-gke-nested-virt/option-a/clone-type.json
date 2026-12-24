@@ -1,0 +1,24 @@
+[
+  {
+    "name": "coder-6d035bf8-859b-42cc-92c5-5f1a682db94e-root",
+    "cloneType": "csi-clone",
+    "phase": "Succeeded",
+    "conditions": [
+      {
+        "type": "Bound",
+        "status": "True",
+        "lastTransitionTime": "2026-12-14T19:01:21Z"
+      },
+      {
+        "type": "Ready",
+        "status": "True",
+        "lastTransitionTime": "2026-12-14T19:01:21Z"
+      },
+      {
+        "type": "Running",
+        "status": "False",
+        "lastTransitionTime": "2026-12-14T19:01:21Z"
+      }
+    ]
+  }
+]

@@ -1,0 +1,9 @@
+17:11:58Z workspace l4-sandbox, outdir /home/coder/docs/tickets/CORE-872/level4/nitro/out/l4-sandbox, coder http://<coder-host> (CLI /home/coder/.local/coder-2.39.6/coder)
+17:12:22Z start state: running ready
+17:12:22Z main agent target: l4-sandbox.main
+17:12:27Z check ping coder-ping: pass (5.1s) ❗ You are connected via a DERP relay, not directly (p2p)
+17:12:29Z check prep tools: pass (1.7s) kind: /home/coder/.local/bin/kind kind v0.33.0 go1.26.7 linux/amd64;devcontainer: /home/coder/.local/node/bin/devcontainer 0.87.0;docker: 29.9.2;
+17:13:49Z check 21 coder-ssh-suite: pass (79.3s) 20/20 suite checks passed (want 20); suite exit 0; user coder; ping relayed
+17:13:50Z check 22 devcontainer-subagent: pass (1.3s) sub-agent demo connected; coder ssh l4-sandbox.demo rc 0
+17:13:56Z check 23 coder-port-forward: pass (5.4s) curl via coder port-forward --tcp 37413:8080 returned the nginx page
+17:14:32Z check 24 restart-persistence: pass (36.2s) docker after start true, image kept true, volume file kept true; start 5.1s (CLI), agent ready 25.6s after start, state running ready

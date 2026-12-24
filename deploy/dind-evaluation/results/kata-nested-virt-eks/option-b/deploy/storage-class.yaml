@@ -1,0 +1,12 @@
+# gp3 through the EBS CSI driver add-on (managed node group cluster, not
+# Auto Mode).
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: coder-gp3
+provisioner: ebs.csi.aws.com
+reclaimPolicy: Delete
+volumeBindingMode: WaitForFirstConsumer
+parameters:
+  type: gp3
+  encrypted: "true"

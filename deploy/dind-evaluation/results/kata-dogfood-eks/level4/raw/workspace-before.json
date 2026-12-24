@@ -1,0 +1,69 @@
+{
+  "template_version_name": "914c545",
+  "status": "running",
+  "resources": [
+    {
+      "type": "kubernetes_pod_v1",
+      "name": "workspace",
+      "agents": [
+        {
+          "name": "dev",
+          "status": "connected",
+          "lifecycle_state": "ready",
+          "version": "v2.40.1-devel+934a2af4a9",
+          "parent_id": null
+        }
+      ]
+    },
+    {
+      "type": "coder_env",
+      "name": "ai_gateway_session_token",
+      "agents": []
+    },
+    {
+      "type": "coder_env",
+      "name": "anthropic_base_url",
+      "agents": []
+    },
+    {
+      "type": "coder_env",
+      "name": "coder_session_token",
+      "agents": []
+    },
+    {
+      "type": "coder_env",
+      "name": "coder_url",
+      "agents": []
+    },
+    {
+      "type": "kubernetes_persistent_volume_claim_v1",
+      "name": "disk",
+      "agents": []
+    },
+    {
+      "type": "coder_env",
+      "name": "git_author_email",
+      "agents": []
+    },
+    {
+      "type": "coder_env",
+      "name": "git_author_name",
+      "agents": []
+    },
+    {
+      "type": "coder_env",
+      "name": "git_commmiter_email",
+      "agents": []
+    },
+    {
+      "type": "coder_env",
+      "name": "git_commmiter_name",
+      "agents": []
+    },
+    {
+      "type": "random_password",
+      "name": "mux_auth_token",
+      "agents": []
+    }
+  ]
+}

@@ -1,0 +1,33 @@
++ docker pull -q alpine:3.20
++ tail -1
+docker.io/library/alpine:3.20
++ tail -4
++ docker run --rm alpine:3.20 sh -c 'echo default-bridge-run-ok; ip route | head -2'
+docker: Error response from daemon: failed to create task for container: failed to start shim: start failed: io.containerd.runc.v2: failed to adjust OOM score for shim: set shim OOM score: open /proc/1062/oom_score_adj: no such file or directory: exit status 1
+
+Run 'docker run --help' for more information
++ tail -3
++ docker run --rm --memory 64m --cpus 0.5 alpine:3.20 sh -c 'cat /sys/fs/cgroup/memory.max /sys/fs/cgroup/cpu.max'
+docker: Error response from daemon: failed to create task for container: failed to start shim: start failed: io.containerd.runc.v2: failed to adjust OOM score for shim: set shim OOM score: open /proc/1077/oom_score_adj: no such file or directory: exit status 1
+
+Run 'docker run --help' for more information
++ docker+ tail run -2
+ --rm alpine:3.20 wget -qO- -T 10 https://mirror.gcr.io/v2/
+
+Run 'docker run --help' for more information
++ + taildocker -1 run
+ -d --name web -p 8080:80 nginx:1.27-alpine
+f18232174bc9: Pull complete
+command terminated with exit code 143
+
+Run 'docker run --help' for more information
++ docker+ tail run -2
+ --rm alpine:3.20 wget -qO- -T 10 https://mirror.gcr.io/v2/
+
+Run 'docker run --help' for more information
++ + taildocker -1 run
+ -d --name web -p 8080:80 nginx:1.27-alpine
+f18232174bc9: Pull complete
+command terminated with exit code 143
+
+[exited with code 0]

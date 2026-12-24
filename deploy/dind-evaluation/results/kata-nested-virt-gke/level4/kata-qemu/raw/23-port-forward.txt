@@ -1,0 +1,5 @@
+Forwarding 'tcp://[::1]:57663' locally to 'tcp://127.0.0.1:8080' in the workspace
+Forwarding 'tcp://127.0.0.1:57663' locally to 'tcp://127.0.0.1:8080' in the workspace
+Ready!
+
+Received signal, closing all listeners and active connections

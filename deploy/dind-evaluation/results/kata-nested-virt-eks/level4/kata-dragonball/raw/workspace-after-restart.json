@@ -1,0 +1,39 @@
+{
+  "template_version_name": "worrisome_elliott90",
+  "status": "running",
+  "resources": [
+    {
+      "type": "kubernetes_deployment_v1",
+      "name": "workspace",
+      "agents": [
+        {
+          "name": "demo",
+          "status": "connected",
+          "lifecycle_state": "ready",
+          "parent_id": "63c74fac-7cfd-4e81-8fa1-0d2d89f4e5d6"
+        },
+        {
+          "name": "main",
+          "status": "connected",
+          "lifecycle_state": "ready",
+          "parent_id": null
+        }
+      ]
+    },
+    {
+      "type": "coder_devcontainer",
+      "name": "demo",
+      "agents": []
+    },
+    {
+      "type": "kubernetes_persistent_volume_claim_v1",
+      "name": "docker",
+      "agents": []
+    },
+    {
+      "type": "kubernetes_persistent_volume_claim_v1",
+      "name": "home",
+      "agents": []
+    }
+  ]
+}

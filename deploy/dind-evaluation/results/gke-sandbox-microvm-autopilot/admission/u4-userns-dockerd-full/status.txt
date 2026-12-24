@@ -1,0 +1,2 @@
+NAME                         READY   STATUS    RESTARTS   AGE   IP       NODE     NOMINATED NODE   READINESS GATES
+adm-u4-userns-dockerd-full   0/1     Pending   0          47s   <none>   <none>   <none>           <none>

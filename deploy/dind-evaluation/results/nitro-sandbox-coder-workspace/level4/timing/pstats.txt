@@ -1,0 +1,4 @@
+timing.jsonl           sandbox  create   N=5 p50=19.0 p95=52.6 min=19 max=61 all=[19, 61, 19, 19, 19]
+timing.jsonl           plain    create   N=5 p50=12.0 p95=33.0 min=10 max=37 all=[37, 12, 10, 10, 17]
+restart.jsonl          sandbox  restart  N=5 p50=20.0 p95=54.8 min=12 max=63 all=[20, 12, 18, 22, 63]
+restart.jsonl          plain    restart  N=5 p50=13.0 p95=13.8 min=12 max=14 all=[12, 13, 13, 14, 13]

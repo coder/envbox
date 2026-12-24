@@ -1,0 +1,11 @@
+runtime class: kata-dragonball
+node: ip-192-168-75-83.us-east-2.compute.internal (c8i.2xlarge, Amazon Linux 2023.12.20261204, kernel 6.18.65-130.183.amzn2023.x86_64)
+guest kernel: 6.18.62
+guest dmi: 
+guest uptime: 11.21s
+guest block devices: loop0 loop1 loop2 loop3 loop4 loop5 loop6 loop7 ram0 ram1 ram10 ram11 ram12 ram13 ram14 ram15 ram2 ram3 ram4 ram5 ram6 ram7 ram8 ram9 vda vdb 
+guest cpus: 5
+MemTotal:        8184168 kB
+[    0.000000] Hypervisor detected: KVM
+[    0.001850] MPTABLE: Product ID: DRAGONBALL10
+[    0.384016] MPTABLE: Product ID: DRAGONBALL10

@@ -1,0 +1,2 @@
+error: unable to upgrade connection: container not found ("dind")
+node kernel 6.18.60+ os Container-Optimized OS from Google type n4-standard-2 sandbox microvm

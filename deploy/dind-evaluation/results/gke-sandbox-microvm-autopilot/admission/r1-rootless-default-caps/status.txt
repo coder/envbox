@@ -1,0 +1,2 @@
+NAME                           READY   STATUS   RESTARTS      AGE   IP          NODE                                               NOMINATED NODE   READINESS GATES
+adm-r1-rootless-default-caps   0/1     Error    1 (13s ago)   20s   <ip>   <redacted>   <none>           <none>

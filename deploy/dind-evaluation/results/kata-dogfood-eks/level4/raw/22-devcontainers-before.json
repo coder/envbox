@@ -1,0 +1,11 @@
+[
+  {
+    "id": "b64d8350-560f-4766-9bd7-5cad18e1a735",
+    "name": "",
+    "workspace_folder": "/home/coder/coder",
+    "config_path": "/home/coder/coder/.devcontainer/devcontainer.json",
+    "subagent_id": null,
+    "status": "stopped",
+    "dirty": false
+  }
+]

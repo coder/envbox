@@ -1,0 +1,4 @@
+$ kubectl apply -f pod.yaml   (2026-12-14T16:15:15Z)
+Warning: Key 'sandbox.gke.io/runtime' is not recommended with node selector; Consider using Custom Compute Classes mechanisms, simultaneous use of both may lead to unexpected behavior, use with caution.
+pod/adm-u1-userns-dockerd created
+exit 0

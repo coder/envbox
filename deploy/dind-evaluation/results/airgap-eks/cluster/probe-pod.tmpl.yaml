@@ -1,0 +1,12 @@
+# Plain (runc) pod for the egress evidence: same mirrored image, no Kata.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: egress-probe
+spec:
+  automountServiceAccountToken: false
+  terminationGracePeriodSeconds: 0
+  containers:
+    - name: probe
+      image: MIRROR/core-872-airgap/dind-suite:29.9.2
+      command: ["sleep", "infinity"]

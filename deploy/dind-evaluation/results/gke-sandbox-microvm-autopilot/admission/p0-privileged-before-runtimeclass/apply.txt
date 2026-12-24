@@ -1,0 +1,3 @@
+$ kubectl apply -f pod.yaml   (2026-12-14T16:04:21Z)
+Error from server (Forbidden): error when creating "/home/coder/docs/tickets/CORE-872/gke/auto/admission/p0-privileged/pod.yaml": pods "adm-p0-privileged" is forbidden: pod rejected: RuntimeClass "microvm" not found
+exit 1

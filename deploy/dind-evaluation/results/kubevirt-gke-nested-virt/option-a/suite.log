@@ -1,0 +1,27 @@
+Results: /home/coder/oa/results
+Engine:  docker
+Level 1: docker commands
+  pass    0.06s  engine-reachable
+  pass    1.39s  pull-image
+  pass    0.73s  run-container
+  pass    0.54s  outbound-network
+  pass    3.17s  run-detached
+  pass    0.06s  exec-into-container
+  pass    0.04s  published-port
+  pass    1.03s  named-volume-persists
+  pass    0.50s  memory-limit-enforced
+  pass    0.49s  cpu-limit-enforced
+  pass    0.48s  network-namespace-isolated
+Level 2: image builds
+  pass    1.54s  build-image
+  pass    1.36s  multi-stage-build
+  pass    0.50s  run-built-image
+  pass    0.06s  buildx-available
+Level 3: Compose and nested tools
+  pass    1.31s  compose-service-networking
+  pass    1.42s  devcontainer-up-image
+  pass   25.52s  devcontainer-feature-build
+  pass    1.92s  devcontainer-compose
+  pass   48.00s  kind-create-cluster
+
+20/20 checks passed

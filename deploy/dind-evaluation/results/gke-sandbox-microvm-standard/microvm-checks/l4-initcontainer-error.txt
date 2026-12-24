@@ -1,0 +1,12 @@
+Level 4 attempt 1 on GKE Sandbox microvm (2026-12-14T17:55Z), kata-style template with an init
+container that formats the raw Block PVC, then the dind container that mounts it. The dind
+container never started (pod RunContainerError, 4 restarts in 3 min). kubectl describe, Last State:
+  Reason:  StartError
+  Message: failed to create containerd task: failed to create shim task: Others("failed to handle
+  message create container\n\nCaused by:\n    0: do handle device\n    1: failed to add device\n
+  2: Server responded with error InternalServerError: Some(\"[\\\"Error from API\\\",\\\"The disk
+  could not be added to the VM\\\",\\\"Error from device manager\\\",\\\"Cannot lock images of all
+  block devices\\\",\\\"Failed to get Write lock for disk image: /dev/nvme0n2\\\",\\\"The file is
+  already locked\\\"]\")\n\nStack backtrace: ...
+  Exit Code: 128
+Fix: no init container; the dind container formats the disk on first start (template/main.tf).

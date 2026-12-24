@@ -1,0 +1,33 @@
+[
+  {
+    "id": "ac627f35-b80b-43ff-9b6e-2556c5ce9388",
+    "name": "demo",
+    "workspace_folder": "/home/coder/demo",
+    "config_path": "/home/coder/demo/.devcontainer/devcontainer.json",
+    "subagent_id": null,
+    "status": "running",
+    "dirty": false,
+    "container": {
+      "created_at": "2026-12-14T17:56:49.923522694Z",
+      "id": "acf077a05ecbfec00d8021a1ea5eaa1cf5d5f285620d6a607fe5ea6117e0eed4",
+      "name": "nostalgic_morse",
+      "image": "alpine:3.20",
+      "labels": {
+        "devcontainer.config_file": "/home/coder/demo/.devcontainer/devcontainer.json",
+        "devcontainer.local_folder": "/home/coder/demo",
+        "devcontainer.metadata": "[{\"overrideCommand\":true}]"
+      },
+      "running": true,
+      "ports": [],
+      "status": "running",
+      "volumes": {
+        "/home/coder/demo": "/workspaces/demo"
+      }
+    },
+    "agent": {
+      "id": "59a6b868-de74-40bf-8b40-0026e7d03dcb",
+      "name": "demo",
+      "directory": "/workspaces/demo"
+    }
+  }
+]

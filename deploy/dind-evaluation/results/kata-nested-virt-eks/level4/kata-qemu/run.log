@@ -1,0 +1,201 @@
+2026-12-11T17:37:50Z create l4-kata-qemu (kata runtime=kata-qemu)
+No preset applied.
+Planning workspace...
+=== ✔ Queued [0ms]
+==> ⧗ Running
+==> ⧗ Running
+=== ✔ Running [20ms]
+==> ⧗ Setting up
+=== ✔ Setting up [54ms]
+==> ⧗ Initializing Terraform Directory
+=== ✔ Initializing Terraform Directory [898ms]
+==> ⧗ Detecting persistent resources
+=== ✔ Detecting persistent resources [1033ms]
+==> ⧗ Cleaning Up
+=== ✔ Cleaning Up [26ms]
+┌──────────────────────────────────────────────────────────────────────────┐
+│ Workspace Preview                                                        │
+├──────────────────────────────────────────────────────────────────────────┤
+│ RESOURCE                                      ACCESS                     │
+├──────────────────────────────────────────────────────────────────────────┤
+│ coder_devcontainer.demo                                                  │
+├──────────────────────────────────────────────────────────────────────────┤
+│ kubernetes_deployment_v1.workspace                                       │
+│ └─ main (linux, amd64)                        coder ssh l4-kata-qemu     │
+├──────────────────────────────────────────────────────────────────────────┤
+│ kubernetes_persistent_volume_claim_v1.docker                             │
+├──────────────────────────────────────────────────────────────────────────┤
+│ kubernetes_persistent_volume_claim_v1.home                               │
+└──────────────────────────────────────────────────────────────────────────┘
+=== ✔ Queued [0ms]
+==> ⧗ Running
+==> ⧗ Running
+=== ✔ Running [69ms]
+==> ⧗ Setting up
+=== ✔ Setting up [47ms]
+==> ⧗ Initializing Terraform Directory
+2026-12-11 17:38:04.005Z Initializing the backend...
+2026-12-11 17:38:04.005Z Initializing provider plugins...
+2026-12-11 17:38:04.005Z Finding matching versions for provider: hashicorp/kubernetes, version_constraint: "3.5.0"
+2026-12-11 17:38:04.028Z Finding matching versions for provider: coder/coder, version_constraint: "2.20.0"
+2026-12-11 17:38:04.094Z Installing provider version: hashicorp/kubernetes v3.5.0...
+2026-12-11 17:38:04.585Z Installed provider version: hashicorp/kubernetes v3.5.0 (signed by HashiCorp)
+2026-12-11 17:38:04.676Z Installing provider version: coder/coder v2.20.0...
+2026-12-11 17:38:04.932Z Installed provider version: coder/coder v2.20.0 (signed by a HashiCorp partnerkey_id: 93C75807601AA0EC)
+2026-12-11 17:38:04.943Z Partner and community providers are signed by their developers.
+If you'd like to know more about provider signing, you can read about it here:
+https://developer.hashicorp.com/terraform/cli/plugins/signing
+2026-12-11 17:38:04.943Z Terraform has created a lock file .terraform.lock.hcl to record the provider
+selections it made above. Include this file in your version control repository
+so that Terraform can guarantee to make the same selections by default when
+you run "terraform init" in the future.
+2026-12-11 17:38:04.943Z Terraform has been successfully initialized!
+2026-12-11 17:38:04.943Z You may now begin working with Terraform. Try running "terraform plan" to see
+any changes that are required for your infrastructure. All Terraform commands
+should now work.
+
+If you ever set or change modules or backend configuration for Terraform,
+rerun this command to reinitialize your working directory. If you forget, other
+commands will detect it and remind you to do so if necessary.
+=== ✔ Initializing Terraform Directory [976ms]
+==> ⧗ Planning Infrastructure
+2026-12-11 17:38:05.272Z data.coder_workspace.me: Refreshing...
+2026-12-11 17:38:05.272Z data.coder_parameter.devcontainer_demo: Refreshing...
+2026-12-11 17:38:05.272Z data.coder_parameter.runtime: Refreshing...
+2026-12-11 17:38:05.272Z data.coder_workspace_owner.me: Refreshing...
+2026-12-11 17:38:05.274Z data.coder_workspace.me: Refresh complete after 0s [id=c0401e84-8ac4-4532-b4c1-1fdd3ca03eb9]
+2026-12-11 17:38:05.274Z data.coder_parameter.devcontainer_demo: Refresh complete after 0s [id=bd2ada6c-b7d2-4b0e-831e-0d93302a6dfb]
+2026-12-11 17:38:05.274Z data.coder_workspace_owner.me: Refresh complete after 0s [id=71f5ce0b-f96d-4d2e-985c-7a37651ceaf9]
+2026-12-11 17:38:05.274Z data.coder_parameter.runtime: Refresh complete after 0s [id=6de515b5-14fd-4298-9a04-372336d361d2]
+2026-12-11 17:38:05.311Z coder_agent.main: Plan to create
+2026-12-11 17:38:05.311Z coder_devcontainer.demo[0]: Plan to create
+2026-12-11 17:38:05.311Z kubernetes_persistent_volume_claim_v1.docker[0]: Plan to create
+2026-12-11 17:38:05.311Z kubernetes_persistent_volume_claim_v1.home: Plan to create
+2026-12-11 17:38:05.311Z kubernetes_deployment_v1.workspace[0]: Plan to create
+2026-12-11 17:38:05.312Z Plan: 5 to add, 0 to change, 0 to destroy.
+=== ✔ Planning Infrastructure [583ms]
+==> ⧗ Starting workspace
+2026-12-11 17:38:05.600Z Terraform 1.17.2
+2026-12-11 17:38:05.795Z coder_agent.main: Plan to create
+2026-12-11 17:38:05.795Z coder_devcontainer.demo[0]: Plan to create
+2026-12-11 17:38:05.795Z kubernetes_persistent_volume_claim_v1.docker[0]: Plan to create
+2026-12-11 17:38:05.795Z kubernetes_persistent_volume_claim_v1.home: Plan to create
+2026-12-11 17:38:05.795Z kubernetes_deployment_v1.workspace[0]: Plan to create
+2026-12-11 17:38:05.871Z coder_agent.main: Creating...
+2026-12-11 17:38:05.872Z kubernetes_persistent_volume_claim_v1.home: Creating...
+2026-12-11 17:38:05.872Z coder_agent.main: Creation complete after 0s [id=cf49c0a1-f321-413e-9ab3-3195586419a6]
+2026-12-11 17:38:05.873Z kubernetes_persistent_volume_claim_v1.docker[0]: Creating...
+2026-12-11 17:38:05.877Z coder_devcontainer.demo[0]: Creating...
+2026-12-11 17:38:05.878Z coder_devcontainer.demo[0]: Creation complete after 0s [id=f68fd3d5-8a9e-4e82-bc2d-904460ec7dc1]
+2026-12-11 17:38:05.906Z kubernetes_persistent_volume_claim_v1.docker[0]: Creation complete after 0s [id=coder-workspaces/coder-admin-l4-kata-qemu-docker]
+2026-12-11 17:38:05.915Z kubernetes_persistent_volume_claim_v1.home: Creation complete after 0s [id=coder-workspaces/coder-admin-l4-kata-qemu-home]
+2026-12-11 17:38:05.947Z kubernetes_deployment_v1.workspace[0]: Creating...
+2026-12-11 17:38:05.994Z kubernetes_deployment_v1.workspace[0]: Creation complete after 0s [id=coder-workspaces/coder-admin-l4-kata-qemu]
+2026-12-11 17:38:06.001Z Apply complete! Resources: 5 added, 0 changed, 0 destroyed.
+2026-12-11 17:38:06.001Z Outputs: 0
+=== ✔ Starting workspace [986ms]
+==> ⧗ Cleaning Up
+=== ✔ Cleaning Up [31ms]
+
+The l4-kata-qemu workspace has been created at Dec 11 17:38:06!
+2026-12-11T17:38:39Z agent connected ready
+17:38:40Z workspace l4-kata-qemu, outdir /home/coder/docs/tickets/CORE-872/level4/nv/out/kata-qemu, coder http://<coder-host> (CLI /home/coder/.local/coder-2.39.6/coder)
+17:38:41Z start state: running ready
+17:38:41Z main agent target: l4-kata-qemu.main
+17:38:47Z check ping coder-ping: pass (6.0s) ❗ You are connected via a DERP relay, not directly (p2p)
+17:38:49Z check prep tools: pass (1.7s) kind: /home/coder/.local/bin/kind kind v0.33.0 go1.26.7 linux/amd64;devcontainer: /home/coder/.local/node/bin/devcontainer 0.87.0;docker: 29.9.2;
+17:40:11Z check 21 coder-ssh-suite: pass (81.4s) 20/20 suite checks passed (want 20); suite exit 0; user coder; ping relayed
+17:40:12Z check 22 devcontainer-subagent: pass (1.1s) sub-agent demo connected; coder ssh l4-kata-qemu.demo rc 0
+17:40:15Z check 23 coder-port-forward: pass (2.9s) curl via coder port-forward --tcp 44939:8080 returned the nginx page
+17:40:45Z check 24 restart-persistence: pass (29.9s) docker after start true, image kept true, volume file kept true; start 3.2s (CLI), agent ready 23.0s after start, state running ready
+
+ping	pass	6.0s	❗ You are connected via a DERP relay, not directly (p2p)
+prep	pass	1.7s	kind: /home/coder/.local/bin/kind kind v0.33.0 go1.26.7 linux/amd64;devcontainer: /home/coder/.local/node/bin/devcontainer 0.87.0;docker: 29.9.2;
+21	pass	81.4s	20/20 suite checks passed (want 20); suite exit 0; user coder; ping relayed
+22	pass	1.1s	sub-agent demo connected; coder ssh l4-kata-qemu.demo rc 0
+23	pass	2.9s	curl via coder port-forward --tcp 44939:8080 returned the nginx page
+24	pass	29.9s	docker after start true, image kept true, volume file kept true; start 3.2s (CLI), agent ready 23.0s after start, state running ready
+2026-12-11T17:40:45Z driver exit 0
+admin/l4-kata-qemu was last used 0 days ago
+=== ✔ Queued [0ms]
+==> ⧗ Running
+==> ⧗ Running
+=== ✔ Running [88ms]
+==> ⧗ Setting up
+=== ✔ Setting up [50ms]
+==> ⧗ Initializing Terraform Directory
+2026-12-11 17:40:46.384Z Initializing the backend...
+2026-12-11 17:40:46.385Z Initializing provider plugins...
+2026-12-11 17:40:46.385Z Finding matching versions for provider: hashicorp/kubernetes, version_constraint: "3.5.0"
+2026-12-11 17:40:46.411Z Finding matching versions for provider: coder/coder, version_constraint: "2.20.0"
+2026-12-11 17:40:46.480Z Installing provider version: hashicorp/kubernetes v3.5.0...
+2026-12-11 17:40:46.959Z Installed provider version: hashicorp/kubernetes v3.5.0 (signed by HashiCorp)
+2026-12-11 17:40:47.054Z Installing provider version: coder/coder v2.20.0...
+2026-12-11 17:40:47.275Z Installed provider version: coder/coder v2.20.0 (signed by a HashiCorp partnerkey_id: 93C75807601AA0EC)
+2026-12-11 17:40:47.275Z Partner and community providers are signed by their developers.
+If you'd like to know more about provider signing, you can read about it here:
+https://developer.hashicorp.com/terraform/cli/plugins/signing
+2026-12-11 17:40:47.275Z Terraform has created a lock file .terraform.lock.hcl to record the provider
+selections it made above. Include this file in your version control repository
+so that Terraform can guarantee to make the same selections by default when
+you run "terraform init" in the future.
+2026-12-11 17:40:47.276Z Terraform has been successfully initialized!
+2026-12-11 17:40:47.276Z You may now begin working with Terraform. Try running "terraform plan" to see
+any changes that are required for your infrastructure. All Terraform commands
+should now work.
+
+If you ever set or change modules or backend configuration for Terraform,
+rerun this command to reinitialize your working directory. If you forget, other
+commands will detect it and remind you to do so if necessary.
+=== ✔ Initializing Terraform Directory [929ms]
+==> ⧗ Planning Infrastructure
+2026-12-11 17:40:47.597Z data.coder_workspace_owner.me: Refreshing...
+2026-12-11 17:40:47.597Z data.coder_parameter.devcontainer_demo: Refreshing...
+2026-12-11 17:40:47.597Z data.coder_workspace.me: Refreshing...
+2026-12-11 17:40:47.597Z data.coder_parameter.runtime: Refreshing...
+2026-12-11 17:40:47.599Z data.coder_workspace_owner.me: Refresh complete after 0s [id=71f5ce0b-f96d-4d2e-985c-7a37651ceaf9]
+2026-12-11 17:40:47.599Z data.coder_parameter.devcontainer_demo: Refresh complete after 0s [id=b1a65d3f-aafa-4d43-bb8a-32ab2e7b79a1]
+2026-12-11 17:40:47.599Z data.coder_workspace.me: Refresh complete after 0s [id=c0401e84-8ac4-4532-b4c1-1fdd3ca03eb9]
+2026-12-11 17:40:47.599Z data.coder_parameter.runtime: Refresh complete after 0s [id=6ce6b8bd-ddda-4aca-91af-900aa8bd1b0e]
+2026-12-11 17:40:47.601Z coder_agent.main: Refreshing state... [id=cf49c0a1-f321-413e-9ab3-3195586419a6]
+2026-12-11 17:40:47.602Z coder_agent.main: Refresh complete [id=cf49c0a1-f321-413e-9ab3-3195586419a6]
+2026-12-11 17:40:47.605Z kubernetes_persistent_volume_claim_v1.home: Refreshing state... [id=coder-workspaces/coder-admin-l4-kata-qemu-home]
+2026-12-11 17:40:47.605Z kubernetes_persistent_volume_claim_v1.docker[0]: Refreshing state... [id=coder-workspaces/coder-admin-l4-kata-qemu-docker]
+2026-12-11 17:40:47.606Z coder_devcontainer.demo[0]: Refreshing state... [id=57c0e59e-4a9f-42fb-a3d4-c8479ddee8de]
+2026-12-11 17:40:47.607Z coder_devcontainer.demo[0]: Refresh complete [id=57c0e59e-4a9f-42fb-a3d4-c8479ddee8de]
+2026-12-11 17:40:47.629Z kubernetes_persistent_volume_claim_v1.docker[0]: Refresh complete [id=coder-workspaces/coder-admin-l4-kata-qemu-docker]
+2026-12-11 17:40:47.631Z kubernetes_persistent_volume_claim_v1.home: Refresh complete [id=coder-workspaces/coder-admin-l4-kata-qemu-home]
+2026-12-11 17:40:47.645Z kubernetes_deployment_v1.workspace[0]: Refreshing state... [id=coder-workspaces/coder-admin-l4-kata-qemu]
+2026-12-11 17:40:47.677Z kubernetes_deployment_v1.workspace[0]: Refresh complete [id=coder-workspaces/coder-admin-l4-kata-qemu]
+2026-12-11 17:40:47.758Z coder_devcontainer.demo[0]: Plan to delete
+2026-12-11 17:40:47.758Z kubernetes_deployment_v1.workspace[0]: Plan to delete
+2026-12-11 17:40:47.758Z coder_agent.main: Plan to delete
+2026-12-11 17:40:47.758Z kubernetes_persistent_volume_claim_v1.home: Plan to delete
+2026-12-11 17:40:47.758Z kubernetes_persistent_volume_claim_v1.docker[0]: Plan to delete
+2026-12-11 17:40:47.758Z Plan: 0 to add, 0 to change, 5 to destroy.
+=== ✔ Planning Infrastructure [663ms]
+==> ⧗ Destroying workspace
+2026-12-11 17:40:48.006Z Terraform 1.17.2
+2026-12-11 17:40:48.180Z coder_devcontainer.demo[0]: Plan to delete
+2026-12-11 17:40:48.180Z kubernetes_deployment_v1.workspace[0]: Plan to delete
+2026-12-11 17:40:48.180Z coder_agent.main: Plan to delete
+2026-12-11 17:40:48.180Z kubernetes_persistent_volume_claim_v1.home: Plan to delete
+2026-12-11 17:40:48.180Z kubernetes_persistent_volume_claim_v1.docker[0]: Plan to delete
+2026-12-11 17:40:48.238Z coder_devcontainer.demo[0]: Destroying... [id=57c0e59e-4a9f-42fb-a3d4-c8479ddee8de]
+2026-12-11 17:40:48.239Z coder_devcontainer.demo[0]: Destruction complete after 0s
+2026-12-11 17:40:48.248Z kubernetes_deployment_v1.workspace[0]: Destroying... [id=coder-workspaces/coder-admin-l4-kata-qemu]
+2026-12-11 17:40:48.279Z kubernetes_deployment_v1.workspace[0]: Destruction complete after 0s
+2026-12-11 17:40:48.282Z kubernetes_persistent_volume_claim_v1.home: Destroying... [id=coder-workspaces/coder-admin-l4-kata-qemu-home]
+2026-12-11 17:40:48.282Z coder_agent.main: Destroying... [id=cf49c0a1-f321-413e-9ab3-3195586419a6]
+2026-12-11 17:40:48.283Z kubernetes_persistent_volume_claim_v1.docker[0]: Destroying... [id=coder-workspaces/coder-admin-l4-kata-qemu-docker]
+2026-12-11 17:40:48.283Z coder_agent.main: Destruction complete after 0s
+2026-12-11 17:40:51.861Z kubernetes_persistent_volume_claim_v1.docker[0]: Destruction complete after 4s
+2026-12-11 17:40:51.865Z kubernetes_persistent_volume_claim_v1.home: Destruction complete after 4s
+2026-12-11 17:40:51.870Z Apply complete! Resources: 0 added, 0 changed, 5 destroyed.
+2026-12-11 17:40:51.870Z Outputs: 0
+=== ✔ Destroying workspace [4365ms]
+==> ⧗ Cleaning Up
+=== ✔ Cleaning Up [30ms]
+
+admin/l4-kata-qemu has been deleted at Dec 11 17:40:52!
+2026-12-11T17:40:52Z done l4-kata-qemu

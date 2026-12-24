@@ -1,0 +1,63 @@
+## identity
+uid=1000 gid=1000 user=coder
+passwordless sudo: yes
+root capabilities via sudo: CapEff:	000001ffffffffff
+## process status
+CapInh:	0000000000000000
+CapPrm:	0000000000000000
+CapEff:	0000000000000000
+CapBnd:	000001ffffffffff
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+Seccomp:	0
+Seccomp_filters:	0
+## user namespace (identity map means none)
+         0          0 4294967295
+## kernel and virtualization
+Linux 6.18.35 x86_64
+docker
+## cgroups
+cgroupfs type: cgroup2fs
+/sys/fs/cgroup read-only
+## devices
+/dev/kvm absent
+/dev/fuse absent
+/dev/net/tun absent
+/dev/kmsg absent
+## engine
+Client: Docker Engine - Community
+ Version:           27.5.1
+ API version:       1.47
+ Go version:        go1.22.11
+ Git commit:        9f9e405
+ Built:             Wed Jan 22 13:41:31 2025
+ OS/Arch:           linux/amd64
+ Context:           default
+
+Server: Docker Engine - Community
+ Engine:
+  Version:          27.5.1
+  API version:      1.47 (minimum version 1.24)
+  Go version:       go1.22.11
+  Git commit:       4c9b3b0
+  Built:            Wed Jan 22 13:41:31 2025
+  OS/Arch:          linux/amd64
+  Experimental:     false
+ containerd:
+  Version:          1.7.23
+  GitCommit:        57f17b0a6295a39009d861b89e3b3b87b005ca27
+ runc:
+  Version:          1.1.14
+  GitCommit:        v1.1.14-0-g2c9f560
+ docker-init:
+  Version:          0.19.0
+  GitCommit:        de40ad0
+ Server Version: 27.5.1
+ Storage Driver: overlay2
+ Cgroup Driver: cgroupfs
+ Cgroup Version: 2
+ Runtimes: io.containerd.runc.v2 runc
+ Default Runtime: runc
+ Security Options:
+  seccomp
+  cgroupns

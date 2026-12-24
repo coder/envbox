@@ -1,0 +1,170 @@
+# CORE-872 GKE-std: node prep for Kata with Firecracker on the kata-fc pool.
+# GKE has no user data or NodeConfig hook (EKS used kata-fc-userdata.mime),
+# so a privileged DaemonSet does the same on the host through nsenter:
+# 1. installs ../kubevirt/devmapper-pool.sh (unchanged: a loop-backed
+#    devmapper thin pool, 60 GiB data and 6 GiB metadata, sparse) as
+#    /usr/local/sbin/devmapper-pool.sh with a systemd unit ordered before
+#    containerd, so the pool comes back after a reboot, and starts it;
+# 2. adds the devmapper snapshotter plugin to /etc/containerd/config.toml
+#    (the same table as the EKS NodeConfig) if it isn't there, and restarts
+#    containerd;
+# 3. checks that containerd loaded the plugin, and writes
+#    /var/lib/containerd/devmapper/.core-872-ready.
+# Each pod start re-runs it and changes nothing that's already in place. If
+# GKE rewrites config.toml (node repair, upgrade or reboot), the pod's next
+# start adds the table again. Every step logs what it did; a failing step
+# exits non-zero so the pod shows exactly where it stopped.
+# Apply before kata-deploy (std/up.sh step fcprep).
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: kata-fc-prep
+  namespace: kube-system
+data:
+  devmapper-pool.sh: |
+    #!/bin/bash
+    # Loop-backed devmapper thin pool for containerd's devmapper snapshotter
+    # (Kata with Firecracker). Idempotent: creates the sparse files on first
+    # boot, and re-attaches them and reloads the pool on later boots.
+    set -euo pipefail
+    dir=/var/lib/containerd/devmapper
+    pool=devpool
+    modprobe dm_thin_pool
+    mkdir -p "$dir"
+    if dmsetup info "$pool" >/dev/null 2>&1; then exit 0; fi
+    [ -f "$dir/data" ] || truncate -s 60G "$dir/data"
+    [ -f "$dir/meta" ] || truncate -s 6G "$dir/meta"
+    data_dev=$(losetup -j "$dir/data" -O NAME -n | head -n1)
+    [ -n "$data_dev" ] || data_dev=$(losetup --find --show "$dir/data")
+    meta_dev=$(losetup -j "$dir/meta" -O NAME -n | head -n1)
+    [ -n "$meta_dev" ] || meta_dev=$(losetup --find --show "$dir/meta")
+    sectors=$(( $(blockdev --getsize64 "$data_dev") / 512 ))
+    # 128 sectors (64 KiB) per block, low-water mark 32768 blocks.
+    dmsetup create "$pool" --table "0 $sectors thin-pool $meta_dev $data_dev 128 32768"
+    dmsetup status "$pool"
+  devmapper-pool.service: |
+    [Unit]
+    Description=Loop-backed devmapper thin pool for containerd
+    Before=containerd.service
+    DefaultDependencies=no
+    After=local-fs.target systemd-modules-load.service
+
+    [Service]
+    Type=oneshot
+    RemainAfterExit=yes
+    ExecStart=/usr/local/sbin/devmapper-pool.sh
+
+    [Install]
+    WantedBy=multi-user.target containerd.service
+  devmapper.toml: |
+
+    # CORE-872 kata-fc-prep: devmapper snapshotter for Kata with Firecracker.
+    [plugins.'io.containerd.snapshotter.v1.devmapper']
+      pool_name = 'devpool'
+      root_path = '/var/lib/containerd/devmapper'
+      base_image_size = '10GB'
+      discard_blocks = true
+  prep.sh: |
+    #!/bin/bash
+    # Runs on the host (nsenter into PID 1's namespaces).
+    set -euo pipefail
+    src=/run/core-872-kata-fc-prep
+    step() { echo "$(date -u +%FT%TZ) kata-fc-prep: $*"; }
+    step "host: $(. /etc/os-release && echo "$PRETTY_NAME"), kernel $(uname -r), containerd $(containerd --version 2>/dev/null | cut -d' ' -f3)"
+    for t in dmsetup losetup blockdev modprobe truncate systemctl; do
+      command -v "$t" >/dev/null || { step "FAIL: $t not found on the host"; exit 10; }
+    done
+    [ -e /dev/kvm ] && step "/dev/kvm present" || step "WARN: no /dev/kvm (nested virtualization off?)"
+    step "1/3 devmapper pool"
+    install -m 0755 "$src/devmapper-pool.sh" /usr/local/sbin/devmapper-pool.sh
+    install -m 0644 "$src/devmapper-pool.service" /etc/systemd/system/devmapper-pool.service
+    systemctl daemon-reload
+    systemctl enable devmapper-pool.service
+    systemctl start devmapper-pool.service || { step "FAIL: devmapper-pool.service"; journalctl -u devmapper-pool.service --no-pager | tail -20; exit 11; }
+    dmsetup status devpool
+    step "2/3 containerd config"
+    cfg=/etc/containerd/config.toml
+    [ -f "$cfg" ] || { step "FAIL: $cfg not found"; exit 12; }
+    head -3 "$cfg"
+    if grep -q "io.containerd.snapshotter.v1.devmapper" "$cfg"; then
+      step "devmapper table already in $cfg"
+    else
+      cp -a "$cfg" "$cfg.core-872-$(date -u +%Y%m%dT%H%M%SZ)"
+      cat "$src/devmapper.toml" >>"$cfg"
+      step "appended devmapper table; restarting containerd"
+      systemctl restart containerd
+      sleep 5
+    fi
+    step "3/3 check"
+    for _ in $(seq 1 30); do ctr plugins ls >/dev/null 2>&1 && break; sleep 2; done
+    ctr plugins ls | grep -E "TYPE|devmapper" || true
+    if ctr plugins ls | grep devmapper | grep -q ok; then
+      date -u +%FT%TZ >/var/lib/containerd/devmapper/.core-872-ready
+      step "ready: devmapper snapshotter ok"
+    else
+      step "FAIL: containerd devmapper snapshotter not ok"
+      exit 13
+    fi
+---
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: kata-fc-prep
+  namespace: kube-system
+  labels:
+    app: kata-fc-prep
+spec:
+  selector:
+    matchLabels:
+      app: kata-fc-prep
+  template:
+    metadata:
+      labels:
+        app: kata-fc-prep
+    spec:
+      nodeSelector:
+        workload: kata-fc
+      tolerations:
+        - key: workload
+          operator: Equal
+          value: kata-fc
+          effect: NoSchedule
+      hostPID: true
+      automountServiceAccountToken: false
+      priorityClassName: system-node-critical
+      initContainers:
+        # Copies the scripts to the host, then runs prep.sh in the host's
+        # namespaces. A failure keeps the pod in Init with the reason in the log.
+        - name: prep
+          image: public.ecr.aws/docker/library/busybox:1.36.1
+          command:
+            - sh
+            - -c
+            - |
+              set -e
+              mkdir -p /host/run/core-872-kata-fc-prep
+              cp /prep/* /host/run/core-872-kata-fc-prep/
+              exec nsenter -t 1 -m -u -i -n -p -- bash /run/core-872-kata-fc-prep/prep.sh
+          securityContext:
+            privileged: true
+          volumeMounts:
+            - name: host-run
+              mountPath: /host/run
+            - name: prep
+              mountPath: /prep
+      containers:
+        - name: pause
+          image: public.ecr.aws/docker/library/busybox:1.36.1
+          command: ["sh", "-c", "echo kata-fc-prep done; exec sleep infinity"]
+          resources:
+            requests:
+              cpu: 10m
+              memory: 16Mi
+      volumes:
+        - name: host-run
+          hostPath:
+            path: /run
+            type: Directory
+        - name: prep
+          configMap:
+            name: kata-fc-prep

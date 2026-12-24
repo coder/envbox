@@ -1,0 +1,9 @@
+17:51:40Z workspace l4-kata-qemu, outdir /home/coder/docs/tickets/CORE-872/gke/out-l4/std/kata-qemu, coder http://<coder-host> (CLI /home/coder/.local/coder-2.39.6/coder)
+17:51:41Z start state: running ready
+17:51:41Z main agent target: l4-kata-qemu.main
+17:51:46Z check ping coder-ping: pass (4.9s) ❗ You are connected via a DERP relay, not directly (p2p)
+17:51:48Z check prep tools: pass (1.8s) kind: /home/coder/.local/bin/kind kind v0.33.0 go1.26.7 linux/amd64;devcontainer: /home/coder/.local/node/bin/devcontainer 0.87.0;docker: 29.9.2;
+17:53:38Z check 21 coder-ssh-suite: pass (110.2s) 20/20 suite checks passed (want 20); suite exit 0; user coder; ping relayed
+17:53:40Z check 22 devcontainer-subagent: pass (1.9s) sub-agent demo connected; coder ssh l4-kata-qemu.demo rc 0
+17:53:45Z check 23 coder-port-forward: pass (4.5s) curl via coder port-forward --tcp 57663:8080 returned the nginx page
+17:54:43Z check 24 restart-persistence: pass (57.5s) docker after start true, image kept true, volume file kept true; start 8.8s (CLI), agent ready 39.2s after start, state running ready

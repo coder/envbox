@@ -1,0 +1,39 @@
+# Blocks the GKE metadata server for every pod in NAMESPACE (filled by
+# up.sh step netpol; applied to coder-workspaces and dind-eval). GKE
+# Sandbox's metadata protection "doesn't apply to the microVM sandbox type";
+# Google's docs say to deny egress to 169.254.169.252/32 on port 988, or with
+# GKE Dataplane V2 to 169.254.169.254/32 on port 80
+# (https://docs.cloud.google.com/kubernetes-engine/docs/concepts/sandbox-pods,
+# checked 2026-12-14). Both clusters use Dataplane V2; both addresses are
+# excluded here in full, which also covers the other ports. All other egress
+# stays open (workspaces pull images and reach the Coder access URL). Ingress
+# isn't restricted.
+# GKE-std run, 2026-12-14: with only the ipBlock rule, DNS from the pods
+# timed out. Dataplane V2 (Cilium) treats an ipBlock with `except` as a CIDR
+# rule that matches only traffic leaving the cluster, so pods (kube-dns, the
+# Coder backend behind the LB IP) and node-local-dns (host network) were
+# denied. The two rules below allow every pod in the cluster and port 53 to
+# any destination; HTTP to the metadata addresses stays denied.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: deny-metadata-server
+  namespace: NAMESPACE
+spec:
+  podSelector: {}
+  policyTypes:
+    - Egress
+  egress:
+    - to:
+        - ipBlock:
+            cidr: 0.0.0.0/0
+            except:
+              - 169.254.169.254/32
+              - 169.254.169.252/32
+    - to:
+        - namespaceSelector: {}
+    - ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53

@@ -1,0 +1,10 @@
+{"runtime":"plain","round":1,"lifecycle":"ready","wall_s":18.2,"build_s":4,"connected_s":14,"ready_s":14,"nodes_before":3,"nodes_after":3}
+{"runtime":"sandbox","round":1,"lifecycle":"ready","wall_s":22.5,"build_s":3,"connected_s":17,"ready_s":18,"nodes_before":3,"nodes_after":3}
+{"runtime":"plain","round":2,"lifecycle":"ready","wall_s":21.5,"build_s":5,"connected_s":19,"ready_s":19,"nodes_before":3,"nodes_after":3}
+{"runtime":"sandbox","round":2,"lifecycle":"ready","wall_s":21.4,"build_s":4,"connected_s":17,"ready_s":19,"nodes_before":3,"nodes_after":3}
+{"runtime":"plain","round":3,"lifecycle":"ready","wall_s":13.3,"build_s":3,"connected_s":10,"ready_s":10,"nodes_before":3,"nodes_after":3}
+{"runtime":"sandbox","round":3,"lifecycle":"ready","wall_s":21.5,"build_s":3,"connected_s":15,"ready_s":16,"nodes_before":3,"nodes_after":3}
+{"runtime":"plain","round":4,"lifecycle":"ready","wall_s":13.3,"build_s":3,"connected_s":10,"ready_s":10,"nodes_before":3,"nodes_after":3}
+{"runtime":"sandbox","round":4,"lifecycle":"ready","wall_s":20.4,"build_s":2,"connected_s":15,"ready_s":17,"nodes_before":3,"nodes_after":3}
+{"runtime":"plain","round":5,"lifecycle":"ready","wall_s":12.2,"build_s":2,"connected_s":10,"ready_s":10,"nodes_before":3,"nodes_after":3}
+{"runtime":"sandbox","round":5,"lifecycle":"ready","wall_s":20.4,"build_s":2,"connected_s":15,"ready_s":16,"nodes_before":3,"nodes_after":3}

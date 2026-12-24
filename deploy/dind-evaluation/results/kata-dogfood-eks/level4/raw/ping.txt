@@ -1,0 +1,18 @@
+the server is running a development version of Coder (v2.40.1-devel+934a2af4a9)
+✔ preferred DERP region: 10030 (Ohio)
+✔ sent local data to Coder networking coordinator
+✔ received remote agent data from Coder networking coordinator
+    preferred DERP region: 999 (Ohio, United States)
+    endpoints: <ip>:10570, <ip>:44133, <ip>:44133
+✔ Wireguard handshake 0s ago
+
+pong from core872-l4-smoke.dev proxied via DERP(Ohio, United States) in 5ms
+pong from core872-l4-smoke.dev proxied via DERP(Ohio, United States) in 6ms
+pong from core872-l4-smoke.dev proxied via DERP(Ohio, United States) in 10ms
+pong from core872-l4-smoke.dev proxied via DERP(Ohio, United States) in 6ms
+pong from core872-l4-smoke.dev proxied via DERP(Ohio, United States) in 7ms
+❗ You are connected via a DERP relay, not directly (p2p)
+   https://coder.com/docs/@v2.40.1/admin/networking/troubleshooting#common-problems-with-direct-connections
+----------------------------------------------------------------------------------------
+WORKSPACE             TOTAL  SUCCESSFUL  MIN         AVG         MAX          VARIANCE  
+core872-l4-smoke.dev      5           5  5.105239ms  6.694634ms  10.262331ms  4.249µs   

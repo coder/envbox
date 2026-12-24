@@ -1,0 +1,66 @@
+admin/l4-microvm was last used 0 days ago
+=== ✔ Queued [0ms]
+==> ⧗ Running
+==> ⧗ Running
+=== ✔ Running [45ms]
+==> ⧗ Setting up
+=== ✔ Setting up [138ms]
+==> ⧗ Initializing Terraform Directory
+2026-12-14 17:41:10.316Z Initializing the backend...
+2026-12-14 17:41:10.318Z Initializing provider plugins...
+2026-12-14 17:41:10.318Z hashicorp/kubernetes: Reusing version 3.5.0 from the dependency lock file
+2026-12-14 17:41:10.456Z coder/coder: Reusing version 2.20.0 from the dependency lock file
+2026-12-14 17:41:10.681Z Installing provider version: hashicorp/kubernetes v3.5.0...
+2026-12-14 17:41:12.602Z Installed provider version: hashicorp/kubernetes v3.5.0 (signed by HashiCorp)
+2026-12-14 17:41:12.904Z Installing provider version: coder/coder v2.20.0...
+2026-12-14 17:41:13.467Z Installed provider version: coder/coder v2.20.0 (signed by a HashiCorp partnerkey_id: 93C75807601AA0EC)
+2026-12-14 17:41:13.467Z Partner and community providers are signed by their developers.
+If you'd like to know more about provider signing, you can read about it here:
+https://developer.hashicorp.com/terraform/cli/plugins/signing
+2026-12-14 17:41:13.467Z Terraform has been successfully initialized!
+2026-12-14 17:41:13.467Z You may now begin working with Terraform. Try running "terraform plan" to see
+any changes that are required for your infrastructure. All Terraform commands
+should now work.
+
+If you ever set or change modules or backend configuration for Terraform,
+rerun this command to reinitialize your working directory. If you forget, other
+commands will detect it and remind you to do so if necessary.
+=== ✔ Initializing Terraform Directory [3241ms]
+==> ⧗ Planning Infrastructure
+2026-12-14 17:41:14.251Z data.coder_parameter.runtime: Refreshing...
+2026-12-14 17:41:14.251Z data.coder_parameter.devcontainer_demo: Refreshing...
+2026-12-14 17:41:14.251Z data.coder_workspace_owner.me: Refreshing...
+2026-12-14 17:41:14.251Z data.coder_workspace.me: Refreshing...
+2026-12-14 17:41:14.255Z data.coder_parameter.runtime: Refresh complete after 0s [id=dd981e8e-6412-4c22-9b89-3442c06d4a7f]
+2026-12-14 17:41:14.256Z data.coder_workspace.me: Refresh complete after 0s [id=fcf62076-4d20-4500-bc6d-556dc8e0f956]
+2026-12-14 17:41:14.262Z data.coder_parameter.devcontainer_demo: Refresh complete after 0s [id=f59c7bd4-4755-4e21-96d0-1f25f917c854]
+2026-12-14 17:41:14.262Z data.coder_workspace_owner.me: Refresh complete after 0s [id=5d3cba7c-21c2-44ad-9057-4e47ceb7676a]
+2026-12-14 17:41:14.268Z coder_agent.main: Refreshing state... [id=932cb11a-de9d-41e3-b40e-d730dfd334ab]
+2026-12-14 17:41:14.274Z kubernetes_persistent_volume_claim_v1.docker[0]: Refreshing state... [id=coder-workspaces/coder-admin-l4-microvm-docker]
+2026-12-14 17:41:14.276Z coder_agent.main: Refresh complete [id=932cb11a-de9d-41e3-b40e-d730dfd334ab]
+2026-12-14 17:41:14.278Z kubernetes_persistent_volume_claim_v1.home: Refreshing state... [id=coder-workspaces/coder-admin-l4-microvm-home]
+2026-12-14 17:41:14.307Z kubernetes_persistent_volume_claim_v1.home: Refresh complete [id=coder-workspaces/coder-admin-l4-microvm-home]
+2026-12-14 17:41:14.349Z kubernetes_persistent_volume_claim_v1.docker[0]: Refresh complete [id=coder-workspaces/coder-admin-l4-microvm-docker]
+2026-12-14 17:41:14.511Z kubernetes_persistent_volume_claim_v1.home: Plan to delete
+2026-12-14 17:41:14.511Z coder_agent.main: Plan to delete
+2026-12-14 17:41:14.511Z kubernetes_persistent_volume_claim_v1.docker[0]: Plan to delete
+2026-12-14 17:41:14.511Z Plan: 0 to add, 0 to change, 3 to destroy.
+=== ✔ Planning Infrastructure [1604ms]
+==> ⧗ Destroying workspace
+2026-12-14 17:41:15.242Z Terraform 1.17.2
+2026-12-14 17:41:15.659Z kubernetes_persistent_volume_claim_v1.home: Plan to delete
+2026-12-14 17:41:15.659Z coder_agent.main: Plan to delete
+2026-12-14 17:41:15.659Z kubernetes_persistent_volume_claim_v1.docker[0]: Plan to delete
+2026-12-14 17:41:15.888Z coder_agent.main: Destroying... [id=932cb11a-de9d-41e3-b40e-d730dfd334ab]
+2026-12-14 17:41:15.892Z coder_agent.main: Destruction complete after 0s
+2026-12-14 17:41:15.995Z kubernetes_persistent_volume_claim_v1.docker[0]: Destroying... [id=coder-workspaces/coder-admin-l4-microvm-docker]
+2026-12-14 17:41:15.995Z kubernetes_persistent_volume_claim_v1.home: Destroying... [id=coder-workspaces/coder-admin-l4-microvm-home]
+2026-12-14 17:41:16.558Z kubernetes_persistent_volume_claim_v1.docker[0]: Destruction complete after 1s
+2026-12-14 17:41:16.561Z kubernetes_persistent_volume_claim_v1.home: Destruction complete after 1s
+2026-12-14 17:41:16.578Z Apply complete! Resources: 0 added, 0 changed, 3 destroyed.
+2026-12-14 17:41:16.578Z Outputs: 0
+=== ✔ Destroying workspace [2440ms]
+==> ⧗ Cleaning Up
+=== ✔ Cleaning Up [19ms]
+
+admin/l4-microvm has been deleted at Dec 14 17:41:17!

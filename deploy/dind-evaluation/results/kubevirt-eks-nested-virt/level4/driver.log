@@ -1,0 +1,9 @@
+18:33:36Z workspace l4-kubevirt-golden, outdir /home/coder/docs/tickets/CORE-872/level4/nv/out/kubevirt-golden, coder http://<coder-host> (CLI /home/coder/.local/coder-2.39.6/coder)
+18:33:37Z start state: running ready
+18:33:37Z main agent target: l4-kubevirt-golden.main
+18:33:43Z check ping coder-ping: pass (5.4s) ❗ You are connected via a DERP relay, not directly (p2p)
+18:33:45Z check prep tools: pass (1.8s) kind: /home/coder/.local/bin/kind kind v0.33.0 go1.26.7 linux/amd64;devcontainer: /usr/local/bin/devcontainer 0.87.0;docker: 29.1.3;
+18:35:09Z check 21 coder-ssh-suite: pass (83.5s) 20/20 suite checks passed (want 20); suite exit 0; user coder; ping relayed
+18:35:11Z check 22 devcontainer-subagent: pass (2.0s) sub-agent demo connected; coder ssh l4-kubevirt-golden.demo rc 0
+18:35:15Z check 23 coder-port-forward: pass (3.8s) curl via coder port-forward --tcp 58671:8080 returned the nginx page
+18:39:24Z check 24 restart-persistence: pass (249.1s) docker after start true, image kept true, volume file kept true; start 45.9s (CLI), agent ready 74.8s after start, state running ready

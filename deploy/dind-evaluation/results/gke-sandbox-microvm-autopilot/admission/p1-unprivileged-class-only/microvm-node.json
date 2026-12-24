@@ -1,0 +1,99 @@
+{
+  "labels": {
+    "addon.gke.io/node-local-dns-ds-ready": "true",
+    "beta.kubernetes.io/arch": "amd64",
+    "beta.kubernetes.io/instance-type": "n4-standard-2",
+    "beta.kubernetes.io/os": "linux",
+    "cloud.google.com/compute-class": "microvm",
+    "cloud.google.com/gke-boot-disk": "hyperdisk-balanced",
+    "cloud.google.com/gke-container-runtime": "containerd",
+    "cloud.google.com/gke-cpu-scaling-level": "2",
+    "cloud.google.com/gke-dpv2-ready": "true",
+    "cloud.google.com/gke-dpv2-unified-cni": "cni-migration",
+    "cloud.google.com/gke-gcfs": "true",
+    "cloud.google.com/gke-image-streaming": "true",
+    "cloud.google.com/gke-logging-variant": "DEFAULT",
+    "cloud.google.com/gke-max-pods-per-node": "32",
+    "cloud.google.com/gke-memory-gb-scaling-level": "8",
+    "cloud.google.com/gke-netd-ready": "true",
+    "cloud.google.com/gke-nodepool": "nap-18j0pc89",
+    "cloud.google.com/gke-os-distribution": "cos",
+    "cloud.google.com/gke-provisioning": "standard",
+    "cloud.google.com/gke-stack-type": "IPV4",
+    "cloud.google.com/instance-mode": "virtual-machine",
+    "cloud.google.com/machine-family": "n4",
+    "cloud.google.com/pods-per-node": "any",
+    "cloud.google.com/private-node": "true",
+    "cloud.google.com/slice-of-hardware": "true",
+    "disk-type.gke.io/hyperdisk-balanced": "true",
+    "disk-type.gke.io/hyperdisk-balanced-high-availability": "true",
+    "disk-type.gke.io/hyperdisk-ml": "true",
+    "disk-type.gke.io/hyperdisk-throughput": "true",
+    "failure-domain.beta.kubernetes.io/region": "us-central1",
+    "failure-domain.beta.kubernetes.io/zone": "us-central1-c",
+    "iam.gke.io/gke-metadata-server-enabled": "true",
+    "kubernetes.io/arch": "amd64",
+    "kubernetes.io/hostname": "<redacted>",
+    "kubernetes.io/os": "linux",
+    "node.gke.io.node-restriction.k8s.io/auto-create": "true",
+    "node.kubernetes.io/instance-type": "n4-standard-2",
+    "node.kubernetes.io/masq-agent-ds-ready": "true",
+    "sandbox.gke.io/runtime": "microvm",
+    "topology.gke.io/zone": "us-central1-c",
+    "topology.kubernetes.io/region": "us-central1",
+    "topology.kubernetes.io/zone": "us-central1-c"
+  },
+  "taints": [
+    {
+      "effect": "NoSchedule",
+      "key": "cloud.google.com/compute-class",
+      "value": "microvm"
+    },
+    {
+      "effect": "NoSchedule",
+      "key": "sandbox.gke.io/runtime",
+      "value": "microvm"
+    },
+    {
+      "effect": "PreferNoSchedule",
+      "key": "DeletionCandidateOfClusterAutoscaler",
+      "value": "1797264470"
+    }
+  ],
+  "nodeInfo": {
+    "architecture": "amd64",
+    "bootID": "6d33df30-ef5a-45d1-b428-6593961c23b0",
+    "containerRuntimeVersion": "containerd://2.4.1",
+    "kernelVersion": "6.18.60+",
+    "kubeProxyVersion": "",
+    "kubeletVersion": "v1.37.2-gke.1803000",
+    "machineID": "b4e4ffd49e94b2589af3b28cccb1e944",
+    "operatingSystem": "linux",
+    "osImage": "Container-Optimized OS from Google",
+    "runningInUserNamespace": false,
+    "systemUUID": "b4e4ffd4-9e94-b258-9af3-b28cccb1e944"
+  },
+  "runtimeHandlers": [
+    {
+      "features": {
+        "recursiveReadOnlyMounts": true,
+        "userNamespaces": true
+      },
+      "name": ""
+    },
+    {
+      "features": {
+        "recursiveReadOnlyMounts": false,
+        "userNamespaces": false
+      },
+      "name": "kata-clh"
+    },
+    {
+      "features": {
+        "recursiveReadOnlyMounts": true,
+        "userNamespaces": true
+      },
+      "name": "runc"
+    }
+  ]
+}

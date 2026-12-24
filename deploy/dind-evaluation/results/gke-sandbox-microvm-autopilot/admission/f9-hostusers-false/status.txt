@@ -1,0 +1,2 @@
+NAME                     READY   STATUS              RESTARTS   AGE     IP       NODE                                               NOMINATED NODE   READINESS GATES
+adm-f9-hostusers-false   0/1     ContainerCreating   0          3m16s   <none>   <redacted>   <none>           <none>

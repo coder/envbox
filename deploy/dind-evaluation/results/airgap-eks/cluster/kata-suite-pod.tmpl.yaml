@@ -1,0 +1,67 @@
+# Air-gap check, Option A on Kata QEMU: the suite in a privileged dind pod.
+# Same shape as kata-nv/suite-pod.tmpl.yaml (block volume for Docker, dind
+# entrypoint), but the image comes from the private mirror and already has
+# the suite's tools, because the pod can't reach Alpine's package mirrors.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: docker-kata-qemu
+spec:
+  accessModes: ["ReadWriteOnce"]
+  volumeMode: Block
+  storageClassName: coder-gp3
+  resources:
+    requests:
+      storage: 30Gi
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: dind-suite-kata-qemu
+  labels:
+    app: dind-suite
+spec:
+  runtimeClassName: kata-qemu
+  automountServiceAccountToken: false
+  terminationGracePeriodSeconds: 0
+  containers:
+    - name: dind
+      image: MIRROR/core-872-airgap/dind-suite:29.9.2
+      securityContext:
+        privileged: true
+      command: ["sh", "-c"]
+      args:
+        - |
+          set -e
+          blkid -o value -s TYPE /dev/docker-disk | grep -q ext4 || mkfs.ext4 -q /dev/docker-disk
+          mount /dev/docker-disk /var/lib/docker
+          exec dockerd-entrypoint.sh dockerd --host=unix:///var/run/docker.sock
+      readinessProbe:
+        exec:
+          command: ["docker", "info"]
+        initialDelaySeconds: 2
+        periodSeconds: 2
+        failureThreshold: 60
+      volumeDevices:
+        - name: docker-disk
+          devicePath: /dev/docker-disk
+      volumeMounts:
+        - name: run
+          mountPath: /run
+        - name: work
+          mountPath: /work
+      resources:
+        requests:
+          cpu: "4"
+          memory: 8Gi
+        limits:
+          cpu: "4"
+          memory: 8Gi
+  volumes:
+    - name: docker-disk
+      persistentVolumeClaim:
+        claimName: docker-kata-qemu
+    - name: run
+      emptyDir: {}
+    - name: work
+      emptyDir: {}
